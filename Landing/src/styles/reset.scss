@@ -1,0 +1,165 @@
+@import 'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,700;1,200&display=swap';
+
+$font-family-base: 'Archivo', Arial, sans-serif;
+$font-family-second: 'Segoe UI', sans-serif, Georgia;
+$blackColor: #131313;
+$darkBlueColor: #202637;
+$blueColor: #325DFF;
+$chatBubbleBlueColor: #6b8afd;
+$chatBubbleBlackColor: #2E333D;
+$whiteColor: #EFEFF3;
+$beigeColor: #F6ECDB;
+$greyColor: #848484;
+$errorRed: #ff7070;
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family-base;
+    color: $darkBlueColor;
+    background-color: $whiteColor;
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+.snack-msg {
+    max-width: 90vw;
+    padding: 10px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 0.9em;
+    text-align: center;
+    background: $errorRed;
+    color: $whiteColor;
+    border-radius: 8px;
+    z-index: 2;
+    position: fixed;
+    top: 10px;
+    justify-content: center;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    /*block*/
+}
+
+#pass-reset-container {
+    background-color: $beigeColor;
+    border-radius: 26px;
+    width: 500px;
+    margin-left: auto;
+    left: 0;
+    margin-right: auto;
+    right: 0;
+    margin-top: 50px;
+    padding-left: 14px;
+
+    .auth-type {
+        font-size: 1.6em;
+        font-weight: 700;
+        margin-top: 30px;
+        font-family: $font-family-second;
+        margin: 0;
+        padding-top: 6px;
+    }
+
+    .auth-details {
+        font-size: 0.95em;
+        font-weight: 500;
+        color: $greyColor;
+        font-style: italic;
+        margin-top: 12px;
+    }
+
+    .form-title {
+        font-size: 0.85em;
+        font-weight: 400;
+    }
+
+    .form-inputs {
+        margin-top: -10px;
+        margin-left: 20px;
+        border: 2px solid $chatBubbleBlackColor;
+        border-radius: 8px;
+        height: 30px;
+        width: 260px;
+        background-color: $beigeColor;
+    }
+
+    .auth-loading {
+        height: 30px;
+        width: 30px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        display: none;
+        /*block*/
+    }
+
+    .submit-btn {
+        border: none;
+        margin-top: 40px;
+        border-radius: 18px;
+        height: 35px;
+        width: 140px;
+        background: $blackColor;
+        color: $whiteColor;
+        font-family: $font-family-second;
+        font-weight: 700;
+        font-size: 0.8em;
+        position: relative;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+        display: block;
+        /*block*/
+    }
+
+    .submit-btn:hover {
+        background-color: $blueColor;
+    }
+}
+
+/* Loading Circle */
+.loading-circ {
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    border: 3.8px solid $greyColor;
+    border-top-color: $chatBubbleBlueColor;
+    animation: spin 1s infinite linear;
+
+    &--double {
+        border-style: double;
+        border-width: .5rem;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+@media (max-width: 660px) {
+    /* Styles applied when the width is less than 660px, most likely mobiles*/
+
+    .snack-msg {
+        width: 80vw;
+    }
+
+    #pass-reset-container {
+        width: 90vw;
+    }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QM-ADMIN</title>
+</head>
+
+<body>
+    <h4>User Email: {{usr_email}}</h4>
+    <h4>User Name: {{usr_name}}</h4>
+    <h4>Email Verified: {{email_status}}</h4>
+    <h4>Account Created: {{account_time}}</h4>
+    <h4>Total Queries Made: {{tot_ques}}</h4>
+    <h4>Token Balance: {{tok_balance}}</h4>
+    <h4>Account Blocked: {{acc_blocked}}</h4>
+    <div style="max-height: 250px; border: 2px solid aquamarine; overflow-y: scroll;">
+        <h5>-- User Activities --</h5>
+        <ul>
+            {%for activity in usr_activity%}
+            {% for key, value in activity.items() %}
+            <li><strong>{{ key }}</strong> - {{ value }}</li>
+            {%endfor%}
+            {%endfor%}
+        </ul>
+    </div>
+    <div style="display: flex; margin-top: 10px;">
+        <p style="color: skyblue; margin: 0;">Add a new activity --</p>
+        <input class="activity-update" cols="1" rows="1" placeholder="Type activity..."
+            style="width: 350px;"></input>
+        <button class="update-activity"
+            style="border: 2px solid skyblue; margin-left: 20px;  cursor: pointer;">Update</button>
+    </div>
+
+    <div style="max-height: 250px; margin-top: 50px; border: 2px solid palevioletred; overflow-y: scroll;">
+        <h5>-- Usage Records --</h5>
+        {% if usage.items()|length == 0 %}
+        <p><i>No Usage Records Found</i></p>
+        {% else %}
+        <ul>
+            {% for key, value in usage.items() %}
+            <li><strong>{{ key }}</strong> - {{ value }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+
+    <div style="display: flex; margin-top: 50px;">
+        <p style="color: peru; margin: 0;">Update token balance --</p>
+        <input class="token-update" type="number" cols="1" rows="1" placeholder="Enter number" value={{tok_balance}}
+            style="width: 120px;"></input>
+        <button class="update-token-btn"
+            style="border: 2px solid peru; margin-left: 20px;  cursor: pointer;">Update</button>
+    </div>
+
+    {% if acc_blocked %}
+    <button class="unblock-btn"
+        style="color: white; background-color: brown; border: none; padding: 8px; margin-top: 20px;  cursor: pointer;">Unblock
+        User</button>
+    {% else %}
+    <button class="block-btn"
+        style="color: white; background-color: brown; border: none; padding: 8px; margin-top: 20px; cursor: pointer;">Block
+        User</button>
+    {% endif %}
+
+    <br>
+    <button class="delete-usr-btn"
+        style="color: white; background-color: red; border: none; padding: 4px; margin-top: 50px; cursor: pointer;">Delete
+        This User</button>
+</body>
+<script type="module" src="{{url_for('static',filename='user.js')}}"></script>
+
+</html>

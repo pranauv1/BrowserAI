@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= htmlWebpackPlugin.options.title%>
+    </title>
+</head>
+
+<body>
+    <div class="snack-msg"></div>
+    <section id="popup-panel">
+        <div class="popup-container">
+            <h3 class="popup-title"></h3>
+            <p class="popup-desc"></p>
+            <textarea class="support-input" name="support" rows="4" cols="50"
+                placeholder="Type your message here..."></textarea>
+            <div class="popup-actions">
+                <button class="pop-act pop-close-btn">Close</button>
+                <button class="pop-act pop-ok-btn">Ok</button>
+                <button class="pop-act send-msg-btn">Send</button>
+                <button class="pop-act final-del-acc-btn">Delete My Account</button>
+                <div class="popup-action-loading">
+                    <div class="loading-circ">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="menu-btn">
+        <img id="menu-icon" alt="Menu">
+    </div>
+
+    <div class="mob-top-bar">
+        <img id="mob-menu-icon" alt="Menu">
+        <div class="mob-logo-container">
+            <img id="mob-main-logo" alt="Logo">
+            <h2 class="mob-logo-title">Query Mate</h2>
+        </div>
+    </div>
+    <section id="left-panel">
+        <div class="left-panel-actions">
+            <div class="logo">
+                <a href="/">
+                    <img id="main-logo" alt="Query Mate Logo">
+                </a>
+                <a href="/">
+                    <h2 class="logo-title">Query Mate</h2>
+                </a>
+            </div>
+            <div class="acc-details">
+                <div class="usr-det-card">
+                    <img id="user-icon" class="user-det-logo" alt="User Icon">
+                    <div>
+                        <h4 class="user-name user-det-main"></h4>
+                        <p class="user-email user-det-desc"></p>
+                    </div>
+                </div>
+                <div class="usr-det-card">
+                    <img id="calender-icon" class="user-det-logo" alt="Calender Icon">
+                    <div>
+                        <h4 class="acc-created user-det-main"></h4>
+                        <p class="user-det-desc">Date Created</p>
+                    </div>
+                </div>
+            </div>
+            <div class="token-btn-loading">
+                <div class="loading-circ">
+                </div>
+            </div>
+            <button class="buy-tokens-btn">Buy Tokens ($20)</button>
+            <div class="buy-details-hover">
+                <p class="buy-details-desc">Get 350,000 Tokens for just $20.<br><i>Priced at $0.001/Token</i></p>
+            </div>
+            <button class="support-btn other-btn">
+                <img id="support-icon" class="other-btn-icon" alt="Support Icon">
+                Support
+            </button>
+            <button class="signout-btn other-btn">
+                <img id="signout-icon" class="other-btn-icon" alt="Signout Icon">
+                Sign Out
+            </button>
+            <div class="other-options">
+                <img id="options-icon" class="options-btn-icon" alt="Other Option Icon">
+                <button class="delete-acc-btn">
+                    <img id="user-delete-icon" class="delete-user-icon" alt="Delete User Icon">
+                    Delete My Account
+                </button>
+            </div>
+            <p class="t-and-p"><a href="/legal">Terms & Privacy</a></p>
+        </div>
+        <div class="left-panel-blur"></div>
+    </section>
+    <section id="details-panel">
+        <div class="chart-overview-container">
+            <div class="chart-container">
+                <div class="chart-top-bar">
+                    <h2 class="chart-title">Usage</h2>
+                    <p class="time-selector">
+                        7 Days
+                    </p>
+                    <img id="time-selector-icon" alt="Time Selector Icon">
+                </div>
+                <div class="time-selector-dropdown">
+                    30 Days
+                </div>
+                <p class="time-selector-desc">
+                    Showing usage for the last 7 Days
+                </p>
+                <p class="chart-no-data-msg">
+                    No data available.
+                </p>
+                <div class="chart-loading">
+                    <div class="loading-circ">
+                    </div>
+                </div>
+                <div class="chart-usage">
+                    <canvas id="usage-chart"></canvas>
+                </div>
+            </div>
+            <div class="overview-activity-container">
+                <div class="overview-container">
+                    <h2 class="overview-title">Overview</h2>
+                    <div class="overview-card">
+                        <img id="tokens-left-icon" class="oc-icon" alt="Tokens Balance">
+                        <p class="Tokens-balance oc-desc">You have <span class="tkn-balance oc-number">0</span>
+                            tokens left.</p>
+                    </div>
+                    <div class="overview-card">
+                        <img id="success-query-icon" class="oc-icon" alt="Successful Queries">
+                        <p class="success-query oc-desc">You have made <span class="suc-qry oc-number">0</span>
+                            successful queries so far.</p>
+                    </div>
+                </div>
+                <div class="activity-container">
+                    <h2 class="activity-title">Activity</h2>
+                    <div class="notis">
+                        <!-- TEMPLATE
+                        <div class="notfi-card">
+                            <p class="notif-date">04/Jul/23</p>
+                            <p class="notif-msg">Hey someone welcome to Query Mate.</p>
+                        </div>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="breakdown-container">
+            <div>
+                <h2 class="breakdown-title">Usage Breakdown</h2>
+                <p class="breakdown-desc">Total tokens used in the last 7 Days</p>
+            </div>
+            <div class="breakdowns">
+                <div class="breakdown-card">
+                    <img id="yt-card-icon" class="breakdown-card-icon" alt="YouTubeIcon">
+                    <p class="breakdown-card-usage">
+                        <span class="bc-usage-number yt-breakdown">0</span><br>Tokens Used
+                    </p>
+                </div>
+                <div class="breakdown-card bc-card-pdf">
+                    <img id="pdf-card-icon" class="breakdown-card-icon" alt="PDFIcon">
+                    <p class="breakdown-card-usage">
+                        <span class="bc-usage-number pdf-breakdown">0</span><br>Tokens Used
+                    </p>
+                </div>
+                <div class="breakdown-card bc-card-gen">
+                    <img id="gen-card-icon" class="breakdown-card-icon" alt="WebIcon">
+                    <p class="breakdown-card-usage">
+                        <span class="bc-usage-number gen-breakdown">0</span><br>Tokens Used
+                    </p>
+                </div>
+                <div class="breakdown-card bc-card-gm">
+                    <img id="gm-card-icon" class="breakdown-card-icon" alt="GmailIcon">
+                    <p class="breakdown-card-usage">
+                        <span class="bc-usage-number gm-breakdown">0</span><br>Tokens Used
+                    </p>
+                </div>
+            </div>
+            <p class="c-right">QueryMate <span class="c-year">&copy 2023</span></p>
+        </div>
+    </section>
+</body>
+
+</html>

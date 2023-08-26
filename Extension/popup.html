@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="loadingStyle.css">
+    <link rel="stylesheet" href="loginStyle.css">
+    <title>Query Mate</title>
+</head>
+
+<body>
+    <snackbar-></snackbar->
+    <loadingpage-></loadingpage->
+    <loginpage-></loginpage->
+    <section id="home-screen">
+        <div id="header">
+            <img class="logo" src="assets/logo.png" alt="logo">
+            <div class="title-container">
+                <div class="title">Query Mate</div>
+                <div class="tokens-left">Loading...</div>
+            </div>
+            <div class="other-options">
+                <button class="chng-lang-btn">EN</button>
+                <ul class="lang-dropdown">
+                    <li class="lang">English</li>
+                    <li class="lang">Mandarin</li>
+                    <li class="lang">Hindi</li>
+                    <li class="lang">Spanish</li>
+                    <li class="lang">French</li>
+                    <li class="lang">Arabic</li>
+                    <li class="lang">Tamil</li>
+                </ul>
+                <img class="menu-btn" src="assets/menu.png" alt="menu">
+                <ul class="menu-dropdown">
+                    <li class="clear-chat"><img style="height: 16px; width: 16px;" src="assets/bin.png"
+                            alt="clear">Clear</li>
+                    <li class="refresh-btn">
+                        <img style="height: 16px; width: 16px;" src="assets/refresh.png" alt="refresh">Refresh
+                    </li>
+                    <li class="usage-btn">
+                        <img style="height: 16px; width: 16px;" src="assets/usage.png" alt="usage">Usage
+                    </li>
+                    <li class="logout-btn">
+                        <img style="height: 16px; width: 16px;" src="assets/logout.png" alt="clear">Logout
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div id="no-msg-box">
+
+        </div>
+        <ul id="chatbox">
+            <!-- TEMPLATE
+            <li class="usr-msg">User message here</li>
+            <li class="ai-msg">AI message here
+    
+                To show loading display the div below
+               <loadingdots-></loadingdots->
+                
+            </li>
+            -->
+        </ul>
+        <div id="chat-input">
+            <input class="user-msg-in" type="text" placeholder="Message" />
+            <loadingring-></loadingring->
+            <img class="send-msg-btn" src="assets/send.png" alt="send-query">
+        </div>
+
+        <input type="file" id="fileInput" accept=".pdf">
+    </section>
+
+    <script src="widgets.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>

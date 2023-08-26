@@ -1,0 +1,1358 @@
+@import 'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,700;1,200&display=swap';
+
+$font-family-base: 'Archivo', Arial, sans-serif;
+$font-family-second: 'Segoe UI', sans-serif, Georgia;
+$blackColor: #131313;
+$darkBlueColor: #202637;
+$blueColor: #325DFF;
+$chatBubbleBlueColor: #6b8afd;
+$chatBubbleBlackColor: #2E333D;
+$whiteColor: #EFEFF3;
+$beigeColor: #F6ECDB;
+$greyColor: #848484;
+
+$mainOneTitleBgColor: #FF6B6B;
+$mainTwoTitleBgColor: #FF9662;
+$mainThreeTitleBgColor: #FFC961;
+$mainFourTitleBgColor: #65FF90;
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family-base;
+    color: $whiteColor;
+    background-color: $beigeColor;
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+header {
+    width: 100vw;
+    margin-left: auto;
+    left: 0;
+    margin-right: auto;
+    right: 0;
+    height: 50px;
+    position: fixed;
+    z-index: 9;
+    display: flex;
+    padding-right: 5vw;
+    padding-left: 5vw;
+    text-align: center;
+    align-items: center;
+    font-size: 0.9em;
+    font-weight: 700;
+    color: $blackColor;
+
+    .sign-in-btn {
+        width: 50px;
+    }
+
+    .sign-in-btn,
+    .pricing-btn {
+        cursor: pointer;
+    }
+
+    .sign-in-btn:hover,
+    .pricing-btn:hover {
+        color: $blueColor;
+    }
+
+    .pricing-btn {
+        margin-left: 5vw;
+    }
+
+    .logo {
+        margin-left: 38.5vw;
+        min-width: 17vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: $blackColor;
+        cursor: pointer;
+    }
+
+    #main-logo {
+        height: 50px;
+        width: 50px;
+    }
+
+    .logo-title {
+        font-size: 2.15em;
+        font-weight: 900;
+    }
+
+    .add-to-chrome {
+        border: none;
+        height: 38px;
+        line-height: 38px;
+        width: 130px;
+        border-radius: 12px;
+        background-color: $blackColor;
+        color: $whiteColor;
+        cursor: pointer;
+        font-size: 0.85em;
+        font-weight: 600;
+        margin-left: 14vw;
+    }
+
+    .add-to-chrome:hover {
+        background-color: $blueColor;
+    }
+}
+
+#scroll-down-icon {
+    position: fixed;
+    z-index: 9;
+    bottom: 70px;
+    margin-left: auto;
+    left: 40px;
+    margin-right: auto;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    opacity: 0.8;
+    display: none;
+
+    .chevron {
+        position: absolute;
+        width: 24px;
+        height: 8px;
+        opacity: 0;
+        transform: scale3d(0.5, 0.5, 0.5);
+        animation: move 3s ease-out infinite;
+    }
+
+    .chevron:first-child {
+        animation: move 3s ease-out 1s infinite;
+    }
+
+    .chevron:nth-child(2) {
+        animation: move 3s ease-out 2s infinite;
+    }
+
+    .chevron:before,
+    .chevron:after {
+        content: ' ';
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 51%;
+        background: $greyColor;
+    }
+
+    .chevron:before {
+        left: 0;
+        transform: skew(0deg, 30deg);
+    }
+
+    .chevron:after {
+        right: 0;
+        width: 50%;
+        transform: skew(0deg, -30deg);
+    }
+
+    @keyframes move {
+        25% {
+            opacity: 0.8;
+
+        }
+
+        33% {
+            opacity: 0.8;
+            transform: translateY(30px);
+        }
+
+        67% {
+            opacity: 0.8;
+            transform: translateY(40px);
+        }
+
+        100% {
+            opacity: 0;
+            transform: translateY(55px) scale3d(0.5, 0.5, 0.5);
+        }
+    }
+
+    .scrl-text {
+        display: block;
+        margin-top: 65px;
+        margin-left: -26px;
+        font-family: $font-family-base;
+        font-size: 10px;
+        color: $greyColor;
+        text-transform: uppercase;
+        white-space: nowrap;
+        opacity: .25;
+        animation: pulse 1.5s linear alternate infinite;
+    }
+}
+
+@keyframes pulse {
+    to {
+        opacity: 1;
+    }
+}
+
+#hero {
+    height: 99.94vh;
+    width: 100vw;
+    background-color: $beigeColor;
+    display: flex;
+
+    .intro {
+        width: 60vw;
+        padding-right: 5vw;
+        padding-left: 5vw;
+        padding-top: 12vh;
+
+        .headline {
+            font-size: 2.8em;
+            font-family: $font-family-second;
+            font-weight: 700;
+            color: $blackColor;
+        }
+
+        .sub-head {
+            font-size: 1.3em;
+            font-weight: 500;
+            color: $darkBlueColor;
+            margin-top: 6vh;
+        }
+
+        .into-desc {
+            font-size: 1.1em;
+            color: $greyColor;
+            margin-top: 3vh;
+            padding-right: 8vw;
+        }
+
+        .cta-btn {
+            border: none;
+            margin-top: 8vh;
+            width: 175px;
+            height: 42px;
+            border-radius: 18px;
+            color: $whiteColor;
+            background-color: $blueColor;
+            font-family: $font-family-second;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-align: center;
+            position: absolute;
+            left: 25%;
+            transform: translateX(-25%);
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background-color: $blackColor;
+        }
+    }
+
+    .sample {
+        width: 40vw;
+        padding-left: 4vw;
+        padding-top: 13vh;
+
+        .smaple-chats-bg {
+            height: 76vh;
+            width: 24vw;
+            background-color: $blackColor;
+            opacity: 0.92;
+            border-radius: 40px;
+
+            .smaple-chats {
+                padding-top: 32px;
+                padding-bottom: 32px;
+                width: 24vw;
+                height: 64vh;
+                margin-left: -18px;
+            }
+
+            .smaple-chats li {
+                padding: 10px;
+                font-size: 0.85em;
+                list-style: none;
+                min-height: 16px;
+                max-width: 44vh;
+                font-weight: normal;
+            }
+
+            .smaple-usr-msg {
+                border-radius: 15px;
+                border-bottom-right-radius: 3px;
+                float: right;
+                margin-top: 4px;
+                margin-bottom: 4px;
+                background-color: $chatBubbleBlueColor;
+            }
+
+            .smaple-ai-msg {
+                border-radius: 15px;
+                border-top-left-radius: 3px;
+                float: left;
+                margin-top: 4px;
+                margin-bottom: 4px;
+                margin-left: -40px;
+                background-color: $chatBubbleBlackColor;
+            }
+        }
+    }
+}
+
+#use-case {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #FFEBEB;
+
+    .main-title-div {
+        height: 50vh;
+        max-width: 55vw;
+        display: flex;
+        z-index: 2;
+        overflow: hidden;
+        position: relative;
+
+        .main-title-one,
+        .main-title-two,
+        .main-title-three,
+        .main-title-four {
+            height: 50vh;
+            width: 55vw;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .main-title-one {
+            background-color: $mainOneTitleBgColor;
+        }
+
+        .main-title-two {
+            background-color: $mainTwoTitleBgColor;
+        }
+
+        .main-title-three {
+            background-color: $mainThreeTitleBgColor;
+        }
+
+        .main-title-four {
+            background-color: $mainFourTitleBgColor;
+        }
+
+        .main-title {
+            font-size: 4em;
+            font-family: $font-family-second;
+            color: $darkBlueColor;
+            font-weight: 700;
+            opacity: 0;
+            scale: 4;
+            cursor: default;
+        }
+
+        .yt-main-title {
+            scale: 1;
+            opacity: 1;
+        }
+    }
+
+    .solid-div {
+        max-height: 100vh;
+        margin-top: -50vh;
+        width: 26vw;
+        position: absolute;
+        right: 0;
+        z-index: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column-reverse;
+
+        .solid-div-one,
+        .solid-div-two,
+        .solid-div-three,
+        .solid-div-four {
+            min-height: 100vh;
+            width: 26vw;
+        }
+
+        .solid-div-one {
+            background-color: $darkBlueColor;
+        }
+
+        .solid-div-two {
+            background-color: #4B3149;
+        }
+
+        .solid-div-three {
+            background-color: #23363D;
+        }
+
+        .solid-div-four {
+            background-color: #2A233D;
+        }
+    }
+
+    .click-me-icon {
+        height: 22vh;
+        position: absolute;
+        right: 13vw;
+        bottom: 0;
+        opacity: 0;
+        z-index: 2;
+
+        .click-me-txt {
+            font-size: 0.8em;
+            font-style: italic;
+            rotate: -30deg;
+            margin-left: 90px;
+            margin-top: -5px;
+            opacity: 0.4;
+            color: $beigeColor;
+        }
+    }
+
+
+    .scroll-progress {
+        height: 0;
+        /*525px*/
+        max-height: 525px;
+        position: absolute;
+        right: 4vw;
+        top: 85px;
+        z-index: 2;
+        opacity: 0.8;
+        width: 1px;
+        border-radius: 4px;
+        background-color: $mainOneTitleBgColor;
+
+        .scrl-progress-dot {
+            border-radius: 50%;
+            height: 8px;
+            width: 8px;
+            margin-left: -3.5px;
+            cursor: pointer;
+        }
+
+        .scrl-progress-spacer {
+            height: 140px;
+        }
+
+        .scrl-progress-one {
+            background-color: $mainOneTitleBgColor;
+        }
+
+        .scrl-progress-two {
+            background-color: $mainTwoTitleBgColor;
+        }
+
+        .scrl-progress-three {
+            background-color: $mainThreeTitleBgColor;
+        }
+
+        .scrl-progress-four {
+            background-color: $mainFourTitleBgColor;
+        }
+    }
+
+
+    .chat-demo-div {
+        border-radius: 0 0 25px 25px;
+        height: 78vh;
+        width: 30vw;
+        position: absolute;
+        margin-left: 55vw;
+        background-color: $blackColor;
+        z-index: 2;
+        top: 0;
+
+        .chat-demo {
+            margin-top: 60px;
+            height: 60vh;
+            overflow-y: scroll;
+            padding: 0;
+            cursor: default;
+
+            &::-webkit-scrollbar {
+                width: 0.4em;
+                height: 0.4em;
+            }
+
+            /* Track 
+            &::-webkit-scrollbar-track {
+                background: $greyColor;
+            }*/
+
+            /* Handle */
+            &::-webkit-scrollbar-thumb {
+                /* color of the scrollbar handle */
+                background: $whiteColor;
+                /* rounded corners of the handle */
+                border-radius: 4px;
+            }
+
+            /* Handle on hover */
+            &::-webkit-scrollbar-thumb:hover {
+                /* color of the scrollbar handle on hover */
+                background: $greyColor;
+            }
+        }
+
+        .chat-demo li {
+            padding: 8px;
+            font-size: 0.82em;
+            list-style: none;
+            min-height: 16px;
+            max-width: 22vw;
+            font-weight: normal;
+            margin-top: 4px;
+            margin-bottom: 4px;
+            clear: both;
+        }
+
+        .human-msg {
+            border-radius: 18px;
+            border-bottom-right-radius: 3px;
+            float: right;
+            margin-right: 4px;
+            background-color: $chatBubbleBlueColor;
+        }
+
+        .ai-msg {
+            border-radius: 18px;
+            border-top-left-radius: 3px;
+            float: left;
+            margin-left: 4px;
+            background-color: $chatBubbleBlackColor;
+        }
+
+        .demo-textfield {
+            border-top: 1px solid $darkBlueColor;
+            margin-top: -8px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-left: 10px;
+            padding-right: 10px;
+
+            .demo-textfield-value {
+                font-size: 0.8em;
+                font-family: $font-family-base;
+                font-weight: normal;
+                max-width: 24vw;
+            }
+
+            .demo-textfield-cursor {
+                height: 16px;
+                width: 1.5px;
+                opacity: 0;
+                background-color: #fff;
+                animation: pulse 0.4s linear alternate infinite;
+                display: none;
+            }
+
+            #send-message-btn {
+                height: 32px;
+                width: 32px;
+                cursor: pointer;
+                margin-left: auto;
+                display: block;
+            }
+
+            #send-message-btn:hover {
+                opacity: 0.8;
+            }
+        }
+    }
+
+    .main-desc-div {
+        height: 50vh;
+        width: 53vw;
+        margin-top: 0vh;
+        position: absolute;
+        overflow: hidden;
+        color: $blackColor;
+
+        .main-desc-one,
+        .main-desc-two,
+        .main-desc-three,
+        .main-desc-four {
+            width: 53vw;
+            height: 50vh;
+            color: $blackColor;
+            text-align: center;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-desc-one {
+            margin-top: 10%;
+        }
+
+        #yt-icon,
+        #gm-icon {
+            width: 7vw;
+        }
+
+        #pdf-icon {
+            width: 7.3vw;
+        }
+
+        #gen-icon {
+            width: 6.8vw;
+        }
+
+        #gm-icon,
+        #pdf-icon,
+        #gen-icon {
+            margin-top: -50px;
+            opacity: 0;
+        }
+
+        .desc-title {
+            margin-top: 35px;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 50px;
+        }
+
+        .yt-desc-title {
+            scale: 1.2;
+        }
+
+        .gm-desc-title,
+        .pdf-desc-title,
+        .gen-desc-title {
+            opacity: 0;
+        }
+
+        .desc {
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .slide-from-left {
+            margin-left: -100vw;
+        }
+
+        .slide-from-right {
+            margin-right: -100vw;
+        }
+    }
+
+}
+
+footer {
+    height: 550px;
+    width: 100%;
+    position: absolute;
+    background-color: $darkBlueColor;
+    padding-left: 30px;
+    padding-right: 30px;
+
+    .footer-titles {
+        color: $whiteColor;
+        font-weight: 900;
+        font-size: 2.5em;
+    }
+
+    .price-title {
+        color: $mainTwoTitleBgColor;
+    }
+
+    .scroll-to-top {
+        border: 1.5px solid $greyColor;
+        border-radius: 50%;
+        height: 30px;
+        width: 30px;
+        position: absolute;
+        right: 12vw;
+        top: 40px;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        #scroll-top {
+            height: 24px;
+            width: 24px;
+        }
+
+    }
+
+    .scroll-to-top:hover {
+        border-color: $whiteColor;
+    }
+
+    .pricing-info {
+        margin-left: 60px;
+        font-weight: 400;
+        color: $whiteColor;
+
+        .priced-at {
+            font-style: italic;
+            font-size: 0.9em;
+            margin-top: -10px;
+            color: #B4B4B4;
+        }
+
+        .price-final {
+            font-size: 0.95em;
+            margin-top: -18px;
+
+            .price {
+                font-size: 1.15em;
+                font-family: $font-family-second;
+            }
+        }
+
+        .offer {
+            font-size: 0.91em;
+            color: #B9B9B9;
+            margin-top: -8px;
+
+
+            .sing-up-now {
+                color: #6585F0;
+                text-decoration: underline;
+            }
+        }
+
+        .price-info {
+            font-size: 0.9em;
+            color: #B4B4B4;
+            font-weight: 200;
+            font-style: italic;
+        }
+    }
+
+    .faq-title {
+        margin-top: 40px;
+    }
+
+    .faq-container {
+        height: 250px;
+        width: 85vw;
+        margin-top: -15px;
+        margin-left: 35px;
+        font-family: $font-family-second;
+
+        .faq-q {
+            font-size: 1em;
+            margin-top: -5px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-q:hover {
+            color: #fff;
+        }
+
+        #faq-arrow {
+            height: 12px;
+            width: 12px;
+            margin-left: 15px;
+        }
+
+        .faq-a {
+            margin-top: -10px;
+            margin-left: 30px;
+            color: #B4B4B4;
+            font-size: 0.9em;
+            display: none;
+        }
+    }
+
+    .tc-container {
+        display: flex;
+        justify-content: space-between;
+        height: 20px;
+        width: 95vw;
+        font-size: 0.78em;
+        font-weight: 600;
+        position: absolute;
+        bottom: 8px;
+
+        .t-and-p {
+            margin-top: 5px;
+            color: #B4B4B4;
+            cursor: pointer;
+        }
+
+        .t-and-p:hover {
+            color: $whiteColor;
+        }
+
+        .c-right {
+            margin-top: 5px;
+
+            .c-year {
+                font-weight: 400;
+            }
+        }
+    }
+}
+
+#unavailable-body {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 900;
+    color: $darkBlueColor;
+    width: 90vw;
+    height: 100vh;
+
+    .unavailable-desc {
+        margin-top: 20px;
+        font-size: 0.7em;
+    }
+
+    .unavailable-signin {
+        color: $blueColor;
+        text-decoration: underline;
+    }
+}
+
+//Screen Sizing
+@media (min-width:1730px) {
+
+    //The max this page supports
+    header {
+        width: 1600px;
+
+        .logo {
+            margin-left: 700px;
+            min-width: 240px;
+        }
+    }
+
+    #use-case {
+        width: 1730px;
+
+        .chat-demo-div {
+            margin-left: 950px;
+            width: 440px;
+
+            .chat-demo li {
+                max-width: 360px;
+            }
+        }
+    }
+
+    footer {
+        width: 1730px;
+    }
+}
+
+@media (min-width: 1401px) {
+
+    /* Styles applied when the width exceeds 1400, mostly larger monitors just apply fixed widths*/
+    header {
+        width: 1400px;
+        padding-right: 0;
+        padding-left: 0;
+
+        .sign-in-btn {
+            margin-left: 20px;
+            width: 60px;
+        }
+
+        .pricing-btn {
+            margin-left: 60px;
+        }
+
+        .logo {
+            margin-left: 600px;
+            min-width: 240px;
+        }
+
+        .add-to-chrome {
+            margin-left: 260px;
+        }
+    }
+
+    #hero {
+        width: 85vw;
+        margin-left: auto;
+        margin-right: auto;
+
+        .intro {
+            margin-top: 4vh;
+        }
+
+        .sample {
+            margin-top: 0.5vh;
+
+            .smaple-chats-bg {
+                height: 72vh;
+                width: 22vw;
+
+                .smaple-chats {
+                    width: 22vw;
+                }
+
+                .smaple-chats li {
+                    max-width: 38vh;
+                }
+            }
+        }
+
+    }
+
+    #use-case {
+        .chat-demo-div {
+            margin-left: 55vw;
+            width: 26vw;
+
+            .chat-demo {
+                height: 64vh;
+            }
+
+            .chat-demo li {
+                max-width: 20vw;
+            }
+        }
+
+
+        .click-me-icon {
+            right: 17vw;
+        }
+    }
+
+}
+
+@media (max-width: 1100px) {
+    /* Styles applied when the width is less than 1100*/
+
+    header {
+        padding-right: 0;
+        padding-left: 0;
+
+        .logo {
+            margin-left: 38vw;
+            min-width: 170px;
+        }
+
+        #main-logo {
+            height: 40px;
+            width: 40px;
+        }
+
+        .logo-title {
+            font-size: 1.6em;
+        }
+
+        .add-to-chrome {
+            width: 120px;
+            margin-left: 8vw;
+        }
+    }
+
+    #hero {
+        .intro {
+            .headline {
+                font-size: 2em;
+            }
+
+            .sub-head {
+                font-size: 1em;
+            }
+
+            .into-desc {
+                font-size: 0.9em;
+            }
+
+            .cta-btn {
+                width: 150px;
+                font-size: 0.8em;
+            }
+        }
+
+        .sample {
+            .smaple-chats-bg {
+                .smaple-chats li {
+                    font-size: 0.7em;
+                }
+            }
+        }
+    }
+
+
+    #use-case {
+        .main-title-div {
+
+            .main-title {
+                font-size: 3em;
+            }
+        }
+
+        .click-me-icon {
+            right: 8.5vw;
+
+            .click-me-txt {
+                font-size: 0.7em;
+            }
+        }
+
+        .scroll-progress {
+            .scrl-progress-dot {
+                margin-left: -3.5px;
+            }
+        }
+
+        .chat-demo-div {
+            .chat-demo {
+                height: 64vh;
+            }
+
+            .chat-demo li {
+                font-size: 0.7em;
+            }
+
+            .demo-textfield {
+                margin-top: -26px;
+
+                .demo-textfield-value {
+                    font-size: 0.7em;
+                }
+
+                #send-message-btn {
+                    height: 25px;
+                    width: 25px;
+                }
+            }
+        }
+
+        .main-desc-div {
+            .desc-title {
+                font-size: 1em;
+            }
+
+            .desc {
+                font-size: 0.85em;
+            }
+        }
+    }
+}
+
+@media (max-width: 820px) {
+    /* Styles applied when the width is less than 820px, most likely mobiles and tablets display not available*/
+
+    #main-body {
+        display: none;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+    }
+
+    #unavailable-body {
+        display: flex;
+    }
+
+}
+
+@media (min-height: 863px) {
+
+    /* Styles applied when the height exceeds 815px, mostly larger monitors just apply fixed heights*/
+    #use-case {
+        .scroll-progress {
+            height: 0;
+            /*695px*/
+            max-height: 695px;
+
+            .scrl-progress-spacer {
+                height: 195px;
+            }
+        }
+    }
+}
+
+
+/*************** Loading Ring ***************/
+.loader-ring {
+    height: 30px;
+    width: 30px;
+    align-items: center;
+    justify-content: center;
+    display: none;
+    /*flex*/
+    -webkit-animation: loader-5-1 2s cubic-bezier(0.770, 0.000, 0.175, 1.000) infinite;
+    animation: loader-5-1 2s cubic-bezier(0.770, 0.000, 0.175, 1.000) infinite;
+}
+
+@-webkit-keyframes loader-5-1 {
+    0% {
+        -webkit-transform: rotate(0deg);
+    }
+
+    100% {
+        -webkit-transform: rotate(360deg);
+    }
+}
+
+@keyframes loader-5-1 {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loader-ring::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: auto;
+    margin: auto;
+    width: 6px;
+    height: 6px;
+    background: $chatBubbleBlueColor;
+    border-radius: 50%;
+    -webkit-animation: loader-5-2 2s cubic-bezier(0.770, 0.000, 0.175, 1.000) infinite;
+    animation: loader-5-2 2s cubic-bezier(0.770, 0.000, 0.175, 1.000) infinite;
+}
+
+@-webkit-keyframes loader-5-2 {
+    0% {
+        -webkit-transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        -webkit-transform: translate3d(24px, 0, 0) scale(.5);
+    }
+
+    100% {
+        -webkit-transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes loader-5-2 {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(24px, 0, 0) scale(.5);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.loader-ring::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: auto;
+    bottom: 0;
+    right: 0;
+    margin: auto;
+    width: 6px;
+    height: 6px;
+    background: $chatBubbleBlueColor;
+    border-radius: 50%;
+    -webkit-animation: loader-5-3 2s cubic-bezier(0.770, 0.000, 0.175, 1.000) infinite;
+    animation: loader-5-3 2s cubic-bezier(0.770, 0.000, 0.175, 1.000) infinite;
+}
+
+@-webkit-keyframes loader-5-3 {
+    0% {
+        -webkit-transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        -webkit-transform: translate3d(-24px, 0, 0) scale(.5);
+    }
+
+    100% {
+        -webkit-transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes loader-5-3 {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(-24px, 0, 0) scale(.5);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.loader-ring span {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    margin: auto;
+    height: 30px;
+    width: 30px;
+}
+
+.loader-ring span::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: auto;
+    right: 0;
+    margin: auto;
+    width: 6px;
+    height: 6px;
+    background: $chatBubbleBlueColor;
+    border-radius: 50%;
+    -webkit-animation: loader-5-4 2s cubic-bezier(0.770, 0.000, 0.175, 1.000) infinite;
+    animation: loader-5-4 2s cubic-bezier(0.770, 0.000, 0.175, 1.000) infinite;
+}
+
+@-webkit-keyframes loader-5-4 {
+    0% {
+        -webkit-transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        -webkit-transform: translate3d(0, 24px, 0) scale(.5);
+    }
+
+    100% {
+        -webkit-transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes loader-5-4 {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(0, 24px, 0) scale(.5);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.loader-ring span::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: auto;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    margin: auto;
+    width: 6px;
+    height: 6px;
+    background: $chatBubbleBlueColor;
+    border-radius: 50%;
+    -webkit-animation: loader-5-5 2s cubic-bezier(0.770, 0.000, 0.175, 1.000) infinite;
+    animation: loader-5-5 2s cubic-bezier(0.770, 0.000, 0.175, 1.000) infinite;
+}
+
+@-webkit-keyframes loader-5-5 {
+    0% {
+        -webkit-transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        -webkit-transform: translate3d(0, -24px, 0) scale(.5);
+    }
+
+    100% {
+        -webkit-transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes loader-5-5 {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(0, -24px, 0) scale(.5);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+/*********** Loading Dots ***********/
+
+.AI_is_loading {
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    /*flex*/
+}
+
+.loading__dot {
+    animation: dot ease-in-out 1s infinite;
+    background-color: $blackColor;
+    display: inline-block;
+    height: 5.5px;
+    margin: 2.5px;
+    width: 5.5px;
+    border-radius: 6px;
+}
+
+.loading__dot:nth-of-type(2) {
+    animation-delay: 0.1s;
+}
+
+.loading__dot:nth-of-type(3) {
+    animation-delay: 0.2s;
+}
+
+@keyframes dot {
+    0% {
+        background-color: $blackColor;
+        transform: scale(1);
+    }
+
+    50% {
+        background-color: $whiteColor;
+        transform: scale(1.3);
+    }
+
+    100% {
+        background-color: $blackColor;
+        transform: scale(1);
+    }
+}

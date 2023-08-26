@@ -1,0 +1,83 @@
+const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+module.exports = {
+    mode: 'development',
+    entry: {
+        index: path.resolve(__dirname, 'src/index.js'),
+        login: path.resolve(__dirname, 'src/login.js'),
+        signup: path.resolve(__dirname, 'src/signup.js'),
+        recovery: path.resolve(__dirname, 'src/recovery.js'),
+        reset: path.resolve(__dirname, 'src/reset.js'),
+        account: path.resolve(__dirname, 'src/account.js'),
+    },
+    output: {
+        path: path.resolve(__dirname, 'dist'),
+        filename: '[name][contenthash].js',
+        clean: true,
+        assetModuleFilename: '[name][ext]',
+    },
+    devtool: 'source-map',
+    devServer: {
+        static: {
+            directory: path.join(__dirname, 'dist'),
+        },
+        port: 3000,
+        open: true,
+        hot: false,
+        liveReload: true,
+        watchFiles: ["src/**/*"],
+        compress: true,
+        historyApiFallback: true,
+    },
+    module: {
+        rules: [
+            {
+                test: /\.scss$/,
+                use: ['style-loader', 'css-loader', 'sass-loader'],
+            },
+            {
+                test: /\.(png|svg|webp)$/i,
+                type: 'asset/resource',
+            }
+        ]
+    },
+    plugins: [
+        new HtmlWebpackPlugin({
+            title: 'Query Mate',
+            filename: 'index.html',
+            template: 'src/index.html',
+            chunks: ['index'],
+        }),
+        new HtmlWebpackPlugin({
+            title: 'Query Mate - Login',
+            filename: 'login.html',
+            template: 'src/login.html',
+            chunks: ['login'],
+        }),
+        new HtmlWebpackPlugin({
+            title: 'Query Mate - Signup',
+            filename: 'signup.html',
+            template: 'src/signup.html',
+            chunks: ['signup'],
+        }),
+        new HtmlWebpackPlugin({
+            title: 'Query Mate - Recovery',
+            filename: 'recovery.html',
+            template: 'src/recovery.html',
+            chunks: ['recovery'],
+        }),
+        new HtmlWebpackPlugin({
+            title: 'Query Mate',
+            filename: 'reset.html',
+            template: 'src/reset.html',
+            chunks: ['reset'],
+        }),
+        new HtmlWebpackPlugin({
+            title: 'Query Mate - Account',
+            filename: 'account.html',
+            template: 'src/account.html',
+            chunks: ['account'],
+        }),
+    ],
+}

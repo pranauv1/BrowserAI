@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= htmlWebpackPlugin.options.title%>
+    </title>
+</head>
+
+<body>
+    <div class="snack-msg"></div>
+    <section id="auth-container">
+        <div class="auth-area">
+            <h1 class="auth-type">Recovery</h1>
+            <h4 class="auth-desc">Forgot your password? Enter your registered email below. We’ll send a recovery!</h4>
+            <div class="auth-fields">
+                <h5 class="form-title">Email</h5>
+                <input class="email-input form-inputs" type="text" name="email" required>
+                <div class="auth-loading">
+                    <div class="loading-circ"></div>
+                </div>
+                <button class="recover-btn submit-btn">Send Recovery</button>
+            </div>
+            <div class="form-navigations">
+                <p class="sign-in-btn form-nav-btns">
+                    <a href="/login">Sign In</a>
+                </p>
+            </div>
+        </div>
+        <div class="demo-area">
+            <div class="sample">
+                <div class="smaple-chats-bg">
+                    <ul class="smaple-chats">
+                        <li class="smaple-usr-msg">What is the main context of this PDF?</li>
+                        <li class="smaple-ai-msg">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam
+                            pellentesque
+                            nunc non vestibulum ornare. Ut dignissim blandit dui, vel convallis justo blandit a. Proin
+                            dapibus dui nisl, et laoreet justo scelerisque in. Etiam non dolor at dolor interdum lacinia
+                            vel. Nunc ac lacus id lectus fermentum rutrum id in nisi. Vivamus commodo felis in ex.
+                        </li>
+                        <li class="smaple-usr-msg">What is the main context of this PDF?</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

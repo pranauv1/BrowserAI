@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QM-ADMIN</title>
+</head>
+
+<body>
+    <p>Total Users: {{ tot_users }}</p>
+    <div style="display: flex;">
+        <input name="email" type="email" class="search-email" cols="1" rows="1" placeholder="Search Email..."
+            style="width: 250px;"></input>
+        <button class="search-btn" style="cursor: pointer;">Search</button>
+    </div>
+
+    <div style="max-height: 250px; margin-top: 20px; border: 2px solid aqua; overflow-y: scroll;">
+        <h5>-- Unverified Users --</h5>
+        <ul>
+            {%for email in unveri_users%}
+            <li>{{email}}</li>
+            {%endfor%}
+        </ul>
+    </div>
+
+    <button class="logout-btn"
+        style="position: absolute; bottom: 0; right: 0; margin-bottom: 20px; margin-right: 20px; cursor: pointer;">Logout</button>
+</body>
+
+<script type="module" src="{{url_for('static',filename='index.js')}}"></script>
+
+</html>

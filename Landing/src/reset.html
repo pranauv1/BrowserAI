@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= htmlWebpackPlugin.options.title%>
+    </title>
+</head>
+
+<body>
+    <div class="snack-msg"></div>
+    <div id="pass-reset-container">
+        <h1 class="auth-type">Reset Your Password</h1>
+        <p class="auth-details">Enter your new password below and click submit.</p>
+        <h5 class="form-title">New Password</h5>
+        <input class="password-input form-inputs" type="password" name="password" required>
+        <div class="auth-loading">
+            <div class="loading-circ"></div>
+        </div>
+        <button class="submit-btn">Submit</button>
+    </div>
+</body>
+
+</html>
