@@ -10,6 +10,7 @@ module.exports = {
         recovery: path.resolve(__dirname, 'src/recovery.js'),
         reset: path.resolve(__dirname, 'src/reset.js'),
         account: path.resolve(__dirname, 'src/account.js'),
+        legal: path.resolve(__dirname, 'src/legal.js'),
     },
     output: {
         path: path.resolve(__dirname, 'dist'),
@@ -78,6 +79,12 @@ module.exports = {
             filename: 'account.html',
             template: 'src/account.html',
             chunks: ['account'],
+        }),
+         new HtmlWebpackPlugin({
+            title: 'Query Mate - Legal',
+            filename: 'legal.html',
+            template: 'src/legal.html',
+            chunks: ['legal'],
         }),
     ],
 }

@@ -1,0 +1,186 @@
+@import 'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,700;1,200&display=swap';
+
+$font-family-base: 'Archivo', Arial, sans-serif;
+$font-family-second: 'Segoe UI', sans-serif, Georgia;
+$blackColor: #131313;
+$darkBlueColor: #202637;
+$blueColor: #325DFF;
+$chatBubbleBlueColor: #6b8afd;
+$chatBubbleBlackColor: #2E333D;
+$whiteColor: #EFEFF3;
+$beigeColor: #F6ECDB;
+$greyColor: #848484;
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family-base;
+    color: $blackColor;
+    background-color: $beigeColor;
+    display: flex;
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+.navigator {
+    max-width: 25vw;
+    height: 100vh;
+    overflow-y: scroll;
+    padding-right: 10px;
+    padding-bottom: 20px;
+
+    &::-webkit-scrollbar {
+        width: 0.4em;
+    }
+
+    Track &::-webkit-scrollbar-track {
+        background: $darkBlueColor;
+    }
+
+    /* Handle */
+    &::-webkit-scrollbar-thumb {
+        /* color of the scrollbar handle */
+        background: $greyColor;
+        /* rounded corners of the handle */
+        border-radius: 4px;
+    }
+
+    /* Handle on hover */
+    &::-webkit-scrollbar-thumb:hover {
+        /* color of the scrollbar handle on hover */
+        background: $darkBlueColor;
+    }
+
+
+    .logo {
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        color: $blackColor;
+        cursor: pointer;
+    }
+
+    #main-logo {
+        max-height: 50px;
+        max-width: 50px;
+    }
+
+    .logo-title {
+        font-size: 1.8em;
+        font-weight: 900;
+    }
+
+    .nav-title {
+        font-family: $font-family-second;
+        padding: 0;
+        margin: 0;
+        margin-left: 22px;
+        margin-top: 20px;
+        font-size: 1.1em;
+        color: $chatBubbleBlackColor;
+        cursor: pointer;
+    }
+
+    .nav-title:hover {
+        color: $blueColor;
+    }
+
+    .nav-contents {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        font-size: 0.82em;
+        margin-left: 40px;
+        margin-top: 10px;
+
+        .nav-contents-list {
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        .nav-contents-list:hover {
+            color: $chatBubbleBlueColor;
+        }
+    }
+}
+
+.content {
+    height: 100vh;
+    width: 75vw;
+    padding-left: 8vw;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-top: 20px;
+    overflow-y: scroll;
+
+    .content-section {
+        margin-bottom: 50px;
+
+        .title {
+            padding: 0;
+            margin: 0;
+            margin-top: 14px;
+            font-size: 2em;
+            font-family: $font-family-second;
+            margin-left: -12px;
+            margin-bottom: 24px;
+            color: $darkBlueColor;
+        }
+
+        .subtitle {
+            padding: 0;
+            margin: 0;
+            margin-top: 18px;
+            font-family: $font-family-second;
+            font-weight: 500;
+        }
+
+        .desc {
+            padding: 0;
+            margin: 0;
+            margin-top: 8px;
+            margin-left: 10px;
+        }
+    }
+}
+
+
+@media (max-width: 769px) {
+    /* Styles applied when the width is less than 768 Mostly Tablets*/
+
+    .navigator {
+        #main-logo {
+            max-height: 35px;
+            max-width: 35px;
+        }
+
+        .logo-title {
+            font-size: 1.5em;
+        }
+    }
+
+    .content {
+        width: 70vw;
+    }
+
+}
+
+@media (max-width: 641px) {
+
+    /* Styles applied when the width is less than 640 Mostly Mobiles phones*/
+
+    .navigator {
+        display: none;
+    }
+
+    .content {
+        padding-left: 15px;
+        width: 90vw;
+    }
+}
