@@ -9,8 +9,7 @@ import json
 from datetime import datetime
 from google.cloud import translate_v2 as translate
 
-# OPENAI_API = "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" OLD ACC
-OPENAI_API = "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"
+OPENAI_API = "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"
 
 # Default Chunk size for cc documents
 CHUNK_SIZE = 1000

@@ -579,15 +579,10 @@ def general_query():
         current_user = get_jwt_identity()
         # validate user
         user_name = is_user_valid(current_user)
-        # TEMP
-        REPLY_ERROR["tabID"] = inputs["tabID"]
-        REPLY_ERROR["replay"] = "This is a test message from server"
-        reply = REPLY_ERROR
-        # TEMP
         # Do Query
-        # reply = query.general_query(inputs, user_name)
+        reply = query.general_query(inputs, user_name)
         # Update Usage & Get balance
-        balance = update_usage(current_user, "general", 10)  # reply["usage"])
+        balance = update_usage(current_user, "general", reply["usage"])
         reply["balance"] = balance
         status_code = 200
 

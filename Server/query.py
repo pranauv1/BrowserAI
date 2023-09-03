@@ -22,8 +22,7 @@ import re
 
 os.environ['GOOGLE_APPLICATION_CREDENTIALS'] = r'GoogleServices.json'
 
-# OPENAI_API = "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" OLD ACC
-OPENAI_API = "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"
+OPENAI_API = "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"
 embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API)  # max tokens 8000
 llm = OpenAI(temperature=0.6, openai_api_key=OPENAI_API)  # max tokens 4000
 chat_llm = ChatOpenAI(
@@ -450,7 +449,8 @@ def delete_embeddings(tabID):
     if os.path.isdir(f"{path}"):
         # Delete DB for this tabID
         chromadb.Client(Settings(
-            persist_directory=f"{path}"
+            persist_directory=f"{path}",
+            allow_reset=True
         )).reset()
         # Delete Directory
         shutil.rmtree(f"{path}",  ignore_errors=True)
