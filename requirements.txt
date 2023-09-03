@@ -91,6 +91,7 @@ python-dateutil=2.8.2=pypi_0
 python-dotenv=1.0.0=pypi_0
 python_abi=3.11=2_cp311
 pyyaml=6.0.1=pypi_0
+regex=2023.8.8=pypi_0
 requests=2.31.0=pyhd8ed1ab_0
 rsa=4.9=pypi_0
 setuptools=68.1.2=pyhd8ed1ab_0
@@ -102,6 +103,7 @@ starlette=0.27.0=pypi_0
 stripe=2.49.0=pyhd3eb1b0_0
 sympy=1.12=pypi_0
 tenacity=8.2.3=pypi_0
+tiktoken=0.4.0=pypi_0
 tk=8.6.12=h2bbff1b_0
 tokenizers=0.13.3=pypi_0
 tqdm=4.66.1=pypi_0
