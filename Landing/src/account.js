@@ -314,7 +314,7 @@ function openClosePopup(act, popType) {
         } else if (popType == "paymentSuccess") {
             popupScreen.style.display = 'block';
             popupTitle.innerText = "✅ Success";
-            popupDesc.innerHTML = "Your payment was successfull👍, and your account has been reloaded with 300,000 tokens.<br><br>Happy querying 😁<br><br><i>Make sure to refresh the extension by clicking the three dots on the top right corner to update the balance.</i>";
+            popupDesc.innerHTML = "Your payment was successfull👍, and your account has been reloaded with 350,000 tokens.<br><br>Happy querying 😁<br><br><i>Make sure to refresh the extension by clicking the three dots on the top right corner to update the balance.</i>";
             supMsgSendBtn.style.display = 'none';
             finalDelAccBtn.style.display = 'none';
             spportMsgInput.style.display = 'none';

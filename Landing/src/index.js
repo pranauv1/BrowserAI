@@ -218,22 +218,22 @@ sendMsgBtn.addEventListener('click', function () {
             var aiMessage = '<li class="ai-msg">A reply from AI.</li>';
             switch (demoTextField.innerText) {
                 case 'Summary':
-                    aiMessage = '<li class="ai-msg">A summary of a YouTube video, This shoud be a little lengthy. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolorem modi in quod amet labore molestiae, rerum adipisci obcaecati quibusdam a possimus sit magnam, maxime dignissimos.</li>';
+                    aiMessage = '<li class="ai-msg">Limahuli Garden Preserve is a botanical garden and nature preserve located on the North Shore of Kauai in the Hawaiian Islands. It is home to rare plants and trees which are an integral part of Hawaiian culture and language, and serves as a model of how humanity can be connected to and benefit from nature.</li>';
                     break;
-                case 'List down all the spices mentioed in this video':
-                    aiMessage = '<li class="ai-msg">1: Lorem<br>2: ipsum dolor<br>3: sit amet<br>4: consectetur<br>5: adipisicing<br>6: elit</li>';
+                case 'List down all the spices mentioned in this video':
+                    aiMessage = '<li class="ai-msg">1:olena<br><br>Reference(s):<br>0:01:02</li>';
                     break;
                 case 'When is this meeting scheduled?':
-                    aiMessage = '<li class="ai-msg">The meeting is scheduled on 7th July at 14:00.</li>';
+                    aiMessage = '<li class="ai-msg">The meeting is scheduled to take place on June 6th.</li>';
                     break;
-                case "I'm not available on that time, write a response email back":
-                    aiMessage = '<li class="ai-msg">Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem autem laboriosam iure fugit porro in, voluptate molestiae maiores dicta, nam architecto. Maiores, impedit deserunt eligendi velit nobis doloribus dolores modi praesentium quas placeat similique perferendis est? Ad excepturi reiciendis ut minus quae exercitationem nobis sit animi numquam quam ducimus dolorum, unde alias quidem ex optio vitae suscipit quod beatae totam!</li>';
+                case "I'm not available on that date, write a response email back":
+                    aiMessage = '<li class="ai-msg">Dear [Sender\'s Name],<br><br>Thank you for extending the invitation to join the online meeting on AI and Programming. I appreciate the opportunity to contribute to the discussion. However, I regret to inform you that I am not available on June 6th and will not be able to attend the meeting.<br><br>I apologize for any inconvenience caused and appreciate your understanding. If there are any future events or meetings related to AI and Programming, please do not hesitate to reach out to me. I would be more than happy to participate.<br><br>Thank you once again for considering me for this meeting. I hope it is a successful and insightful event.<br><br>Best regards,<br>[Your Name]</li>';
                     break;
-                case 'When is the main context of this PDF?':
-                    aiMessage = '<li class="ai-msg">This PDF is about bitcoin and how it works.</li>';
+                case 'What is the main context of this PDF?':
+                    aiMessage = '<li class="ai-msg">The main context of this PDF is the COVID-19 pandemic and its impact on various aspects such as the use of masks, digital tools for contact tracing, polio surveillance, air travel, and global statistics related to COVID-19 cases and deaths.</li>';
                     break;
                 case 'List down all the terms mentioned in this page':
-                    aiMessage = '<li class="ai-msg">1:</li>';
+                    aiMessage = '<li class="ai-msg">The terms mentioned in this page are:<br><br>- Terms of Service<br>- Acceptance of Terms<br>- User Eligibility<br>- Service Description<br>- User Obligations<br>- Payment Terms<br>- Privacy and Data Handling<br>- Termination<br>- Disclaimer of Warranties<br>- Limitation of Liability<br>- Privacy Policy<br>- Data Collection<br>- Data Usage<br>- Data Sharing<br>- Cookies and Tracking<br>- User Rights<br>- Security Measures<br>- Disclaimer<br>- Contact Information<br>- Compliance with Laws<br>- User Conduct<br>- Feedback and User Content<br>- Dispute Resolution<br>- Changes to Terms<br>- Changes to Policy<br>- Indemnification<br>- Refund & Usage Policy<br>- No Refunds<br>- Token Usage<br>- Token Usage Calculation<br>- Unforeseen Circumstances<br>- Quality of Service<br>- Policy Changes<br>- Cookies Policy<br>- Types of Cookies<br>- Purpose of Cookies<br>- User Consent</li>';
                     break;
             }
             setTimeout(function () {
@@ -319,7 +319,7 @@ function main() {
         .to('.yt-txt-two-slde-frm-lft', { marginLeft: 0, duration: 18, ease: "Cric.easeOut" })
         //Chat demo for that use case
         .to(clickMeIcon, { opacity: 1, duration: 0 })
-        .to(demoTextField, { innerText: "List down all the spices mentioed in this video", duration: 18 })
+        .to(demoTextField, { innerText: "List down all the spices mentioned in this video", duration: 18 })
         //Hiding chat demos fields
         .to(clickMeIcon, { opacity: 0, duration: 0 })
         .to(demoTextField, { innerText: ".", duration: 8 })
@@ -385,7 +385,7 @@ function main() {
         .to('.gm-txt-two-slde-frm-lft', { marginLeft: 0, duration: 18, ease: "Cric.easeOut" })
         //Chat demo for that use case
         .to(clickMeIcon, { opacity: 1, duration: 0 })
-        .to(demoTextField, { innerText: "I'm not available on that time, write a response email back", duration: 18 })
+        .to(demoTextField, { innerText: "I'm not available on that date, write a response email back", duration: 18 })
         //Hiding chat demos fields
         .to(clickMeIcon, { opacity: 0, duration: 0 })
         .to(demoTextField, { innerText: ".", duration: 18 })
@@ -440,7 +440,7 @@ function main() {
         //Chat demo for that use case
         .to(blinkingCursor, { display: "block", duration: 4 })
         .to(clickMeIcon, { opacity: 1, duration: 0 })
-        .to(demoTextField, { innerText: "When is the main context of this PDF?", duration: 18 })
+        .to(demoTextField, { innerText: "What is the main context of this PDF?", duration: 18 })
         //Hiding chat demos fields
         .to(clickMeIcon, { opacity: 0, duration: 0 })
         .to(demoTextField, { innerText: ".", duration: 18 })
