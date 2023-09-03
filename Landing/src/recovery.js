@@ -68,3 +68,20 @@ siginBtn.addEventListener('click', () => {
         tryRecovery(emailInput.value);
     }
 });
+
+function updateChatSample() {
+    //Based on screen size removes last message from the sample chat demo
+    if (window.innerHeight < 863) {
+        //Remove last one element from smaple-chats
+        const sampleChatBox = document.querySelector('.smaple-chats');
+        sampleChatBox.lastElementChild.remove();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    updateChatSample();
+});
+
+window.addEventListener('resize', function () {
+    updateChatSample();
+});

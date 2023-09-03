@@ -508,6 +508,15 @@ function isMobileTablet() {
     return check;
 }
 
+function updateChatSample() {
+    //Based on screen size removes last message from the sample chat demo
+    if (window.innerHeight < 863) {
+        //Remove last one element from smaple-chats
+        const sampleChatBox = document.querySelector('.smaple-chats');
+        sampleChatBox.lastElementChild.remove();
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     if (isMobileTablet()) {
         //Site disabled for mobile/tablet devices
@@ -521,6 +530,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     main();
     showSrollIcon();
+    updateChatSample();
 });
 
 function resetAllAnimations() {
@@ -544,6 +554,7 @@ window.addEventListener('resize', function () {
     //Resetting scrolls if resized
     clearTimeout(resizeWait);
     resizeWait = setTimeout(resetAllAnimations, 100);
+    updateChatSample();
 });
 
 
