@@ -419,7 +419,7 @@ def stripe_session():
     session = stripe.checkout.Session.create(
         line_items=[
             {
-                'price': 'price_1NZnwwFxtW57kbXoBt98Dr5N',
+                'price': 'price_1NmBEfFxtW57kbXoVCddEOV4',
                 'quantity': 1,
             }
         ],
@@ -464,8 +464,8 @@ def stripe_webhooks():
         notif_time = datetime.now().strftime("%d-%m-%y %H:%M:%S")
         db = PyMongo(current_app).db
         db.users.update_one({"user_id": user_id}, {
-                            "$inc": {"tokens_remaining": 350000},
-                            "$push": {"activity": {notif_time: "🎉 Thank you! Your purchase for $20 was successful."}}})
+                            "$inc": {"tokens_remaining": 700000},
+                            "$push": {"activity": {notif_time: "🎉 Thank you! Your purchase for $12.99 was successful."}}})
     return {}, 200
 
 

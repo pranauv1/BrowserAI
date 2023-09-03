@@ -26,7 +26,7 @@ OPENAI_API = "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"
 embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API)  # max tokens 8000
 llm = OpenAI(temperature=0.6, openai_api_key=OPENAI_API)  # max tokens 4000
 chat_llm = ChatOpenAI(
-    temperature=0, model_name="gpt-3.5-turbo-16k", openai_api_key=OPENAI_API)  # max tokens for 'gpt-3.5-turbo' is 4000, while 'gpt-3.5-turbo-16k' provides 16k tokens
+    temperature=0, model_name="gpt-3.5-turbo-16k", openai_api_key=OPENAI_API)  # Approx cost is about $0.10 for 20,000 Tokens
 MAX_ITERATIONS = 4
 
 # Default Reply template
@@ -39,10 +39,10 @@ REPLY_TO_SEND = {"tabID": "",
 def youtube_query(inputs, user_name):
     global REPLY_TO_SEND
     """
-    1: If Request is summary then return summary NOTE: 1058 Tokens cost $0.02116
+    1: If Request is summary then return summary
     2: Get CC of video
     3: Chunk those CC, Create embeddings and get vectorDB
-    4: Get YT_QA Chain NOTE: 906 Tokens cost 0.00181USD
+    4: Get YT_QA Chain
     5: Get timestamps based on source_docs
     """
 
@@ -215,7 +215,7 @@ def gmail_query(inputs, user_name):
     1: Validate email message
     2: Remove white spaces and line breakes
     3: Chcek length of text
-    4: Get LLM Chain and Run NOTE: 321 Tokens cost 0.000642USD
+    4: Get LLM Chain and Run
     4: TODO Create Embeddings if emails length in too large
     5: Format HTML Response and send
     """
@@ -274,7 +274,7 @@ def general_query(inputs, user_name):
     1: Validate text
     2: Format Text and create a list of texts
     3: Check length of text
-    4: Get LLM Chain and Run NOTE: 2615 Tokens cost 0.00522USD
+    4: Get LLM Chain and Run
     4: TODO Create Embeddings if text length in too large
     5: Format HTML Response and send
     """
