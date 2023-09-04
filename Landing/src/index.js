@@ -132,8 +132,8 @@ document.addEventListener('keydown', function (e) {
 
 // Add event listener to capture mouse wheel scrolling
 document.addEventListener('wheel', function (e) {
-    if (e.target.className != 'chat-demo' && e.target.className != 'human-msg' && e.target.className != 'ai-msg' && e.target.className != 'AI_is_loading') {
-        // Alowing window scrolling anywhere out of chat-demo (chat-demo got it's own scrolling when scroll height reaches)
+    if (e.target.className != 'chat-demo' && e.target.className != 'human-msg' && e.target.className != 'ai-msg' && e.target.className != 'AI_is_loading' && e.target.className != 'faq' && e.target.className != 'faq-q' && e.target.className != 'faq-a' && e.target.className != 'faq-container') {
+        // Alowing window scrolling anywhere out of chat-demo and faq-container (chat-demo & faq-container got it's own scrolling when scroll height reaches)
         // Cross-browser wheel delta
         var delta = Math.max(-1, Math.min(1, (e.wheelDelta || -e.deltaY || -e.detail)));
         if (delta < 0) {
@@ -513,7 +513,9 @@ function updateChatSample() {
     if (window.innerHeight < 863) {
         //Remove last one element from smaple-chats
         const sampleChatBox = document.querySelector('.smaple-chats');
-        sampleChatBox.lastElementChild.remove();
+        if (sampleChatBox.lastElementChild) {
+            sampleChatBox.lastElementChild.remove();
+        }
     }
 }
 

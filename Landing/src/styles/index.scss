@@ -732,11 +732,36 @@ footer {
     }
 
     .faq-container {
-        height: 250px;
+        max-height: 250px;
         width: 85vw;
         margin-top: -15px;
         margin-left: 35px;
         font-family: $font-family-second;
+        overflow-y: scroll;
+
+        &::-webkit-scrollbar {
+            width: 0.4em;
+            height: 0.4em;
+        }
+
+        /* Track 
+        &::-webkit-scrollbar-track {
+            background: $greyColor;
+        }*/
+
+        /* Handle */
+        &::-webkit-scrollbar-thumb {
+            /* color of the scrollbar handle */
+            background: $whiteColor;
+            /* rounded corners of the handle */
+            border-radius: 4px;
+        }
+
+        /* Handle on hover */
+        &::-webkit-scrollbar-thumb:hover {
+            /* color of the scrollbar handle on hover */
+            background: $greyColor;
+        }
 
         .faq-q {
             font-size: 1em;
@@ -921,6 +946,21 @@ footer {
 
         .click-me-icon {
             right: 17vw;
+        }
+    }
+
+    footer {
+        .footer-titles {
+            padding-left: 150px;
+        }
+
+        .pricing-info {
+            margin-left: 210px;
+        }
+
+        .faq-container {
+            width: 80vw;
+            margin-left: 210px;
         }
     }
 
