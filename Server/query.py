@@ -12,7 +12,6 @@ from langchain.llms import OpenAI
 from langchain.chat_models import ChatOpenAI
 from langchain.callbacks import get_openai_callback
 
-import chromadb
 from chromadb.config import Settings
 
 from embeddings import CreateEmbeddings
@@ -91,7 +90,8 @@ def youtube_query(inputs, user_name):
     else:
         # if exist then asign that as DB for this call
         vector_db = Chroma(persist_directory=vector_path,
-                           embedding_function=embeddings)
+                           embedding_function=embeddings,
+                           client_settings=Settings(allow_reset=True))
         # get language from vectorDB
         with open(f"{vector_path}/doc_details.json") as f:
             vector_db_details = json.load(f)
@@ -161,6 +161,9 @@ def youtube_query(inputs, user_name):
     # HTML Formatting
     final_answer = final_answer.replace('\n', '<br>')
     REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = final_answer, False
+
+    # Stop the vectorDB
+    vector_db._client.stop()
     return REPLY_TO_SEND
 
 
@@ -367,7 +370,8 @@ def pdf_query(inputs, user_name):
     else:
         # if exist then asign that as DB for this call
         vector_db = Chroma(persist_directory=vector_path,
-                           embedding_function=embeddings)
+                           embedding_function=embeddings,
+                           client_settings=Settings(allow_reset=True))
         # get language from vectorDB
         with open(f"{vector_path}/doc_details.json") as f:
             vector_db_details = json.load(f)
@@ -421,6 +425,9 @@ def pdf_query(inputs, user_name):
     else:
         show_ref = False
 
+    if len(out['source_documents']) == 0:
+        show_ref = False
+
     # 4: HTML Formatting
     if show_ref == True:
         # getting page number for reference
@@ -432,12 +439,15 @@ def pdf_query(inputs, user_name):
 
     final_answer = final_answer.replace('\n', '<br>')
     REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = final_answer, False
+
+    # Stop the vectorDB
+    vector_db._client.stop()
     return REPLY_TO_SEND
 
 
 def delete_embeddings(tabID):
     """
-    Deletes the embeddings stored locally under the path tabID.
+    Deletes the embeddings and files stored locally under the path tabID.
 
     Args:
         tabID (str): Tab ID from chrome.
@@ -447,13 +457,8 @@ def delete_embeddings(tabID):
     """
     path = tabID
     if os.path.isdir(f"{path}"):
-        # Delete DB for this tabID
-        chromadb.Client(Settings(
-            persist_directory=f"{path}",
-            allow_reset=True
-        )).reset()
         # Delete Directory
-        shutil.rmtree(f"{path}",  ignore_errors=True)
+        shutil.rmtree(f"{path}")
 
 
 def format_chat_history(chat_history: list, user_name: str):

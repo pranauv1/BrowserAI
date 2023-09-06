@@ -9,6 +9,8 @@ import json
 from datetime import datetime
 from google.cloud import translate_v2 as translate
 
+from chromadb.config import Settings
+
 OPENAI_API = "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"
 
 # Default Chunk size for cc documents
@@ -118,7 +120,7 @@ class CreateEmbeddings(object):
         # Create Embeddings
         embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API)
         vector_db = Chroma.from_documents(
-            pages, embeddings, persist_directory=self.vector_path)
+            pages, embeddings, persist_directory=self.vector_path, client_settings=Settings(allow_reset=True))
 
         # presiting the vectorDB
         vector_db.persist()
@@ -151,7 +153,7 @@ class CreateEmbeddings(object):
 
         # initializing vector db
         vector_db = Chroma.from_documents(
-            docs, embeddings, persist_directory=self.vector_path)
+            docs, embeddings, persist_directory=self.vector_path, client_settings=Settings(allow_reset=True))
 
         # presiting the vectorDB
         vector_db.persist()
