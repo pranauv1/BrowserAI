@@ -19,9 +19,22 @@ def signup():
     return send_from_directory("dist", "signup.html")
 
 
+@views.route("/recovery")
+def recovery():
+    return send_from_directory("dist", "recovery.html")
+
+@views.route("/reset")
+def reset():
+    return send_from_directory("dist", "reset.html")
+
 @views.route("/account")
 def account():
     return send_from_directory("dist", "account.html")
+
+
+@views.route("/legal")
+def legal():
+    return send_from_directory("dist", "legal.html")
 
 
 @views.route('/<path:filename>')

@@ -7,7 +7,7 @@
     <title>
         Query Mate - Account
     </title>
-<script defer src="accountebff5fdd99a12ea34aba.js"></script></head>
+<script defer src="account44d2bf22c33a43c8c866.js"></script></head>
 
 <body>
     <div class="snack-msg"></div>
@@ -19,8 +19,13 @@
                 placeholder="Type your message here..."></textarea>
             <div class="popup-actions">
                 <button class="pop-act pop-close-btn">Close</button>
+                <button class="pop-act pop-ok-btn">Ok</button>
                 <button class="pop-act send-msg-btn">Send</button>
                 <button class="pop-act final-del-acc-btn">Delete My Account</button>
+                <div class="popup-action-loading">
+                    <div class="loading-circ">
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -61,7 +66,14 @@
                     </div>
                 </div>
             </div>
-            <button class="buy-words-btn">Buy Words</button>
+            <div class="token-btn-loading">
+                <div class="loading-circ">
+                </div>
+            </div>
+            <button class="buy-tokens-btn">Buy Tokens ($12.99)</button>
+            <div class="buy-details-hover">
+                <p class="buy-details-desc">Get 700,000 Tokens for just $12.99<br><i>Priced at $0.0000185 / Token</i></p>
+            </div>
             <button class="support-btn other-btn">
                 <img id="support-icon" class="other-btn-icon" alt="Support Icon">
                 Support
@@ -97,6 +109,9 @@
                 <p class="time-selector-desc">
                     Showing usage for the last 7 Days
                 </p>
+                <p class="chart-no-data-msg">
+                    No data available.
+                </p>
                 <div class="chart-loading">
                     <div class="loading-circ">
                     </div>
@@ -109,13 +124,13 @@
                 <div class="overview-container">
                     <h2 class="overview-title">Overview</h2>
                     <div class="overview-card">
-                        <img id="words-left-icon" class="oc-icon" alt="Words Balance">
-                        <p class="words-balance oc-desc">You have <span class="wrd-balance oc-number"></span>
-                            words left.</p>
+                        <img id="tokens-left-icon" class="oc-icon" alt="Tokens Balance">
+                        <p class="Tokens-balance oc-desc">You have <span class="tkn-balance oc-number">0</span>
+                            tokens left.</p>
                     </div>
                     <div class="overview-card">
                         <img id="success-query-icon" class="oc-icon" alt="Successful Queries">
-                        <p class="success-query oc-desc">You have made <span class="suc-qry oc-number"></span>
+                        <p class="success-query oc-desc">You have made <span class="suc-qry oc-number">0</span>
                             successful queries so far.</p>
                     </div>
                 </div>
@@ -134,31 +149,31 @@
         <div class="breakdown-container">
             <div>
                 <h2 class="breakdown-title">Usage Breakdown</h2>
-                <p class="breakdown-desc">Total words used in the last 7 Days</p>
+                <p class="breakdown-desc">Total tokens used in the last 7 Days</p>
             </div>
             <div class="breakdowns">
                 <div class="breakdown-card">
                     <img id="yt-card-icon" class="breakdown-card-icon" alt="YouTubeIcon">
                     <p class="breakdown-card-usage">
-                        <span class="bc-usage-number yt-breakdown"></span><br>Words Used
+                        <span class="bc-usage-number yt-breakdown">0</span><br>Tokens Used
                     </p>
                 </div>
                 <div class="breakdown-card bc-card-pdf">
                     <img id="pdf-card-icon" class="breakdown-card-icon" alt="PDFIcon">
                     <p class="breakdown-card-usage">
-                        <span class="bc-usage-number pdf-breakdown"></span><br>Words Used
+                        <span class="bc-usage-number pdf-breakdown">0</span><br>Tokens Used
                     </p>
                 </div>
                 <div class="breakdown-card bc-card-gen">
                     <img id="gen-card-icon" class="breakdown-card-icon" alt="WebIcon">
                     <p class="breakdown-card-usage">
-                        <span class="bc-usage-number gen-breakdown"></span><br>Words Used
+                        <span class="bc-usage-number gen-breakdown">0</span><br>Tokens Used
                     </p>
                 </div>
                 <div class="breakdown-card bc-card-gm">
                     <img id="gm-card-icon" class="breakdown-card-icon" alt="GmailIcon">
                     <p class="breakdown-card-usage">
-                        <span class="bc-usage-number gm-breakdown"></span><br>Words Used
+                        <span class="bc-usage-number gm-breakdown">0</span><br>Tokens Used
                     </p>
                 </div>
             </div>

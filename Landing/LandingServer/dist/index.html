@@ -7,7 +7,7 @@
     <title>
         Query Mate
     </title>
-<script defer src="indexb410a4c930acada716f8.js"></script></head>
+<script defer src="indexfcc6d25de3e5159a340b.js"></script></head>
 
 <body>
     <section id="main-body">
@@ -49,14 +49,19 @@
             <div class="sample">
                 <div class="smaple-chats-bg">
                     <ul class="smaple-chats">
-                        <li class="smaple-usr-msg">What is the main context of this PDF?</li>
-                        <li class="smaple-ai-msg">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam
-                            pellentesque
-                            nunc non vestibulum ornare. Ut dignissim blandit dui, vel convallis justo blandit a. Proin
-                            dapibus dui nisl, et laoreet justo scelerisque in. Etiam non dolor at dolor interdum lacinia
-                            vel. Nunc ac lacus id lectus fermentum rutrum id in nisi. Vivamus commodo felis in ex.
-                        </li>
-                        <li class="smaple-usr-msg">What is the main context of this PDF?</li>
+                        <li class="smaple-usr-msg">What is the main context of this video?</li>
+                        <li class="smaple-ai-msg">The video is about Limahuli Garden Preserve, a botanical garden and
+                            nature preserve in Hawaii, and the importance of protecting and restoring the rare and
+                            endangered plants found there.</li>
+                        <li class="smaple-usr-msg">Are there any specific plants mentioned?</li>
+                        <li class="smaple-ai-msg">Yes, there are specific plants mentioned such as olena, uhiuhi, and
+                            the state flower.</li>
+                        <li class="smaple-usr-msg">How many uhiuhi trees are there?</li>
+                        <li class="smaple-ai-msg">There are only two uhiuhi trees left on the island of
+                            Kauai.<br><br>Reference(s):<br>0:01:41</li>
+                        <li class="smaple-usr-msg">How big is Limahuli Garden?</li>
+                        <li class="smaple-ai-msg">Limahuli Garden is a 1,000 acre botanical garden and nature
+                            preserve.<br><br>Reference(s):<br>0:00:32</li>
                     </ul>
                 </div>
             </div>
@@ -177,31 +182,90 @@
                 <img id="scroll-top" alt="ScrollToTop">
             </div>
             <div class="pricing-info">
-                <h5 class="priced-at">Priced at $0.01 / word</h5>
-                <h4 class="price-final">Pay As You Query:<span class="price"> $20 / 350,000 words</span><span
+                <h5 class="priced-at">Priced at $0.0000185 / Token</h5>
+                <h4 class="price-final">Pay As You Query:<span class="price"> $12.99 / 700,000 Tokens</span><span
                         class="price-info"> (should be pre-purchased)</span></h4>
-                <h5 class="offer"><span class="sing-up-now"><a href="/signup">Sign
-                            Up</a></span>
-                    now and get 125,000 words for free<span class="price-info"> (limited time)</span></h6>
             </div>
             <h1 class="faq-title footer-titles">FAQ</h1>
             <div class="faq-container">
                 <div class='faq'>
-                    <h3 class="faq-q">1: How many languages does Query Mate support? <img id="faq-arrow"></h3>
-                    <p class="faq-a">Query Mate supports multiple languages, If your language is not available by
-                        default
-                        you can configure it in your account settings.</p>
+                    <h3 class="faq-q">1: How many languages does QueryMate support? <img id="faq-arrow"></h3>
+                    <p class="faq-a">Currently QueryMate supports English, Mandarin, Hindi, Spanish, French, Arabic &
+                        Tamil.</p>
                 </div>
 
                 <div class='faq'>
-                    <h3 class="faq-q">2: Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque sequi natus, a
-                        veritatis rem amet, voluptatibus in fugit deleniti, possimus nostrum veniam distinctio dicta
-                        vel?
+                    <h3 class="faq-q">2: How does token usage calculated?
                         <img id="faq-arrow">
                     </h3>
-                    <p class="faq-a">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sed fuga fugiat molestias
-                        in,
-                        placeat animi.</p>
+                    <p class="faq-a"><b>Total Token Usage = Your Query Tokens+ Previous Chats Tokens+ Browsing Content
+                            Tokens+ AI Response Tokens</b>
+                        <br><br>Scenario 1 <i>(Watching a YouTube video)</i>:
+                        <br> 1. Your Query Tokens: "What is the main context of this video?" - <i>(Has approx 7
+                            tokens)</i>
+                        <br> 2. Previous Chats Tokens: " " - <i>Token count depends on the previous chats, (Since there
+                            are no
+                            previous chats in the case, the token count will be 0)</i>
+                        <br> 3. Browsing Content Tokens: "The Video" - <i>Token count depends on the video length,
+                            (Let's imagine
+                            this video has 1500 tokens)</i>
+                        <br> 4. AI Response Tokens: "The video is about Limahuli Garden Preserve, a botanical garden and
+                        nature
+                        preserve in Hawaii, and the importance of protecting and restoring the rare and endangered
+                        plants found there." - <i>(Has approx 36 Tokens)</i>
+                        <br> So, Total Tokens Used = 7 + 0 + 1500 + 36 = 1543 Tokens
+                        <br><br>Scenario 2 <i>(Reading a blog with approx 3000 words)</i>:
+                        <br> <i>This blog can contain atleast 2300 tokens.</i> Each time you query something about the
+                        blog, These 2300 tokens (a.k.a Browsing Content Tokens) + Your Query Tokens + Previous Chats
+                        Tokens (if any) + AI Response Tokens
+                        will be counted towards final token usage.
+                    </p>
+                </div>
+
+                <div class='faq'>
+                    <h3 class="faq-q">3: How to save more tokens?
+                        <img id="faq-arrow">
+                    </h3>
+                    <p class="faq-a">Clearing your previous chats can reduce token usage, but will result in inaccurate
+                        AI responses from the previous questions.
+                        <br><i>Note - You can clear the chats by clicking on the three dots on the top right corner and
+                            click "Clear"</i>
+                    </p>
+                </div>
+
+                <div class='faq'>
+                    <h3 class="faq-q">4: What consumes more tokens?
+                        <img id="faq-arrow">
+                    </h3>
+                    <p class="faq-a">Asking for summary of a YouTube video consumes more tokens, especially if the video
+                        length is too long.
+                        <br><i>For example, if the video length is 3 hours, "Summarize" could consume anywhere in
+                            between 25K tokens to 50K tokens.</i>
+                        <br>Note - Querying general questions <i>(eg: What is the main context of this video?)</i>
+                        will not consume too much tokens even if the video length in 3 hours.
+                    </p>
+                </div>
+
+                <div class='faq'>
+                    <h3 class="faq-q">5: Does the purchased tokens have an expiration?
+                        <img id="faq-arrow">
+                    </h3>
+                    <p class="faq-a">Nope, Tokens will remain as it is unless if you use them.</p>
+                </div>
+
+                <div class='faq'>
+                    <h3 class="faq-q">6: What happens if I purchase tokens multiple times?
+                        <img id="faq-arrow">
+                    </h3>
+                    <p class="faq-a">Your token balance will keep on increasing untill you stop purchasing.</p>
+                </div>
+
+                <div class='faq'>
+                    <h3 class="faq-q">7: Can I get a refund for the tokens if I did not use any?
+                        <img id="faq-arrow">
+                    </h3>
+                    <p class="faq-a">Nope, as mentioned in the <a href="/legal">"Terms & Privacy"</a> section, Tokens
+                        once purchased cannot be exchanged, refunded or transferred to another account.</p>
                 </div>
             </div>
             <div class="tc-container">
@@ -214,8 +278,8 @@
 
     <section id="unavailable-body">
         Uh Oh! Query Mate is not available for mobile devices :(<br>
-        <div class="unavailable-desc">However you can <span class="unavailable-signin"><a
-                    href="/login">access your account here</a></span></div>
+        <div class="unavailable-desc">However you can <span class="unavailable-signin"><a href="/login">access your
+                    account here</a></span></div>
     </section>
 </body>
 
