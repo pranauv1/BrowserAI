@@ -39,7 +39,7 @@ async function trySignup(email, password, name) {
         });
         if (response.ok) {
             //Call account page
-            window.location.href = "account.html";
+            window.location.href = "account";
         } else {
             if (response.status >= 500 && response.status < 600) {
                 console.error(`Server Error: ${response.statusText}`);

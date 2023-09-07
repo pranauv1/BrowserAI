@@ -288,7 +288,7 @@ popOkBtn.addEventListener('click', () => {
     /*This ok button is displyed when user is redirected from stripe checkout,
     The redirect comes with some params such as sessionID, so in order to clear those params we reload this page with out any params
     */
-    window.location.href = "account.html";
+    window.location.href = "account";
 });
 
 function openClosePopup(act, popType) {
