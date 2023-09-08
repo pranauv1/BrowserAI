@@ -4,14 +4,15 @@ import os
 from flask_jwt_extended import JWTManager
 from datetime import timedelta
 
+HOST_MACHINE_IP = "172.25.112.1"
+
 config = {
-    "DEBUG": True,
-    "TESTING": True,
+    "DEBUG": False,
+    "TESTING": False,
     "TEMPLATES_AUTO_RELOAD": True,
     "SESSION_PERMANENT": False,
     "SESSION_TYPE": "filesystem",
-    'SEND_FILE_MAX_AGE_DEFAULT': 0, #Remove this line on production
-    "MONGO_URI": "mongodb://127.0.0.1:27017/QueryMate",
+    "MONGO_URI": f"mongodb://{HOST_MACHINE_IP}:27017/QueryMate",
     "JWT_SECRET_KEY": "test-jwt-secret-key",
     "JWT_ACCESS_TOKEN_EXPIRES": timedelta(minutes=30),
     "JWT_REFRESH_TOKEN_EXPIRES": timedelta(minutes=30),
@@ -24,10 +25,10 @@ config = {
 
 app = Flask(__name__)
 app.jinja_env.auto_reload = True
-app.secret_key = os.urandom(12).hex()
+app.secret_key = "Admin_Super_Secret_Key"
 app.config.from_mapping(config)
 app.register_blueprint(views, url_prefix='/')
 JWTManager(app)
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5888,)
+    app.run(debug=False, host='0.0.0.0', port=5888)
