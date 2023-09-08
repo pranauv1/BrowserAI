@@ -196,7 +196,7 @@ def verify_email(verify_token):
     db = PyMongo(current_app).db
     db.users.update_one({"email": email}, {"$set": {"email_verified": True}})
 
-    return make_response(redirect("http://127.0.0.1:3000/account.html"))
+    return make_response(redirect("http://127.0.0.1:5200/account"))
 
 
 @views.route("/recover", methods=['POST'])
@@ -321,7 +321,7 @@ def register_new_user(email: str, password: str, user_name: str, is_email_valid:
             else:
                 # login user
                 response = make_response(
-                    redirect("http://127.0.0.1:3000/account.html"))
+                    redirect("http://127.0.0.1:5200/account"))
                 access_token = create_access_token(identity=user['user_id'])
                 refresh_token = create_refresh_token(identity=user['user_id'])
                 response.set_cookie("access_token_cookie", access_token,
@@ -350,7 +350,7 @@ def register_new_user(email: str, password: str, user_name: str, is_email_valid:
         if is_google_callback:
             # return redirect if auth from google
             response = make_response(
-                redirect("http://127.0.0.1:3000/account.html"))
+                redirect("http://127.0.0.1:5200/account"))
         else:
             response = make_response(json.dumps(
                 {"msg": "UserRegistered"}), 200)
@@ -424,8 +424,8 @@ def stripe_session():
             }
         ],
         mode='payment',
-        success_url='http://localhost:3000/account.html?payment_session_id={CHECKOUT_SESSION_ID}&payment_status=success',
-        cancel_url='http://localhost:3000/account.html?payment_session_id={CHECKOUT_SESSION_ID}&payment_status=canceled',
+        success_url='http://localhost:5200/account?payment_session_id={CHECKOUT_SESSION_ID}&payment_status=success',
+        cancel_url='http://localhost:5200/account?payment_session_id={CHECKOUT_SESSION_ID}&payment_status=canceled',
         client_reference_id=current_user
     )
     return {
