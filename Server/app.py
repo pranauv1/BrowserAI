@@ -5,6 +5,8 @@ from flask_jwt_extended import JWTManager
 import os
 from datetime import timedelta
 
+HOST_MACHINE_IP = "172.25.112.1"
+
 config = {
     "DEBUG": True,  # False in prod
     "TESTING": False,  # Fasle in prod
@@ -19,7 +21,7 @@ config = {
     "JWT_COOKIE_HTTPONLY": True,
     "JWT_COOKIE_SAMESITE": "None",
     "JWT_COOKIE_CSRF_PROTECT": False,
-    "MONGO_URI": "mongodb://127.0.0.1:27017/QueryMate",
+    "MONGO_URI": f"mongodb://{HOST_MACHINE_IP}:27017/QueryMate",
     "MAIL_SERVER": 'smtp.gmail.com',
     "MAIL_PORT": 587,
     "MAIL_USE_SSL": False,

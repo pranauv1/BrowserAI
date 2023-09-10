@@ -1,7 +1,7 @@
 from langchain import LLMChain
 from langchain.prompts import PromptTemplate
 from langchain.chains import RetrievalQA
-# <- Has custome changes in base.py line 121
+# <- Has custom changes in base.py line 140
 from langchain.prompts import PromptTemplate
 from langchain.chains.summarize import load_summarize_chain
 from langchain.document_loaders import YoutubeLoader
@@ -19,7 +19,7 @@ class CreateChain(object):
         )
 
         chain_type_kwargs = {"prompt": PROMPT}
-        """NOTE This QA chain has custom changes from the original -> chain/retrieval_qa/base.py line 121
+        """NOTE This QA chain has custom changes from the original -> chain/retrieval_qa/base.py line 140
             Refer to PR -> https://github.com/hwchase17/langchain/pull/3425 not merged yet!
         """
         qa = RetrievalQA.from_chain_type(llm=self.llm, chain_type="stuff", retriever=vector_db.as_retriever(
