@@ -2,9 +2,11 @@ from flask import Flask
 from views import views
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
+from dotenv import load_dotenv
 import os
 from datetime import timedelta
 
+load_dotenv()
 HOST_MACHINE_IP = "172.25.112.1"
 
 config = {
@@ -27,7 +29,7 @@ config = {
     "MAIL_USE_SSL": False,
     "MAIL_USE_TLS": True,
     "MAIL_USERNAME": 'prnvone@gmail.com',
-    "MAIL_PASSWORD": 'oritdqsbivvwulgy',
+    "MAIL_PASSWORD": os.getenv("SMTP_PASSWORD"),
     "MAIL_DEFAULT_SENDER": 'prnvone@gmail.com',
 }
 

@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+from dotenv import load_dotenv
 import shutil
 from youtube_transcript_api import YouTubeTranscriptApi
 from iso639 import Lang
@@ -19,9 +20,10 @@ from chains import CreateChain
 import datetime
 import re
 
+load_dotenv()
 os.environ['GOOGLE_APPLICATION_CREDENTIALS'] = r'GoogleServices.json'
 
-OPENAI_API = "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"
+OPENAI_API =  os.getenv("OPENAI_KEY")
 embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API)  # max tokens 8000
 llm = OpenAI(temperature=0.6, openai_api_key=OPENAI_API)  # max tokens 4000
 chat_llm = ChatOpenAI(

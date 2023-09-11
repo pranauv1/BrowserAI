@@ -5,13 +5,15 @@ from langchain.embeddings.openai import OpenAIEmbeddings
 
 from langchain.document_loaders import PyPDFLoader
 import os
+from dotenv import load_dotenv
 import json
 from datetime import datetime
 from google.cloud import translate_v2 as translate
 
 from chromadb.config import Settings
 
-OPENAI_API = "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"
+load_dotenv()
+OPENAI_API = os.getenv("OPENAI_KEY")
 
 # Default Chunk size for cc documents
 CHUNK_SIZE = 1000

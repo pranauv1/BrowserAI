@@ -1,3 +1,5 @@
+import os
+from dotenv import load_dotenv
 import urllib.parse
 import uuid
 from flask import redirect, request, Blueprint, make_response, current_app, url_for
@@ -21,12 +23,12 @@ import stripe
 
 import query
 
-STRIPE_PUB_KEY = "pk_test_51NZ4plFxtW57kbXo1D1d8HQSODs4NgZMwF0j7cwVt04MFh7OeoXPI6irMUeYzWQhku0t2KiPndKl5vAVUCg0kREl008wPXo91P"
-STRIPE_SECRET_KEY = "sk_test_51NZ4plFxtW57kbXo7Kk4bNSZ8OstR9un2rctXQi06S4eR2RkGKo5Pvj1t1269HBC4yhLgG8cxvfoGhpzKqaaTW4z00w7Ui8ywE"
-
-stripe.api_key = STRIPE_SECRET_KEY
+load_dotenv()
+stripe.api_key = os.getenv("STRIPE_SECRET_KEY")
 
 views = Blueprint(__name__, "views")
+
+LANDING_URL = "http://127.0.0.1:5200/"
 
 
 @views.route("/", methods=['GET'])
@@ -196,7 +198,7 @@ def verify_email(verify_token):
     db = PyMongo(current_app).db
     db.users.update_one({"email": email}, {"$set": {"email_verified": True}})
 
-    return make_response(redirect("http://127.0.0.1:5200/account"))
+    return make_response(redirect(LANDING_URL+"account"))
 
 
 @views.route("/recover", methods=['POST'])
@@ -215,7 +217,7 @@ def recover():
         return make_response(json.dumps({"msg": "UserBlocked"}), 403)
     token = secret_serializer.dumps(user['user_id'], salt='reset-password')
     encoded_token = urllib.parse.quote(token)
-    reset_link = f"http://127.0.0.1:3000/reset?reset_token={encoded_token}"
+    reset_link = f"{LANDING_URL}reset?reset_token={encoded_token}"
     mail = Mail(current_app)
     msg = Message("QueryMate - Reset Your Password", recipients=[email])
     msg.html = f"""Hi {user['name']},<br><h4>Forgot your password?</h4>
@@ -253,7 +255,7 @@ def reset_password():
 @views.route('/auth/google', methods=['GET'])
 def google_auth():
     # This path will return google oAuth client id
-    client_id = '54480603175-d3md7jgj4r3a667hee9mov72a6vulk36.apps.googleusercontent.com'
+    client_id = os.getenv("GOOGLE_OAUTH_CLIENT_ID")
     return {"client_id": client_id}, 200
 
 
@@ -271,8 +273,8 @@ def google_auth_callback():
     if code is None:
         return "Error: No code provided", 400
 
-    client_id = '54480603175-d3md7jgj4r3a667hee9mov72a6vulk36.apps.googleusercontent.com'
-    client_secret = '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'
+    client_id = os.getenv("GOOGLE_OAUTH_CLIENT_ID")
+    client_secret = os.getenv("GOOGLE_OAUTH_CLIENT_SECRET")
     redirect_uri = 'http://127.0.0.1:5500/auth/google/callback'
 
     # Exchange the authorization code for an access token
@@ -321,7 +323,7 @@ def register_new_user(email: str, password: str, user_name: str, is_email_valid:
             else:
                 # login user
                 response = make_response(
-                    redirect("http://127.0.0.1:5200/account"))
+                    redirect(LANDING_URL+"account"))
                 access_token = create_access_token(identity=user['user_id'])
                 refresh_token = create_refresh_token(identity=user['user_id'])
                 response.set_cookie("access_token_cookie", access_token,
@@ -350,7 +352,7 @@ def register_new_user(email: str, password: str, user_name: str, is_email_valid:
         if is_google_callback:
             # return redirect if auth from google
             response = make_response(
-                redirect("http://127.0.0.1:5200/account"))
+                redirect(LANDING_URL+"account"))
         else:
             response = make_response(json.dumps(
                 {"msg": "UserRegistered"}), 200)
@@ -387,7 +389,7 @@ def support():
     inputs = request.json
     message = inputs["message"]
     mail = Mail(current_app)
-    msg = Message('QueryMate Priorty Support',
+    msg = Message('QueryMate Priority Support',
                   recipients=['prnvone@gmail.com'])
     msg.body = f"User: {user_name}\nEmail: {user_email}\nMessage: {message}"
     mail.send(msg)
@@ -424,13 +426,15 @@ def stripe_session():
             }
         ],
         mode='payment',
-        success_url='http://localhost:5200/account?payment_session_id={CHECKOUT_SESSION_ID}&payment_status=success',
-        cancel_url='http://localhost:5200/account?payment_session_id={CHECKOUT_SESSION_ID}&payment_status=canceled',
+        success_url=LANDING_URL +
+        'account?payment_session_id={CHECKOUT_SESSION_ID}&payment_status=success',
+        cancel_url=LANDING_URL +
+        'account?payment_session_id={CHECKOUT_SESSION_ID}&payment_status=canceled',
         client_reference_id=current_user
     )
     return {
         'checkout_session_id': session['id'],
-        'checkout_public_key': STRIPE_PUB_KEY
+        'checkout_public_key': os.getenv("STRIPE_PUB_KEY")
     }
 
 
