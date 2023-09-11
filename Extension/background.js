@@ -1,7 +1,7 @@
 /***
 This script used to access anything related to the tabs, such as 'activetabs', 'bookmark created', etc. 
 
-However We're using this to call the API. Even if the user closes the popup the calls will be executed here.
+However We're using this to call the API. Even if the user closes the popup the pending API calls (requested by user) will be executed here.
 ***/
 import { reqestForGeneration, deleteSessions } from "./apiReq.js";
 import { getUserDetails, login, logout } from "./userAuth.js";
@@ -86,7 +86,6 @@ async function getUserLastMsg(tabID, content) {
     }
 
     let usersMessageToProcess = sessionDetailsQuery.messages.at(-1).userMsg;
-    //processMessage(tabID, usersMessageToProcess, content);
 
     //1.1.1: Queuing up the calls
     processQue.push({ tabID: tabID, userMsg: usersMessageToProcess, content: content });

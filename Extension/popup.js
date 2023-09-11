@@ -3,7 +3,7 @@ This script used to do anything within the extension it self.
 
 Due to storage.session's limitaions had to call 'updateMessagesUI' function multiple times, so code might be a little confusing!!!
 
-The 'getSiteDetails' has a hell a lot of IF ELSE statements bear with it, There is no other easy wayto validete contents on the page :(
+The 'getSiteDetails' has a hell a lot of IF ELSE statements bear with it, There is no other easy way to validete contents on the page :(
 ***/
 
 //buttons
