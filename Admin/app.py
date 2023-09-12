@@ -2,8 +2,10 @@ from flask import Flask
 from views import views
 import os
 from flask_jwt_extended import JWTManager
+from dotenv import load_dotenv
 from datetime import timedelta
 
+load_dotenv()
 HOST_MACHINE_IP = "172.25.112.1"
 
 config = {
@@ -13,7 +15,7 @@ config = {
     "SESSION_PERMANENT": False,
     "SESSION_TYPE": "filesystem",
     "MONGO_URI": f"mongodb://{HOST_MACHINE_IP}:27017/QueryMate",
-    "JWT_SECRET_KEY": "test-jwt-secret-key",
+    "JWT_SECRET_KEY": os.getenv("JWT_SECRET_KEY"),
     "JWT_ACCESS_TOKEN_EXPIRES": timedelta(minutes=30),
     "JWT_REFRESH_TOKEN_EXPIRES": timedelta(minutes=30),
     "JWT_TOKEN_LOCATION": ['headers', 'cookies'],
@@ -25,7 +27,7 @@ config = {
 
 app = Flask(__name__)
 app.jinja_env.auto_reload = True
-app.secret_key = "Admin_Super_Secret_Key"
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
 app.config.from_mapping(config)
 app.register_blueprint(views, url_prefix='/')
 JWTManager(app)

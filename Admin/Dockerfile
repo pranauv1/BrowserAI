@@ -9,7 +9,7 @@ COPY . /app
 
 RUN pip install --upgrade pip
 
-RUN pip install uwsgi flask Flask-JWT-Extended Flask-PyMongo
+RUN pip install uwsgi flask Flask-JWT-Extended Flask-PyMongo python-dotenv
 
 EXPOSE 5888
 

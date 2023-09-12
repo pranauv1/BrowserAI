@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+import os
 from flask import make_response, request, render_template, Blueprint, current_app
 from flask_pymongo import PyMongo
 from flask_jwt_extended import (
@@ -6,12 +7,12 @@ from flask_jwt_extended import (
     jwt_required,
     get_jwt_identity
 )
+from dotenv import load_dotenv
+load_dotenv()
 
 views = Blueprint(__name__, "views")
 
-JWT_ID_ADMIN = "admin+salt"
-ADMIN_PASSWORD = "test"
-
+JWT_ID_ADMIN = "this-is-admin"
 
 @views.route("/login")
 def login():
@@ -22,7 +23,7 @@ def login():
 def handle_login():
     inputs = request.json
 
-    if inputs['password'] == ADMIN_PASSWORD:
+    if inputs['password'] == os.getenv("ADMIN_LOGIN_PASSWORD"):
         access_token = create_access_token(identity=JWT_ID_ADMIN)
         response = make_response("success", 200)
         response.set_cookie("access_token_cookie", access_token, max_age=timedelta(minutes=30).total_seconds(),

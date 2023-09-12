@@ -14,8 +14,7 @@ config = {
     "TESTING": False,  # Fasle in prod
     "SESSION_PERMANENT": False,
     "SESSION_TYPE": "filesystem",
-    "SECRET_KEY": "test-secret-key",
-    "JWT_SECRET_KEY": "test-jwt-secret-key",
+    "JWT_SECRET_KEY": os.getenv("JWT_SECRET_KEY"),
     "JWT_ACCESS_TOKEN_EXPIRES": timedelta(minutes=30),
     "JWT_REFRESH_TOKEN_EXPIRES": timedelta(days=30),
     "JWT_TOKEN_LOCATION": ['headers', 'cookies'],
@@ -35,7 +34,7 @@ config = {
 
 app = Flask(__name__)
 app.jinja_env.auto_reload = True
-app.secret_key = os.urandom(12).hex()
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
 app.config.from_mapping(config)
 app.register_blueprint(views, url_prefix='/')
 CORS(app, supports_credentials=True)
