@@ -1,11 +1,9 @@
-FROM python:slim
+FROM python:alpine
 
 WORKDIR /app
 
 # C-Compiler
-RUN apt-get update && \
-    apt-get install -y build-essential && \
-    apt-get clean
+RUN apk add --no-cache build-base python3-dev linux-headers
 
 COPY . /app
 
