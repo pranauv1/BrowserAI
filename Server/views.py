@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 import urllib.parse
 import uuid
-from flask import redirect, request, Blueprint, make_response, current_app, url_for
+from flask import redirect, request, Blueprint, make_response, current_app, url_for, render_template
 import requests
 from flask_pymongo import PyMongo
 from pymongo import ReturnDocument
@@ -172,12 +172,11 @@ def signup():
     verification_link = url_for(
         'views.verify_email', verify_token=token, _external=True)
     mail = Mail(current_app)
-    msg = Message("QueryMate - Verify Your Email",
+    msg = Message("QueryMate - Confirm Your Email",
                   recipients=[inputs['email']])
-    msg.html = f"""<h4>Hi {inputs['name']},<br>Thanks for signing up with QueryMate.</h4>
-    <br>Please verify this email by clicking on the link below.<br><br><a href={verification_link}>{verification_link}</a><br><br>
-    Note: <b>You will not be able to use QueryMate without verifying this email and this link will expire within the next 24 hours.</b><br>
-    <i>If you didn't create an account with QueryMate you can ignore this email.</i>"""
+    confirmation_template = render_template(
+        'confirm_email.html', verification_link=verification_link)
+    msg.html = confirmation_template
     mail.send(msg)
     return response
 
@@ -191,7 +190,7 @@ def verify_email(verify_token):
         email = secret_serializer.loads(
             verify_token, salt='confirm-email', max_age=86400)
     except SignatureExpired:
-        return "Token Expired! If your email is not verified, your account might have been automatically deleted by now. If you can still access your account, delete your account and signup again.", 400
+        return "Token Expired! If your email is not confirmed, your account might have been automatically deleted by now. If you can still access your account, delete your account and signup again.", 400
     except:
         return "Token Invalid", 400
 
@@ -219,11 +218,10 @@ def recover():
     encoded_token = urllib.parse.quote(token)
     reset_link = f"{LANDING_URL}reset?reset_token={encoded_token}"
     mail = Mail(current_app)
-    msg = Message("QueryMate - Reset Your Password", recipients=[email])
-    msg.html = f"""Hi {user['name']},<br><h4>Forgot your password?</h4>
-    <br>Please follow the link below to change your password.<br><br><a href={reset_link}>{reset_link}</a><br><br>
-    Note: If you didn't request for a password reset, <b>Please do not share the link above with anyone.</b><br>
-    <i>The link will automatically expire within the next 30 minutes.</i>"""
+    msg = Message("QueryMate - Change Your Password", recipients=[email])
+    reset_template = render_template(
+        'reset_password.html', user_name=user['name'], reset_link=reset_link)
+    msg.html = reset_template
     mail.send(msg)
     return make_response(json.dumps({"msg": "PasswordResetEmailSent"}), 200)
 
