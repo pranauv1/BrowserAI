@@ -23,7 +23,7 @@ import re
 load_dotenv()
 os.environ['GOOGLE_APPLICATION_CREDENTIALS'] = r'GoogleServices.json'
 
-OPENAI_API =  os.getenv("OPENAI_KEY")
+OPENAI_API = os.getenv("OPENAI_KEY")
 embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API)  # max tokens 8000
 llm = OpenAI(temperature=0.6, openai_api_key=OPENAI_API)  # max tokens 4000
 chat_llm = ChatOpenAI(
@@ -73,7 +73,7 @@ def youtube_query(inputs, user_name):
 
     # IF Request is not summary...
     req_tab_id = inputs['tabID']
-    vector_path = f"{req_tab_id}/{vid_id}"
+    vector_path = f"temp/{req_tab_id}/{vid_id}"
 
     # Check if we already have a vectorDB for the provide vid_id
     if not os.path.isdir(vector_path):
@@ -342,7 +342,7 @@ def pdf_query(inputs, user_name):
 
     REPLY_TO_SEND["tabID"] = req_tab_id
 
-    vector_path = f"{req_tab_id}"
+    vector_path = f"temp/{req_tab_id}"
 
     base64_string = inputs['content']['pdf_b64']
     user_lang = inputs['content']['lang']
@@ -457,7 +457,7 @@ def delete_embeddings(tabID):
     Returns:
         None
     """
-    path = tabID
+    path = f"temp/{tabID}"
     if os.path.isdir(f"{path}"):
         # Delete Directory
         shutil.rmtree(f"{path}")
