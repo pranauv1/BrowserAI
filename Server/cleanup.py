@@ -1,3 +1,5 @@
+#!/usr/bin/env python
+
 import os
 import shutil
 from datetime import datetime, timedelta
@@ -33,6 +35,8 @@ def cleanup_folder(folder_path, hours):
             if current_time - folder_creation_time > timedelta(hours=hours):
                 shutil.rmtree(folder_full_path)
 
+    with open('/var/log/cleanup.log', 'a') as log_file:
+        log_file.write(f"Cleanup script executed at {current_time}\n")
 
 if __name__ == "__main__":
     cleanup_folder(FOLDER_PATH, EXPIRATION_TIME)
