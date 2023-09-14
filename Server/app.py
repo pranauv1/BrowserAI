@@ -9,6 +9,9 @@ from datetime import timedelta
 load_dotenv()
 HOST_MACHINE_IP = "172.25.112.1"
 
+MONGO_USR_NAME = os.getenv("MONGO_USER")
+MONGO_PASSWORD = os.getenv("MONGO_PASSWORD")
+
 config = {
     "DEBUG": True,  # False in prod
     "TESTING": False,  # Fasle in prod
@@ -22,7 +25,7 @@ config = {
     "JWT_COOKIE_HTTPONLY": True,
     "JWT_COOKIE_SAMESITE": "None",
     "JWT_COOKIE_CSRF_PROTECT": False,
-    "MONGO_URI": f"mongodb://{HOST_MACHINE_IP}:27017/QueryMate",
+    "MONGO_URI": f"mongodb://{MONGO_USR_NAME}:{MONGO_PASSWORD}@{HOST_MACHINE_IP}:27017/QueryMate?authSource=admin",
     "MAIL_SERVER": 'smtp.gmail.com',
     "MAIL_PORT": 587,
     "MAIL_USE_SSL": False,
