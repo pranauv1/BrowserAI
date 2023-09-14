@@ -334,7 +334,7 @@ def register_new_user(email: str, password: str, user_name: str, is_email_valid:
         hashpass = bcrypt.hashpw(
             password.encode('utf-8'), bcrypt.gensalt())
         user_id = str(uuid.uuid4().hex)
-        notif_time = datetime.now().strftime("%d-%m-%y %H:%M:%S")
+        notif_time = datetime.utcnow().strftime("%d-%m-%y %H:%M:%S")
         db.users.insert_one({
             "email": email,
             "email_verified": is_email_valid,
@@ -343,7 +343,7 @@ def register_new_user(email: str, password: str, user_name: str, is_email_valid:
             "total_queries": 0,
             "user_id": user_id,
             "tokens_remaining": 0,
-            "date_created": datetime.now(),
+            "date_created": datetime.utcnow(),
             "blocked": False,
             "activity": [{f"{notif_time}": f"👋 Hey {user_name}, welcome to QueryMate."}]
         })
@@ -463,7 +463,7 @@ def stripe_webhooks():
         session = event['data']['object']
         # update user balance, and update activity
         user_id = session['client_reference_id']
-        notif_time = datetime.now().strftime("%d-%m-%y %H:%M:%S")
+        notif_time = datetime.utcnow().strftime("%d-%m-%y %H:%M:%S")
         db = PyMongo(current_app).db
         db.users.update_one({"user_id": user_id}, {
                             "$inc": {"tokens_remaining": 700000},
@@ -732,7 +732,7 @@ def update_usage(user_id: str, usage_type: str, usage: int):
     )
 
     # Update usage doc
-    today = datetime.now().strftime("%d/%m/%y")
+    today = datetime.utcnow().strftime("%d/%m/%y")
     usage_doc = db.usage.find_one({"user_id": user_id})
 
     if usage_doc is None or today not in usage_doc:
