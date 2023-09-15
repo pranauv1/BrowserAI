@@ -458,7 +458,7 @@ function reflectUI(data) {
     //Scroll to bottom of notfis
     notifs.scrollTop = notifs.scrollHeight;
     if (!data.isVerified) {
-        showSnack(true, "Please verify your email, You will not be able to send messages untill it's verified!", 8);
+        showSnack(true, "Please confirm your email, You will not be able to send messages untill it's confirmed!", 8);
     }
 }
 function calcUsageShowTime(data, showTime) {
