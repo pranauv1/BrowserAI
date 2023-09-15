@@ -112,13 +112,13 @@ scrllProgressFour.addEventListener('click', function () {
 // Disable default scrolling behavior for ''titleDiv', descDiv', and 'solidColorDiv'
 descDiv.addEventListener('wheel', function (e) {
     e.preventDefault();
-});
+}, { passive: false });
 titleDiv.addEventListener('wheel', function (e) {
     e.preventDefault();
-});
+}, { passive: false });
 solidColorDiv.addEventListener('wheel', function (e) {
     e.preventDefault();
-});
+}, { passive: false });
 
 document.addEventListener('keydown', function (e) {
     if (e.keyCode === 38 || e.key === 'ArrowUp') {
