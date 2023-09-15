@@ -31,6 +31,10 @@ async function tryRecovery(email) {
         });
         if (response.ok) {
             showSnack(false, "You will receive an email with account recovery instructions shortly.", 8);
+            //Redirect user to login after the snack message
+            setTimeout(function () {
+                window.location.href = "login";
+            }, 8000);
         } else {
             if (response.status >= 500 && response.status < 600) {
                 console.error(`Server Error: ${response.statusText}`);
