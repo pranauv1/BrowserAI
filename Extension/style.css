@@ -288,11 +288,17 @@ body {
     border: none;
     min-width: 300px;
     height: 40px;
-    font-size: 1.2em;
+    font-size: 1.18em;
+    font-family: 'Archivo', sans-serif;
     padding-left: 10px;
     background-color: var(--blackColor);
     color: var(--whiteColor);
     outline: none;
+    resize: none;
+}
+
+.user-msg-in::-webkit-scrollbar {
+    display: none;
 }
 
 .user-msg-in::placeholder {

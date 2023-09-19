@@ -188,6 +188,11 @@ async function sendMsgToContentScript(detailToRetrieve, otherDetails) {
 }
 
 async function displayMessages(firstTimeFetching, messages) {
+    /*Replace all the '/n' in user message with a 'br'*/
+    messages.forEach(function (message) {
+        message.userMsg = message.userMsg.replace(/\n/g, '<br>');
+    });
+
     /*** 
     A ton of of IF ELSE used below, had no other options :(
     !Proceed with caution!
@@ -536,7 +541,7 @@ fileInput.addEventListener('change', (e) => {
 });
 
 function sendMsg() {
-    if (!messageInput.value.length == 0 && !isLoading && !disableInputs) {
+    if (!/^\s*$/g.test(messageInput.value) && !isLoading && !disableInputs) {
         //Validating file for 'pdf_query'
         if (requestType === "pdf_query") {
             if (PDFFile != null) {
@@ -559,7 +564,7 @@ function sendMsg() {
             messageInput.focus();
         }
 
-    } else if (messageInput.value.length == 0) {
+    } else if (/^\s*$/g.test(messageInput.value)) {
         showSnackbar(true, "Message cannot be empty!", 3);
         messageInput.focus();
     } else if (isLoading) {
@@ -660,7 +665,8 @@ usageBtn.addEventListener('click', function () {
 });
 
 messageInput.addEventListener('keypress', function (e) {
-    if (e.key == 'Enter' || e.keyCode == 13) {
+    if (e.key == 'Enter' && !e.shiftKey) {
+        e.preventDefault();
         sendMsg();
     }
 });
