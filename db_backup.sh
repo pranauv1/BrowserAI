@@ -1,6 +1,6 @@
 #!/bin/bash
 
-BACKUP_DIR="/db_backup_to_cloud"
+BACKUP_DIR="/mongo_backups_to_cloud"
 MONGO_URI="mongodb://admin:***@localhost:27017/QueryMate?authSource=admin"
 GOOGLE_DRIVE_REMOTE="g-drive-backups"
 BACKUP_FILE="$BACKUP_DIR/querymate_backup.tar.gz"
