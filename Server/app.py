@@ -11,6 +11,7 @@ DB_HOST_MACHINE_IP = "173.212.222.37"
 
 MONGO_USR_NAME = os.getenv("MONGO_USER")
 MONGO_PASSWORD = os.getenv("MONGO_PASSWORD")
+MONGO_AUTH_SOURCE = os.getenv("MONGO_AUTH_SOURCE")
 
 config = {
     "DEBUG": True,  # False in prod
@@ -25,7 +26,7 @@ config = {
     "JWT_COOKIE_HTTPONLY": True,
     "JWT_COOKIE_SAMESITE": "None",
     "JWT_COOKIE_CSRF_PROTECT": False,
-    "MONGO_URI": f"mongodb://{MONGO_USR_NAME}:{MONGO_PASSWORD}@{DB_HOST_MACHINE_IP}:27017/QueryMate?authSource=admin",
+    "MONGO_URI": f"mongodb://{MONGO_USR_NAME}:{MONGO_PASSWORD}@{DB_HOST_MACHINE_IP}:27017/QueryMate?authSource={MONGO_AUTH_SOURCE}",
     "MAIL_SERVER": 'smtp.gmail.com',
     "MAIL_PORT": 587,
     "MAIL_USE_SSL": False,
