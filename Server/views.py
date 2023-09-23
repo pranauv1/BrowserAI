@@ -498,7 +498,7 @@ def youtube_query():
     except EmailNotVerifiedException:
         REPLY_ERROR["tabID"] = inputs["tabID"]
         status_code = 200
-        REPLY_ERROR["replay"] = "Email not verfied! Please verify your email address."
+        REPLY_ERROR["replay"] = "Email not confirmed! Please confirm your email address."
         reply = REPLY_ERROR
 
     except BalanceExhaustedException:
@@ -545,7 +545,7 @@ def gmail_query():
     except EmailNotVerifiedException:
         REPLY_ERROR["tabID"] = inputs["tabID"]
         status_code = 200
-        REPLY_ERROR["replay"] = "Email not verfied! Please verify your email address."
+        REPLY_ERROR["replay"] = "Email not confirmed! Please confirm your email address."
         reply = REPLY_ERROR
 
     except BalanceExhaustedException:
@@ -591,7 +591,7 @@ def general_query():
     except EmailNotVerifiedException:
         REPLY_ERROR["tabID"] = inputs["tabID"]
         status_code = 200
-        REPLY_ERROR["replay"] = "Email not verfied! Please verify your email address."
+        REPLY_ERROR["replay"] = "Email not confirmed! Please confirm your email address."
         reply = REPLY_ERROR
 
     except BalanceExhaustedException:
@@ -638,7 +638,7 @@ def pdf_query():
     except EmailNotVerifiedException:
         REPLY_ERROR["tabID"] = inputs["tabID"]
         status_code = 200
-        REPLY_ERROR["replay"] = "Email not verfied! Please verify your email address."
+        REPLY_ERROR["replay"] = "Email not confirmed! Please confirm your email address."
         reply = REPLY_ERROR
 
     except BalanceExhaustedException:
