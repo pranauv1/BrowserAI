@@ -5,7 +5,7 @@ Deletes all unverified users whos accounts are older than 24 hours.
 import pymongo
 from datetime import datetime, timedelta
 
-HOST_MACHINE_IP = "172.25.112.1"
+HOST_MACHINE_IP = "127.0.0.1"
 
 mongo_uri = f"mongodb://admin:password@{HOST_MACHINE_IP}:27017/QueryMate?authSource=admin"
 
