@@ -515,7 +515,7 @@ def youtube_query():
         REPLY_ERROR["tabID"] = inputs["tabID"]
         status_code = 500
         reply = REPLY_ERROR
-        print("Youtube Query Error: "+str(e))
+        current_app.logger.error("Youtube Query Error: %s", str(e))
 
     response = make_response(json.dumps(reply), status_code)
     return response
@@ -561,7 +561,7 @@ def gmail_query():
         REPLY_ERROR["tabID"] = inputs["tabID"]
         status_code = 500
         reply = REPLY_ERROR
-        print("Gmail Query Error: "+str(e))
+        current_app.logger.error("Gmail Query Error: %s", str(e))
 
     response = make_response(json.dumps(reply), status_code)
     return response
@@ -606,7 +606,7 @@ def general_query():
         REPLY_ERROR["tabID"] = inputs["tabID"]
         reply = REPLY_ERROR
         status_code = 500
-        print("General Query Error: "+str(e))
+        current_app.logger.error("General Query Error: %s", str(e))
 
     response = make_response(json.dumps(reply), status_code)
     return response
@@ -652,7 +652,7 @@ def pdf_query():
         REPLY_ERROR["tabID"] = inputs["tabID"]
         status_code = 500
         reply = REPLY_ERROR
-        print("PDF Query Error: "+str(e))
+        current_app.logger.error("PDF Query Error: %s", str(e))
 
     response = make_response(json.dumps(reply), status_code)
     return response
@@ -666,7 +666,7 @@ def delete_embeddings():
         query.delete_embeddings(inputs['tabID'])
         return {'message': 'Embeddings deleted successfully.'}, 200
     except Exception as e:
-        print("Delete Embeddings Error: "+str(e))
+        current_app.logger.error("Delete Embeddings Error: %s", str(e))
         return {'message': 'An error occurred while deleting embeddings.'}, 500
 
 

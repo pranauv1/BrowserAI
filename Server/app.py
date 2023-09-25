@@ -5,6 +5,7 @@ from flask_jwt_extended import JWTManager
 from dotenv import load_dotenv
 import os
 from datetime import timedelta
+import logging
 
 load_dotenv()
 DB_HOST_MACHINE_IP = "173.212.222.37"
@@ -36,6 +37,13 @@ config = {
     "MAIL_DEFAULT_SENDER": 'prnvone@gmail.com',
 }
 
+logger = logging.getLogger("app")
+logger.setLevel(logging.ERROR)
+handler = logging.FileHandler('flaskapp.log')
+formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+handler.setFormatter(formatter)
+logger.addHandler(handler)
+
 app = Flask(__name__)
 app.jinja_env.auto_reload = True
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
@@ -45,4 +53,4 @@ CORS(app, supports_credentials=True)
 JWTManager(app)
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5500)
+    app.run(debug=False, host='0.0.0.0', port=5500)
