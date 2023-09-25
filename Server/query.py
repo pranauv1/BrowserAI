@@ -65,7 +65,6 @@ def youtube_query(inputs, user_name):
         with get_openai_callback() as cb:
             summary = CreateChain(llm).get_yt_summary(
                 vid_id, user_lang)
-            print(cb)
             REPLY_TO_SEND['usage'] = round(cb.total_tokens)
 
         REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = summary, False
@@ -87,8 +86,6 @@ def youtube_query(inputs, user_name):
         vector_db = CreateEmbeddings(
             vector_path).get_vector_db(yt_docs, cc_lang)
         vector_lang = cc_lang
-        print('Vector DB created at: ' +
-              vector_path + ' Language: ' + vector_lang)
     else:
         # if exist then asign that as DB for this call
         vector_db = Chroma(persist_directory=vector_path,
@@ -98,7 +95,6 @@ def youtube_query(inputs, user_name):
         with open(f"{vector_path}/doc_details.json") as f:
             vector_db_details = json.load(f)
         vector_lang = vector_db_details['doc_language']
-        print('Vector DB exist at: ' + vector_path + ' Language: ' + vector_lang)
 
     # Get user's query
     if vector_lang != user_lang_code:
@@ -119,7 +115,6 @@ def youtube_query(inputs, user_name):
     with get_openai_callback() as cb:
         out = qa_chain({"query": user_query, "user_name": user_name, "video_title": inputs['content']['vid_title'], "chat_history": chat_history, "question": user_query,
                         "language": user_lang})
-        print(cb)
         REPLY_TO_SEND['usage'] = round(cb.total_tokens)
 
     # Extract the JSON object part from output
@@ -264,7 +259,6 @@ def gmail_query(inputs, user_name):
         with get_openai_callback() as cb:
             out = chain.predict(user_name=user_name, email_type=email_type, emails=messages, chat_history=chat_history,
                                 question=inputs['userMessage'], language=inputs['content']['lang'])
-            print(cb)
             REPLY_TO_SEND['usage'] = round(cb.total_tokens)
 
         # 5: Format message to dispaly in HTML
@@ -306,9 +300,8 @@ def general_query(inputs, user_name):
     # 3: Checking if text is too long
     if num_words >= 8000:
         # TODO Create embedings and proceed query (RetrievalQA)
-        print(num_words)
         REPLY_TO_SEND['replay'], REPLY_TO_SEND[
-            'isError'] = "This site is way to big for me to process :(", True
+            'isError'] = "I am sorry but this site is way to big for me to process :(", True
         return REPLY_TO_SEND
     else:
         # 4: LLM Chain and RUN
@@ -319,7 +312,6 @@ def general_query(inputs, user_name):
         with get_openai_callback() as cb:
             out = chain.predict(user_name=user_name, text=texts, chat_history=chat_history,
                                 question=inputs['userMessage'], language=inputs['content']['lang'])
-            print(cb)
             REPLY_TO_SEND['usage'] = round(cb.total_tokens)
 
         # 5: Format message to dispaly in HTML
@@ -368,7 +360,6 @@ def pdf_query(inputs, user_name):
         # Create and get vectors for the pdf
         vector_db, vector_lang = CreateEmbeddings(
             vector_path).get_pdf_vector_db()
-        print('Vector DB created at: ' + vector_path, 'Language: ' + vector_lang)
     else:
         # if exist then asign that as DB for this call
         vector_db = Chroma(persist_directory=vector_path,
@@ -378,7 +369,6 @@ def pdf_query(inputs, user_name):
         with open(f"{vector_path}/doc_details.json") as f:
             vector_db_details = json.load(f)
         vector_lang = vector_db_details['doc_language']
-        print('Vector DB exist at: ' + vector_path, 'Language: ' + vector_lang)
 
     # Get user's query
     if vector_lang != user_lang_code or vector_lang != 'n/a':
@@ -397,7 +387,6 @@ def pdf_query(inputs, user_name):
     with get_openai_callback() as cb:
         out = qa_chain({"query": user_query, "user_name": user_name, "chat_history": chat_history, "question": user_query,
                         "language": user_lang})
-        print(cb)
         REPLY_TO_SEND['usage'] = round(cb.total_tokens)
     # 3: Extract the JSON object part from output
     json_matches = re.findall(r'\{(.*?)\}', out['result'])
@@ -405,7 +394,6 @@ def pdf_query(inputs, user_name):
     if json_matches == []:
         # The model did not out put any JSON object
         REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please ask the same query in a differnt way?", True
-        print(out['result'])
         return REPLY_TO_SEND
 
     json_obj = '{'+json_matches[0]+'}'
@@ -414,7 +402,6 @@ def pdf_query(inputs, user_name):
     if "Answer" not in json_obj or "Show_Reference" not in json_obj:
         # Did not got the expected keys from model
         REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please ask the same query in a differnt way?", True
-        print(out['result'])
         return REPLY_TO_SEND
 
     answer = json_obj["Answer"]

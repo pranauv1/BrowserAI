@@ -236,7 +236,6 @@ def reset_password():
     try:
         user_id = secret_serializer.loads(
             reset_token, salt='reset-password', max_age=1800)
-        print(user_id)
     except SignatureExpired:
         return "Token Expired", 498
     except:
@@ -480,7 +479,6 @@ REPLY_ERROR = {"tabID": "",
 @ views.route("/youtube_query", methods=['POST'])
 @ jwt_required()
 def youtube_query():
-    print("Youtube Query")
     # Get inputs
     inputs = request.json
     try:
@@ -526,7 +524,6 @@ def youtube_query():
 @ views.route("/gmail_query", methods=['POST'])
 @ jwt_required()
 def gmail_query():
-    print(f"Gmail Query")
     # Get inputs
     inputs = request.json
     try:
@@ -573,7 +570,6 @@ def gmail_query():
 @ views.route("/general_query", methods=['POST'])
 @ jwt_required()
 def general_query():
-    print(f"General Query")
     # Get inputs
     inputs = request.json
     try:
@@ -619,7 +615,6 @@ def general_query():
 @ views.route("/pdf_query", methods=['POST'])
 @ jwt_required()
 def pdf_query():
-    print("PDF Query")
     # Get inputs
     inputs = request.json
     try:
@@ -666,7 +661,6 @@ def pdf_query():
 @ views.route("/delete_embeddings", methods=['POST'])
 @ jwt_required()
 def delete_embeddings():
-    print("Delete Embedds")
     try:
         inputs = request.json
         query.delete_embeddings(inputs['tabID'])

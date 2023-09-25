@@ -14,8 +14,8 @@ MONGO_PASSWORD = os.getenv("MONGO_PASSWORD")
 MONGO_AUTH_SOURCE = os.getenv("MONGO_AUTH_SOURCE")
 
 config = {
-    "DEBUG": True,  # False in prod
-    "TESTING": False,  # Fasle in prod
+    "DEBUG": False,
+    "TESTING": False,
     "SESSION_PERMANENT": False,
     "SESSION_TYPE": "filesystem",
     "JWT_SECRET_KEY": os.getenv("JWT_SECRET_KEY"),
