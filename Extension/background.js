@@ -77,15 +77,15 @@ async function getUserLastMsg(tabID, content) {
     //GETTING USER'S LAST MESSAGE BASED ON PROVIDED tabID
 
     //1. Get the last messages from provided tab's session (if any)
-    let sessionDetailsQuery = await chrome.storage.session.get(`${tabID}`);
-    sessionDetailsQuery = sessionDetailsQuery[tabID];
+    let sessionDetails = await chrome.storage.session.get(`${tabID}`);
+    sessionDetails = sessionDetails[tabID];
 
     //Check if session is empty, will also get the last bot message and check if it's in loading state
-    if (sessionDetailsQuery.messages == null && !sessionDetailsQuery.messages.at(-1).botMsg === "bot_loadin") {
+    if (sessionDetails.messages == null && !sessionDetails.messages.at(-1).botMsg === "bot_loadin") {
         return;
     }
 
-    let usersMessageToProcess = sessionDetailsQuery.messages.at(-1).userMsg;
+    let usersMessageToProcess = sessionDetails.messages.at(-1).userMsg;
 
     //1.1.1: Queuing up the calls
     processQue.push({ tabID: tabID, userMsg: usersMessageToProcess, content: content });

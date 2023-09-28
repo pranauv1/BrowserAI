@@ -1,12 +1,12 @@
 {
     "manifest_version": 3,
-    "name": "Query Mate",
+    "name": "BrowserAI",
     "version": "0.0.9",
     "description": "AI wizard to interrogate just about anything on the web.",
     "action": {
         "default_icon": "assets/logo.png",
         "default_popup": "popup.html",
-        "default_title": "Query Mate"
+        "default_title": "BrowserAI"
     },
     "icons": {
         "16": "assets/logo16.png",

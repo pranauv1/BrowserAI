@@ -16,7 +16,7 @@ class LoadingPage extends HTMLElement {
             <section id="loading-screen">
             <div class="login-header">
                 <img class="logo" src="assets/logo.png" alt="logo">
-                <div class="title title-login">Query Mate</div>
+                <div class="title title-login">BrowserAI</div>
             </div>
             <div class="spinner">
                 <div class="ball">
@@ -35,7 +35,7 @@ class LoginPage extends HTMLElement {
             <section id="login-screen">
             <div class="login-header">
                 <img class="logo" src="assets/logo.png" alt="logo">
-                <div class="title title-login">Query Mate</div>
+                <div class="title title-login">BrowserAI</div>
             </div>
             <div id="login-box">
                 <div class="login-title">Hey, hello 👋</div>

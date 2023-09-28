@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 
 HOST_MACHINE_IP = "127.0.0.1"
 
-mongo_uri = f"mongodb://admin:password@{HOST_MACHINE_IP}:27017/QueryMate?authSource=admin"
+mongo_uri = f"mongodb://admin:password@{HOST_MACHINE_IP}:27017/BrowserAI?authSource=admin"
 
 client = pymongo.MongoClient(mongo_uri)
 db = client.get_database()

@@ -1667,6 +1667,16 @@ module.exports = __webpack_require__.p + "list.png";
 
 /***/ }),
 
+/***/ "./src/assets/logo.png":
+/*!*****************************!*\
+  !*** ./src/assets/logo.png ***!
+  \*****************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+module.exports = __webpack_require__.p + "logo.png";
+
+/***/ }),
+
 /***/ "./src/assets/logout.png":
 /*!*******************************!*\
   !*** ./src/assets/logout.png ***!
@@ -1684,16 +1694,6 @@ module.exports = __webpack_require__.p + "logout.png";
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 module.exports = __webpack_require__.p + "pdf.png";
-
-/***/ }),
-
-/***/ "./src/assets/qmlogo.png":
-/*!*******************************!*\
-  !*** ./src/assets/qmlogo.png ***!
-  \*******************************/
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
-
-module.exports = __webpack_require__.p + "qmlogo.png";
 
 /***/ }),
 
@@ -16914,7 +16914,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var chart_js_auto__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! chart.js/auto */ "./node_modules/chart.js/auto/auto.js");
 /* harmony import */ var _stripe_stripe_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @stripe/stripe-js */ "./node_modules/@stripe/stripe-js/dist/stripe.esm.js");
 /* harmony import */ var _commFuncts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./commFuncts */ "./src/commFuncts.js");
-/* harmony import */ var _assets_qmlogo_png__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./assets/qmlogo.png */ "./src/assets/qmlogo.png");
+/* harmony import */ var _assets_logo_png__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./assets/logo.png */ "./src/assets/logo.png");
 /* harmony import */ var _assets_user_png__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./assets/user.png */ "./src/assets/user.png");
 /* harmony import */ var _assets_timetable_png__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./assets/timetable.png */ "./src/assets/timetable.png");
 /* harmony import */ var _assets_chat_png__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./assets/chat.png */ "./src/assets/chat.png");
@@ -16952,10 +16952,10 @@ __webpack_require__.r(__webpack_exports__);
 
 const API_URL = "http://127.0.0.1:5500";
 
-const qmLogo = document.getElementById('main-logo');
-const qmMobLogo = document.getElementById('mob-main-logo');
-qmLogo.src = _assets_qmlogo_png__WEBPACK_IMPORTED_MODULE_4__;
-qmMobLogo.src = _assets_qmlogo_png__WEBPACK_IMPORTED_MODULE_4__;
+const mainLogo = document.getElementById('main-logo');
+const mainMobLogo = document.getElementById('mob-main-logo');
+mainLogo.src = _assets_logo_png__WEBPACK_IMPORTED_MODULE_4__;
+mainMobLogo.src = _assets_logo_png__WEBPACK_IMPORTED_MODULE_4__;
 
 const usrIcon = document.getElementById('user-icon');
 usrIcon.src = _assets_user_png__WEBPACK_IMPORTED_MODULE_5__;
@@ -17245,7 +17245,7 @@ function openClosePopup(act, popType) {
         } else if (popType == "paymentSuccess") {
             popupScreen.style.display = 'block';
             popupTitle.innerText = "✅ Success";
-            popupDesc.innerHTML = "Your payment was successfull👍, and your account has been reloaded with 350,000 tokens.<br><br>Happy querying 😁<br><br><i>Make sure to refresh the extension by clicking the three dots on the top right corner to update the balance.</i>";
+            popupDesc.innerHTML = "Your payment was successfull👍, and your account has been reloaded with 350,000 tokens.<br><br>Happy chatting 😁<br><br><i>Make sure to refresh the extension by clicking the three dots on the top right corner to update the balance.</i>";
             supMsgSendBtn.style.display = 'none';
             finalDelAccBtn.style.display = 'none';
             spportMsgInput.style.display = 'none';
@@ -17707,4 +17707,4 @@ window.addEventListener('resize', () => {
 
 /******/ })()
 ;
-//# sourceMappingURL=account48d0bed8d8fdc1bf52c8.js.map
+//# sourceMappingURL=account193297ef484c661d0157.js.map

@@ -27,7 +27,7 @@ config = {
     "JWT_COOKIE_HTTPONLY": True,
     "JWT_COOKIE_SAMESITE": "None",
     "JWT_COOKIE_CSRF_PROTECT": False,
-    "MONGO_URI": f"mongodb://{MONGO_USR_NAME}:{MONGO_PASSWORD}@{DB_HOST_MACHINE_IP}:27017/QueryMate?authSource={MONGO_AUTH_SOURCE}",
+    "MONGO_URI": f"mongodb://{MONGO_USR_NAME}:{MONGO_PASSWORD}@{DB_HOST_MACHINE_IP}:27017/BrowserAI?authSource={MONGO_AUTH_SOURCE}",
     "MAIL_SERVER": 'smtp.gmail.com',
     "MAIL_PORT": 587,
     "MAIL_USE_SSL": False,

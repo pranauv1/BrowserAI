@@ -172,7 +172,7 @@ def signup():
     verification_link = url_for(
         'views.verify_email', verify_token=token, _external=True)
     mail = Mail(current_app)
-    msg = Message("QueryMate - Confirm Your Email",
+    msg = Message("BrowserAI - Confirm Your Email",
                   recipients=[inputs['email']])
     confirmation_template = render_template(
         'confirm_email.html', verification_link=verification_link)
@@ -218,7 +218,7 @@ def recover():
     encoded_token = urllib.parse.quote(token)
     reset_link = f"{LANDING_URL}reset?reset_token={encoded_token}"
     mail = Mail(current_app)
-    msg = Message("QueryMate - Change Your Password", recipients=[email])
+    msg = Message("BrowserAI - Change Your Password", recipients=[email])
     reset_template = render_template(
         'reset_password.html', user_name=user['name'], reset_link=reset_link)
     msg.html = reset_template
@@ -344,7 +344,7 @@ def register_new_user(email: str, password: str, user_name: str, is_email_valid:
             "tokens_remaining": 0,
             "date_created": datetime.utcnow(),
             "blocked": False,
-            "activity": [{f"{notif_time}": f"👋 Hey {user_name}, welcome to QueryMate."}]
+            "activity": [{f"{notif_time}": f"👋 Hey {user_name}, welcome to BrowserAI."}]
         })
         if is_google_callback:
             # return redirect if auth from google
@@ -386,7 +386,7 @@ def support():
     inputs = request.json
     message = inputs["message"]
     mail = Mail(current_app)
-    msg = Message('QueryMate Priority Support',
+    msg = Message('BrowserAI Priority Support',
                   recipients=['prnvone@gmail.com'])
     msg.body = f"User: {user_name}\nEmail: {user_email}\nMessage: {message}"
     mail.send(msg)

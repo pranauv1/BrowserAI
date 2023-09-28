@@ -121,7 +121,7 @@ def youtube_query(inputs, user_name):
     json_matches = re.findall(r'\{(.*?)\}', out['result'])
     if not json_matches:
         # The model did not out put any JSON object
-        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please ask the same query in a differnt way?", True
+        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please send the same message in a differnt way?", True
         return REPLY_TO_SEND
 
     json_obj = '{'+json_matches[0]+'}'
@@ -129,7 +129,7 @@ def youtube_query(inputs, user_name):
 
     if "Answer" not in json_obj or "Show_Reference" not in json_obj:
         # Did not got the expected keys from model
-        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please ask the same query in a differnt way?", True
+        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please send the same message in a differnt way?", True
         return REPLY_TO_SEND
 
     answer = json_obj["Answer"]
@@ -393,7 +393,7 @@ def pdf_query(inputs, user_name):
 
     if json_matches == []:
         # The model did not out put any JSON object
-        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please ask the same query in a differnt way?", True
+        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please send the same message in a differnt way?", True
         return REPLY_TO_SEND
 
     json_obj = '{'+json_matches[0]+'}'
@@ -401,7 +401,7 @@ def pdf_query(inputs, user_name):
 
     if "Answer" not in json_obj or "Show_Reference" not in json_obj:
         # Did not got the expected keys from model
-        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please ask the same query in a differnt way?", True
+        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please send the same message in a differnt way?", True
         return REPLY_TO_SEND
 
     answer = json_obj["Answer"]

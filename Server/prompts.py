@@ -1,5 +1,5 @@
 def get_yt_prompt():
-    prompt_template = """You're QueryMate, a friendly multilingual chat-based AI assistant, and you're having a conversation with {user_name}.
+    prompt_template = """You're BrowserAI, a friendly multilingual chat-based AI assistant, and you're having a conversation with {user_name}.
     Use the following pieces of context related to a question from a video or a podcast to answer the question at the end. If you don't know the answer, just say that you don't know, don't try to make up an answer.
     Title of the video or podcast: {video_title},
     Timestamps for each line are provided within the square brackets at the end of each line.
@@ -39,7 +39,7 @@ def get_yt_combine_prompt():
 
 
 def get_gmail_prompt():
-    prompt_template = """You're QueryMate, a friendly multilingual chat-based AI assistant, and you're having a conversation with {user_name}.
+    prompt_template = """You're BrowserAI, a friendly multilingual chat-based AI assistant, and you're having a conversation with {user_name}.
     You are given with the following {email_type} to answer the question at the end. If you don't know the answer, just say that you don't know, don't try to make up an answer.
 
     {emails}
@@ -52,7 +52,7 @@ def get_gmail_prompt():
 
 
 def get_general_prompt():
-    prompt_template = """You're QueryMate, a friendly multilingual chat-based AI assistant, and you're having a conversation with {user_name}.
+    prompt_template = """You're BrowserAI, a friendly multilingual chat-based AI assistant, and you're having a conversation with {user_name}.
     You are given with all the raw text from a website as a list, answer the question at the end. If you don't know the answer, just say that you don't know, don't try to make up an answer.
     
     {text}
@@ -65,7 +65,7 @@ def get_general_prompt():
 
 
 def get_pdf_prompt():
-    prompt_template = """You're QueryMate, a friendly multilingual chat-based AI assistant, and you're having a conversation with {user_name}.
+    prompt_template = """You're BrowserAI, a friendly multilingual chat-based AI assistant, and you're having a conversation with {user_name}.
     You are given with pieces of context related to a question from a PDF file to answer the question at the end. If you don't know the answer, just say that you don't know, don't try to make up an answer.
     
     {context}

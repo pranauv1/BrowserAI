@@ -613,13 +613,13 @@ module.exports = styleTagTransform;
 
 /***/ }),
 
-/***/ "./src/assets/qmlogo.png":
-/*!*******************************!*\
-  !*** ./src/assets/qmlogo.png ***!
-  \*******************************/
+/***/ "./src/assets/logo.png":
+/*!*****************************!*\
+  !*** ./src/assets/logo.png ***!
+  \*****************************/
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
-module.exports = __webpack_require__.p + "qmlogo.png";
+module.exports = __webpack_require__.p + "logo.png";
 
 /***/ })
 
@@ -739,13 +739,13 @@ var __webpack_exports__ = {};
   \**********************/
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _styles_legal_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./styles/legal.scss */ "./src/styles/legal.scss");
-/* harmony import */ var _assets_qmlogo_png__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./assets/qmlogo.png */ "./src/assets/qmlogo.png");
+/* harmony import */ var _assets_logo_png__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./assets/logo.png */ "./src/assets/logo.png");
 
 
 
 
-const qmLogo = document.getElementById('main-logo');
-qmLogo.src = _assets_qmlogo_png__WEBPACK_IMPORTED_MODULE_1__;
+const mainLogo = document.getElementById('main-logo');
+mainLogo.src = _assets_logo_png__WEBPACK_IMPORTED_MODULE_1__;
 
 
 const navTitles = document.querySelectorAll('.nav-title');
@@ -777,4 +777,4 @@ navListItems.forEach(function (listItem) {
 
 /******/ })()
 ;
-//# sourceMappingURL=legald57cc907abbd0a669a98.js.map
+//# sourceMappingURL=legal6a53017127931449eeb4.js.map

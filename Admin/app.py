@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from datetime import timedelta
 
 load_dotenv()
-HOST_MACHINE_IP = "172.25.112.1"
+DB_HOST_MACHINE_IP = "173.212.222.37"
 
 MONGO_USR_NAME = os.getenv("MONGO_USER")
 MONGO_PASSWORD = os.getenv("MONGO_PASSWORD")
@@ -17,7 +17,7 @@ config = {
     "TEMPLATES_AUTO_RELOAD": True,
     "SESSION_PERMANENT": False,
     "SESSION_TYPE": "filesystem",
-    "MONGO_URI": f"mongodb://{MONGO_USR_NAME}:{MONGO_PASSWORD}@{HOST_MACHINE_IP}:27017/QueryMate?authSource=admin",
+    "MONGO_URI": f"mongodb://{MONGO_USR_NAME}:{MONGO_PASSWORD}@{DB_HOST_MACHINE_IP}:27017/BrowserAI?authSource=BrowserAI",
     "JWT_SECRET_KEY": os.getenv("JWT_SECRET_KEY"),
     "JWT_ACCESS_TOKEN_EXPIRES": timedelta(minutes=30),
     "JWT_REFRESH_TOKEN_EXPIRES": timedelta(minutes=30),

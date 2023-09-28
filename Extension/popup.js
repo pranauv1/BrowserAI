@@ -123,11 +123,11 @@ passwordInput.addEventListener('keypress', function (e) {
 });
 
 forgotPassBtn.addEventListener('click', function () {
-    const forgotPassURL = "https://www.abcd.com";
+    const forgotPassURL = "https://www.browserai.app/recovery";
     chrome.tabs.create({ url: forgotPassURL });
 });
 signupBtn.addEventListener('click', function () {
-    const signupURL = "https://www.abcd.com";
+    const signupURL = "https://www.browserai.app/signup";
     chrome.tabs.create({ url: signupURL });
 });
 
@@ -386,7 +386,7 @@ async function getSiteDetails(siteUrl) {
                 }
             } else {
                 disableInputs = true;
-                messageToPutOnUI = "<p>Please play a video to proceed query!</p>"
+                messageToPutOnUI = "<p>Please play a video to proceed chatting!</p>"
             }
         } else if (siteUrl.origin == "https://mail.google.com") {
             requestType = "gmail_query";
@@ -394,7 +394,7 @@ async function getSiteDetails(siteUrl) {
             if (siteUrl.hash.split('/')[1] == null) {
                 //No ID in href (a.k.a No speific emails open)
                 disableInputs = true;
-                messageToPutOnUI = "<p>Please open any email to proceed query!</p>"
+                messageToPutOnUI = "<p>Please open any email to proceed chatting!</p>"
             } else {
                 disableInputs = false;
                 messageToPutOnUI = "<p><i>Ask a question related to this email!</i><br>or<br><i>Try saying \"Write a response email back about ...\"</i></p>";
@@ -402,7 +402,7 @@ async function getSiteDetails(siteUrl) {
         } else if (urlObj.protocol == "chrome:") {
             //No sites opens (a.k.a empty new tab or chrome setting page, extensions page etc)
             requestType = "none";
-            messageToPutOnUI = "<p>No site opened!<br><br><i>Please open a site to proceed query.</i></p>";
+            messageToPutOnUI = "<p>No site opened!<br><br><i>Please open a site to proceed chatting.</i></p>";
             disableInputs = true;
         } else if (urlObj.protocol == "file:") {
             //Check file extension
@@ -411,10 +411,10 @@ async function getSiteDetails(siteUrl) {
             if (extName == "pdf") {
                 requestType = "pdf_query";
                 disableInputs = false;
-                messageToPutOnUI = `<p><i>Ask any question related to this PDF.</i><br><br>⚠️ To begin querying, you will be asked to upload the PDF.</p>`;
+                messageToPutOnUI = `<p><i>Ask any question related to this PDF.</i><br><br>⚠️ To begin chatting, you will be asked to upload the PDF.</p>`;
             } else {
                 disableInputs = true;
-                messageToPutOnUI = "<p>This file cannot be queried 😞</p>";
+                messageToPutOnUI = "<p>This file cannot be used for chatting 😞</p>";
             }
         }
         else {
@@ -570,7 +570,7 @@ function sendMsg() {
     } else if (isLoading) {
         showSnackbar(true, "Reply is loading, Hold tight!", 3);
     } else if (disableInputs && isLowBalance) {
-        showSnackbar(true, "You ran out of tokens! Buy more tokens to proceed querying.", 6);
+        showSnackbar(true, "You ran out of tokens! Buy more tokens to proceed chatting.", 6);
     }
 }
 
@@ -656,7 +656,7 @@ refreshBtn.addEventListener('click', async function () {
 });
 
 usageBtn.addEventListener('click', function () {
-    const accountURL = "https://www.abcd.com";
+    const accountURL = "https://www.browserai.app/account";
     chrome.tabs.create({ url: accountURL });
     //Close Menu Dropdown
     isMenuOpen = false;
@@ -759,7 +759,7 @@ chrome.runtime.onMessage.addListener(async function (message, sender, sendRespon
                 isLowBalance = true;
                 tokensLeftDiv.style.color = 'var(--redColor)';
                 tokensLeftDiv.style.opacity = 1;
-                showSnackbar(true, "You ran out of tokens! Buy more tokens to proceed querying.", 6);
+                showSnackbar(true, "You ran out of tokens! Buy more tokens to proceed chatting.", 6);
             } else {
                 isLowBalance = false;
                 tokensLeftDiv.style.color = 'var(--whiteColor)';
@@ -774,7 +774,7 @@ chrome.runtime.onMessage.addListener(async function (message, sender, sendRespon
                 isLowBalance = true;
                 tokensLeftDiv.style.color = 'var(--redColor)';
                 tokensLeftDiv.style.opacity = 1;
-                showSnackbar(true, "You ran out of tokens! Buy more tokens to proceed querying.", 6);
+                showSnackbar(true, "You ran out of tokens! Buy more tokens to proceed chatting.", 6);
             } else {
                 isLowBalance = false;
                 tokensLeftDiv.style.color = 'var(--whiteColor)';

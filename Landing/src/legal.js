@@ -1,9 +1,9 @@
 import './styles/legal.scss';
 
-import qmIcon from './assets/qmlogo.png';
+import mainIcon from './assets/logo.png';
 
-const qmLogo = document.getElementById('main-logo');
-qmLogo.src = qmIcon;
+const mainLogo = document.getElementById('main-logo');
+mainLogo.src = mainIcon;
 
 
 const navTitles = document.querySelectorAll('.nav-title');

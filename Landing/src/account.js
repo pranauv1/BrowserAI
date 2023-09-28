@@ -3,7 +3,7 @@ import Chart from 'chart.js/auto';
 import { loadStripe } from '@stripe/stripe-js';
 import { showSnack } from './commFuncts';
 
-import qmIcon from './assets/qmlogo.png';
+import logoIcon from './assets/logo.png';
 import userIco from './assets/user.png';
 import calenderIco from './assets/timetable.png';
 import supportIco from './assets/chat.png';
@@ -21,10 +21,10 @@ import menuOpenIco from './assets/list.png';
 
 const API_URL = "http://127.0.0.1:5500";
 
-const qmLogo = document.getElementById('main-logo');
-const qmMobLogo = document.getElementById('mob-main-logo');
-qmLogo.src = qmIcon;
-qmMobLogo.src = qmIcon;
+const mainLogo = document.getElementById('main-logo');
+const mainMobLogo = document.getElementById('mob-main-logo');
+mainLogo.src = logoIcon;
+mainMobLogo.src = logoIcon;
 
 const usrIcon = document.getElementById('user-icon');
 usrIcon.src = userIco;
@@ -314,7 +314,7 @@ function openClosePopup(act, popType) {
         } else if (popType == "paymentSuccess") {
             popupScreen.style.display = 'block';
             popupTitle.innerText = "✅ Success";
-            popupDesc.innerHTML = "Your payment was successfull👍, and your account has been reloaded with 350,000 tokens.<br><br>Happy querying 😁<br><br><i>Make sure to refresh the extension by clicking the three dots on the top right corner to update the balance.</i>";
+            popupDesc.innerHTML = "Your payment was successfull👍, and your account has been reloaded with 350,000 tokens.<br><br>Happy chatting 😁<br><br><i>Make sure to refresh the extension by clicking the three dots on the top right corner to update the balance.</i>";
             supMsgSendBtn.style.display = 'none';
             finalDelAccBtn.style.display = 'none';
             spportMsgInput.style.display = 'none';
