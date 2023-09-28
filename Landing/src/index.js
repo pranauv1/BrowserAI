@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-import qmIcon from './assets/qmlogo.png';
+import logoIcon from './assets/logo.png';
 import ytIcon from './assets/yt.png';
 import gmIcon from './assets/gm.png';
 import pdfIcon from './assets/pdf.png';
@@ -13,8 +13,8 @@ import sendIcon from './assets/send.png';
 import scrollTopIcon from './assets/scrollUp.png'
 import arrowDownIcon from './assets/arrowDown.png';
 
-const qmLogo = document.getElementById('main-logo');
-qmLogo.src = qmIcon;
+const mainLogo = document.getElementById('main-logo');
+mainLogo.src = logoIcon;
 const ytImg = document.getElementById('yt-icon');
 ytImg.src = ytIcon;
 const gmImg = document.getElementById('gm-icon');
@@ -132,8 +132,8 @@ document.addEventListener('keydown', function (e) {
 
 // Add event listener to capture mouse wheel scrolling
 document.addEventListener('wheel', function (e) {
-    if (e.target.className != 'chat-demo' && e.target.className != 'human-msg' && e.target.className != 'ai-msg' && e.target.className != 'AI_is_loading' && e.target.className != 'faq' && e.target.className != 'faq-q' && e.target.className != 'faq-a' && e.target.className != 'faq-container') {
-        // Alowing window scrolling anywhere out of chat-demo and faq-container (chat-demo & faq-container got it's own scrolling when scroll height reaches)
+    if (e.target.dataset.scrollBehaviour != "no-default-scroll") {
+        // Alowing window scrolling anywhere out of elements which has NO "no-default-scroll" data- attribute (those elements got their own scrolling system [internel])
         // Cross-browser wheel delta
         var delta = Math.max(-1, Math.min(1, (e.wheelDelta || -e.deltaY || -e.detail)));
         if (delta < 0) {
@@ -209,31 +209,31 @@ sendMsgBtn.addEventListener('click', function () {
             sendMsgBtn.style.display = 'none';
             loadingRing.style.display = 'flex';
             //Insert the human message
-            var humanMessage = `<li class="human-msg">${demoTextField.innerText}</li>`;
+            var humanMessage = `<li class="human-msg" data-scroll-behaviour="no-default-scroll">${demoTextField.innerText}</li>`;
             chatList.insertAdjacentHTML('beforeend', humanMessage);
             //Insert AI message loadingdots
-            var aiLoadingDots = '<li class="ai-msg"><loadingdots-></loadingdots-></li>';
+            var aiLoadingDots = '<li class="ai-msg" data-scroll-behaviour="no-default-scroll"><loadingdots-></loadingdots-></li>';
             chatList.insertAdjacentHTML('beforeend', aiLoadingDots);
             //Get a templated reply for the message
-            var aiMessage = '<li class="ai-msg">A reply from AI.</li>';
+            var aiMessage = '<li class="ai-msg" data-scroll-behaviour="no-default-scroll">A reply from AI.</li>';
             switch (demoTextField.innerText) {
                 case 'Summary':
-                    aiMessage = '<li class="ai-msg">Limahuli Garden Preserve is a botanical garden and nature preserve located on the North Shore of Kauai in the Hawaiian Islands. It is home to rare plants and trees which are an integral part of Hawaiian culture and language, and serves as a model of how humanity can be connected to and benefit from nature.</li>';
+                    aiMessage = '<li class="ai-msg" data-scroll-behaviour="no-default-scroll">Limahuli Garden Preserve is a botanical garden and nature preserve located on the North Shore of Kauai in the Hawaiian Islands. It is home to rare plants and trees which are an integral part of Hawaiian culture and language, and serves as a model of how humanity can be connected to and benefit from nature.</li>';
                     break;
                 case 'List down all the spices mentioned in this video':
-                    aiMessage = '<li class="ai-msg">1:olena<br><br>Reference(s):<br>0:01:02</li>';
+                    aiMessage = '<li class="ai-msg" data-scroll-behaviour="no-default-scroll">1:olena<br><br>Reference(s):<br>0:01:02</li>';
                     break;
                 case 'When is this meeting scheduled?':
-                    aiMessage = '<li class="ai-msg">The meeting is scheduled to take place on June 6th.</li>';
+                    aiMessage = '<li class="ai-msg" data-scroll-behaviour="no-default-scroll">The meeting is scheduled to take place on June 6th.</li>';
                     break;
                 case "I'm not available on that date, write a response email back":
-                    aiMessage = '<li class="ai-msg">Dear [Sender\'s Name],<br><br>Thank you for extending the invitation to join the online meeting on AI and Programming. I appreciate the opportunity to contribute to the discussion. However, I regret to inform you that I am not available on June 6th and will not be able to attend the meeting.<br><br>I apologize for any inconvenience caused and appreciate your understanding. If there are any future events or meetings related to AI and Programming, please do not hesitate to reach out to me. I would be more than happy to participate.<br><br>Thank you once again for considering me for this meeting. I hope it is a successful and insightful event.<br><br>Best regards,<br>[Your Name]</li>';
+                    aiMessage = '<li class="ai-msg" data-scroll-behaviour="no-default-scroll">Dear [Sender\'s Name],<br><br>Thank you for extending the invitation to join the online meeting on AI and Programming. I appreciate the opportunity to contribute to the discussion. However, I regret to inform you that I am not available on June 6th and will not be able to attend the meeting.<br><br>I apologize for any inconvenience caused and appreciate your understanding. If there are any future events or meetings related to AI and Programming, please do not hesitate to reach out to me. I would be more than happy to participate.<br><br>Thank you once again for considering me for this meeting. I hope it is a successful and insightful event.<br><br>Best regards,<br>[Your Name]</li>';
                     break;
                 case 'What is the main context of this PDF?':
-                    aiMessage = '<li class="ai-msg">The main context of this PDF is the COVID-19 pandemic and its impact on various aspects such as the use of masks, digital tools for contact tracing, polio surveillance, air travel, and global statistics related to COVID-19 cases and deaths.</li>';
+                    aiMessage = '<li class="ai-msg" data-scroll-behaviour="no-default-scroll">The main context of this PDF is the COVID-19 pandemic and its impact on various aspects such as the use of masks, digital tools for contact tracing, polio surveillance, air travel, and global statistics related to COVID-19 cases and deaths.</li>';
                     break;
                 case 'List down all the terms mentioned in this page':
-                    aiMessage = '<li class="ai-msg">The terms mentioned in this page are:<br><br>- Terms of Service<br>- Acceptance of Terms<br>- User Eligibility<br>- Service Description<br>- User Obligations<br>- Payment Terms<br>- Privacy and Data Handling<br>- Termination<br>- Disclaimer of Warranties<br>- Limitation of Liability<br>- Privacy Policy<br>- Data Collection<br>- Data Usage<br>- Data Sharing<br>- Cookies and Tracking<br>- User Rights<br>- Security Measures<br>- Disclaimer<br>- Contact Information<br>- Compliance with Laws<br>- User Conduct<br>- Feedback and User Content<br>- Dispute Resolution<br>- Changes to Terms<br>- Changes to Policy<br>- Indemnification<br>- Refund & Usage Policy<br>- No Refunds<br>- Token Usage<br>- Token Usage Calculation<br>- Unforeseen Circumstances<br>- Quality of Service<br>- Policy Changes<br>- Cookies Policy<br>- Types of Cookies<br>- Purpose of Cookies<br>- User Consent</li>';
+                    aiMessage = '<li class="ai-msg" data-scroll-behaviour="no-default-scroll">The terms mentioned in this page are:<br><br>- Terms of Service<br>- Acceptance of Terms<br>- User Eligibility<br>- Service Description<br>- User Obligations<br>- Payment Terms<br>- Privacy and Data Handling<br>- Termination<br>- Disclaimer of Warranties<br>- Limitation of Liability<br>- Privacy Policy<br>- Data Collection<br>- Data Usage<br>- Data Sharing<br>- Cookies and Tracking<br>- User Rights<br>- Security Measures<br>- Disclaimer<br>- Contact Information<br>- Compliance with Laws<br>- User Conduct<br>- Feedback and User Content<br>- Dispute Resolution<br>- Changes to Terms<br>- Changes to Policy<br>- Indemnification<br>- Refund & Usage Policy<br>- No Refunds<br>- Token Usage<br>- Token Usage Calculation<br>- Unforeseen Circumstances<br>- Quality of Service<br>- Policy Changes<br>- Cookies Policy<br>- Types of Cookies<br>- Purpose of Cookies<br>- User Consent</li>';
                     break;
             }
             setTimeout(function () {
@@ -565,7 +565,7 @@ class LoadingDots extends HTMLElement {
     connectedCallback() {
         this.innerHTML =
             `
-            <div class="AI_is_loading">
+            <div class="AI_is_loading" data-scroll-behaviour="no-default-scroll">
             <span class="loading__dot"></span>
             <span class="loading__dot"></span>
             <span class="loading__dot"></span>
