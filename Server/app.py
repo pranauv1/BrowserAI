@@ -28,13 +28,13 @@ config = {
     "JWT_COOKIE_SAMESITE": "None",
     "JWT_COOKIE_CSRF_PROTECT": False,
     "MONGO_URI": f"mongodb://{MONGO_USR_NAME}:{MONGO_PASSWORD}@{DB_HOST_MACHINE_IP}:27017/BrowserAI?authSource={MONGO_AUTH_SOURCE}",
-    "MAIL_SERVER": 'smtp.gmail.com',
+    "MAIL_SERVER": 'smtppro.zoho.com',
     "MAIL_PORT": 587,
     "MAIL_USE_SSL": False,
     "MAIL_USE_TLS": True,
-    "MAIL_USERNAME": 'prnvone@gmail.com',
+    "MAIL_USERNAME": 'support@browserai.app',
     "MAIL_PASSWORD": os.getenv("SMTP_PASSWORD"),
-    "MAIL_DEFAULT_SENDER": 'prnvone@gmail.com',
+    "MAIL_DEFAULT_SENDER": 'support@browserai.app',
 }
 
 logger = logging.getLogger("app")
@@ -53,4 +53,4 @@ CORS(app, supports_credentials=True)
 JWTManager(app)
 
 if __name__ == '__main__':
-    app.run(debug=False, host='0.0.0.0', port=5500)
+    app.run(host='0.0.0.0', port=5500)

@@ -387,7 +387,7 @@ def support():
     message = inputs["message"]
     mail = Mail(current_app)
     msg = Message('BrowserAI Priority Support',
-                  recipients=['prnvone@gmail.com'])
+                  recipients=['support@browserai.app'])
     msg.body = f"User: {user_name}\nEmail: {user_email}\nMessage: {message}"
     mail.send(msg)
     return {"msg": "MessageSent"}, 200
