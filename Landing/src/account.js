@@ -623,27 +623,28 @@ buyTokensBtn.addEventListener('mouseleave', () => {
 buyTokensBtn.addEventListener('click', async () => {
     if (userData != null) {
         if (userData.isVerified) {
-            //show loading indication
-            buyTokenBtnLoading.style.display = 'block';
-            buyTokensBtn.style.display = 'none';
-
-            await fetch(API_URL + "/stripe_session", {
-                method: "GET",
-                credentials: "include",
-                headers: {
-                    "Content-Type": "application/json; charset=utf-8",
-                },
-            }).then(response => response.json()).then(data => {
-                const { checkout_session_id, checkout_public_key } = data;
-                initiateStripeCheckout(checkout_session_id, checkout_public_key);
-            }).catch(error => {
-                console.error(`Stripe Session Request Failed: ${error}`)
-                showSnack(true, 'Something went wrong! Please try again in a while.', 3);
-            });
-
-            //hide loading indication
-            buyTokenBtnLoading.style.display = 'none';
-            buyTokensBtn.style.display = 'block';
+            showSnack(true, "Purchases are temporeraly disabled! Please try again in a while.", 4);
+            /* //show loading indication
+             buyTokenBtnLoading.style.display = 'block';
+             buyTokensBtn.style.display = 'none';
+    
+             await fetch(API_URL + "/stripe_session", {
+                 method: "GET",
+                 credentials: "include",
+                 headers: {
+                     "Content-Type": "application/json; charset=utf-8",
+                 },
+             }).then(response => response.json()).then(data => {
+                 const { checkout_session_id, checkout_public_key } = data;
+                 initiateStripeCheckout(checkout_session_id, checkout_public_key);
+             }).catch(error => {
+                 console.error(`Stripe Session Request Failed: ${error}`)
+                 showSnack(true, 'Something went wrong! Please try again in a while.', 3);
+             });
+    
+             //hide loading indication
+             buyTokenBtnLoading.style.display = 'none';
+             buyTokensBtn.style.display = 'block';*/
         } else {
             showSnack(true, "You need to verify your email before making purchases!", 4);
         }
