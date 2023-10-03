@@ -1,5 +1,5 @@
 import os
-from flask import request, abort, render_template, Blueprint, send_from_directory
+from flask import abort, Blueprint, send_from_directory
 
 views = Blueprint(__name__, "views")
 

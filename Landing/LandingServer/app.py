@@ -1,6 +1,5 @@
 from flask import Flask
 from views import views
-import os
 
 config = {
     "DEBUG": False,
@@ -17,4 +16,4 @@ app.config.from_mapping(config)
 app.register_blueprint(views, url_prefix='/')
 
 if __name__ == '__main__':
-    app.run(debug=False, host='0.0.0.0', port=5200)
+    app.run(host='0.0.0.0', port=5200)
