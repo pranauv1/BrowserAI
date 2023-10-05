@@ -458,7 +458,7 @@ function reflectUI(data) {
     //Scroll to bottom of notfis
     notifs.scrollTop = notifs.scrollHeight;
     if (!data.isVerified) {
-        showSnack(true, "Please confirm your email, You will not be able to send messages untill it's confirmed!", 8);
+        showSnack(false, "Account creation was successful, please confirm your email by visiting the link sent to your email.", 8);
     }
 }
 function calcUsageShowTime(data, showTime) {
@@ -691,7 +691,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         userData = await getUserDetails();
         if (userData) {
-            reflectUI(userData, 7);
+            reflectUI(userData);
             calcUsageShowTime(userData, 30);
             //Hide loading indication
             chartLoadingContainer.style.display = 'none';
@@ -718,7 +718,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 await refreshAccessToken();
                 userData = await getUserDetails();
                 if (userData) {
-                    reflectUI(userData, 7);
+                    reflectUI(userData);
                     calcUsageShowTime(userData, 30);
                     //Hide loading indication
                     chartLoadingContainer.style.display = 'none';
