@@ -42,11 +42,6 @@ def serve_static(filename):
     root_dir = os.path.dirname(os.path.realpath(__file__))
     file_path = os.path.join(root_dir, 'dist', filename)
 
-    # Allow access only to specific file types
-    allowed_extensions = ['.html', '.js', 'js.map', '.png', '.webp']
-    if not any(file_path.endswith(ext) for ext in allowed_extensions):
-        abort(403)
-
     if os.path.exists(file_path):
         return send_from_directory(os.path.join(root_dir, 'dist'), filename)
     else:
