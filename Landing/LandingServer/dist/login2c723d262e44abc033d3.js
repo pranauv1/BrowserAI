@@ -984,7 +984,7 @@ async function trySignin(email, password) {
             body: JSON.stringify({ "email": email, "password": password })
         });
         if (response.ok) {
-            //window.location.href = 'account';
+            window.location.href = 'account';
         } else {
             if (response.status >= 500 && response.status < 600) {
                 console.error(`Server Error: ${response.statusText}`);
@@ -1097,4 +1097,4 @@ window.addEventListener('resize', function () {
 
 /******/ })()
 ;
-//# sourceMappingURL=login4505fd8c8894a535380f.js.map
+//# sourceMappingURL=login2c723d262e44abc033d3.js.map
