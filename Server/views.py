@@ -272,7 +272,7 @@ def google_auth_callback():
 
     client_id = os.getenv("GOOGLE_OAUTH_CLIENT_ID")
     client_secret = os.getenv("GOOGLE_OAUTH_CLIENT_SECRET")
-    redirect_uri = 'http://127.0.0.1:5500/auth/google/callback'
+    redirect_uri = 'https://api.browserai.app/auth/google/callback'
 
     # Exchange the authorization code for an access token
     token_endpoint = 'https://oauth2.googleapis.com/token'
