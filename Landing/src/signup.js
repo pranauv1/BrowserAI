@@ -1,8 +1,8 @@
 import './styles/signup.scss';
 import { showSnack } from './commFuncts';
 
-const API_URL = "http://127.0.0.1:5500/";
-const API_URL_GOOGLE_CALLBACK = "http://127.0.0.1:5500/auth/google/callback";
+const API_URL = "https://api.browserai.app";
+const API_URL_GOOGLE_CALLBACK = "https://api.browserai.app/auth/google/callback";
 
 import googleIcon from './assets/google.png';
 

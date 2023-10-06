@@ -848,7 +848,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const API_URL_RECOVERY = "http://127.0.0.1:5500/recover";
+const API_URL_RECOVERY = "https://api.browserai.app/recover";
 
 //Form Elements
 const emailInput = document.querySelector('.email-input');
@@ -939,4 +939,4 @@ window.addEventListener('resize', function () {
 
 /******/ })()
 ;
-//# sourceMappingURL=recovery2c91339e64b461aaee9c.js.map
+//# sourceMappingURL=recoveryb668e5ec0fe41e04a6fe.js.map

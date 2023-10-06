@@ -19,7 +19,7 @@ import genIco from './assets/gen.png';
 import gmIco from './assets/gm.png';
 import menuOpenIco from './assets/list.png';
 
-const API_URL = "http://127.0.0.1:5500";
+const API_URL = "https://api.browserai.app";
 
 const mainLogo = document.getElementById('main-logo');
 const mainMobLogo = document.getElementById('mob-main-logo');
@@ -623,7 +623,7 @@ buyTokensBtn.addEventListener('mouseleave', () => {
 buyTokensBtn.addEventListener('click', async () => {
     if (userData != null) {
         if (userData.isVerified) {
-            showSnack(true, "Purchases are temporeraly disabled! Please try again in a while.", 4);
+            showSnack(true, "Purchases are temporarily disabled! Please try again in a while.", 4);
             /* //show loading indication
              buyTokenBtnLoading.style.display = 'block';
              buyTokensBtn.style.display = 'none';

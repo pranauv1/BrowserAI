@@ -725,7 +725,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const API_URL = "http://127.0.0.1:5500/";
+const API_URL = "https://api.browserai.app";
 
 //To validate session in url
 function getParameterByName(name, url) {
@@ -752,7 +752,7 @@ submitBtn.addEventListener('click', async () => {
         submitBtn.style.display = 'none';
         loadingIndication.style.display = 'block';
         try {
-            const res = await fetch(API_URL + "reset-password", {
+            const res = await fetch(API_URL + "/reset-password", {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -792,4 +792,4 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 /******/ })()
 ;
-//# sourceMappingURL=reset424c6f33c8f54c355183.js.map
+//# sourceMappingURL=reset1f2f8b080af02fed1feb.js.map

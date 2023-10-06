@@ -2,7 +2,7 @@ import './styles/recovery.scss';
 
 import { showSnack } from './commFuncts';
 
-const API_URL_RECOVERY = "http://127.0.0.1:5500/recover";
+const API_URL_RECOVERY = "https://api.browserai.app/recover";
 
 //Form Elements
 const emailInput = document.querySelector('.email-input');

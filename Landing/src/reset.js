@@ -1,7 +1,7 @@
 import './styles/reset.scss';
 import { showSnack } from './commFuncts';
 
-const API_URL = "http://127.0.0.1:5500/";
+const API_URL = "https://api.browserai.app";
 
 //To validate session in url
 function getParameterByName(name, url) {
@@ -28,7 +28,7 @@ submitBtn.addEventListener('click', async () => {
         submitBtn.style.display = 'none';
         loadingIndication.style.display = 'block';
         try {
-            const res = await fetch(API_URL + "reset-password", {
+            const res = await fetch(API_URL + "/reset-password", {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

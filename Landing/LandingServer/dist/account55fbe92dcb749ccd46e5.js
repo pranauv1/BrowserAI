@@ -16950,7 +16950,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const API_URL = "http://127.0.0.1:5500";
+const API_URL = "https://api.browserai.app";
 
 const mainLogo = document.getElementById('main-logo');
 const mainMobLogo = document.getElementById('mob-main-logo');
@@ -17389,7 +17389,7 @@ function reflectUI(data) {
     //Scroll to bottom of notfis
     notifs.scrollTop = notifs.scrollHeight;
     if (!data.isVerified) {
-        (0,_commFuncts__WEBPACK_IMPORTED_MODULE_3__.showSnack)(true, "Please confirm your email, You will not be able to send messages untill it's confirmed!", 8);
+        (0,_commFuncts__WEBPACK_IMPORTED_MODULE_3__.showSnack)(false, "Account creation was successful, please confirm your email by visiting the link sent to your email.", 8);
     }
 }
 function calcUsageShowTime(data, showTime) {
@@ -17554,7 +17554,7 @@ buyTokensBtn.addEventListener('mouseleave', () => {
 buyTokensBtn.addEventListener('click', async () => {
     if (userData != null) {
         if (userData.isVerified) {
-            (0,_commFuncts__WEBPACK_IMPORTED_MODULE_3__.showSnack)(true, "Purchases are temporeraly disabled! Please try again in a while.", 4);
+            (0,_commFuncts__WEBPACK_IMPORTED_MODULE_3__.showSnack)(true, "Purchases are temporarily disabled! Please try again in a while.", 4);
             /* //show loading indication
              buyTokenBtnLoading.style.display = 'block';
              buyTokensBtn.style.display = 'none';
@@ -17622,7 +17622,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         userData = await getUserDetails();
         if (userData) {
-            reflectUI(userData, 7);
+            reflectUI(userData);
             calcUsageShowTime(userData, 30);
             //Hide loading indication
             chartLoadingContainer.style.display = 'none';
@@ -17649,7 +17649,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 await refreshAccessToken();
                 userData = await getUserDetails();
                 if (userData) {
-                    reflectUI(userData, 7);
+                    reflectUI(userData);
                     calcUsageShowTime(userData, 30);
                     //Hide loading indication
                     chartLoadingContainer.style.display = 'none';
@@ -17708,4 +17708,4 @@ window.addEventListener('resize', () => {
 
 /******/ })()
 ;
-//# sourceMappingURL=accountaf1a571be74965f420b8.js.map
+//# sourceMappingURL=account55fbe92dcb749ccd46e5.js.map
