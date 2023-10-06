@@ -1,4 +1,4 @@
-const URL = 'http://127.0.0.1:5500';
+const URL = 'https://api.browserai.app/';
 
 // Function to retrieve the value of a specific cookie
 export function getCookieValue(cookieName) {
@@ -16,7 +16,7 @@ export function getCookieValue(cookieName) {
 export async function refreshAccessToken() {
     try {
         const jwtRefToken = await getCookieValue('refresh_token_cookie');
-        const response = await fetch(URL + "/refresh", {
+        const response = await fetch(URL + "refresh", {
             method: "POST",
             mode: "cors",
             cache: "no-cache",
@@ -55,7 +55,7 @@ export async function refreshAccessToken() {
 async function callRoot() {
     try {
         const jwtAccToken = await getCookieValue('access_token_cookie');
-        const response = await fetch(URL + "/", {
+        const response = await fetch(URL, {
             method: "GET",
             mode: "cors",
             cache: "no-cache",
@@ -145,7 +145,7 @@ export async function getUserDetails(explicit) {
 
 export async function login(email, password) {
     try {
-        const response = await fetch(URL + "/login", {
+        const response = await fetch(URL + "login", {
             method: "POST",
             mode: "cors",
             cache: "no-cache",
@@ -200,7 +200,7 @@ export async function login(email, password) {
 }
 
 export async function logout() {
-    const response = await fetch(URL + "/logout", {
+    const response = await fetch(URL + "logout", {
         method: "POST",
         mode: "cors",
         cache: "no-cache",

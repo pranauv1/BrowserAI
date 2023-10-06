@@ -1,5 +1,5 @@
 import { getCookieValue, refreshAccessToken } from "./userAuth.js";
-const URL = 'http://127.0.0.1:5500/';
+const URL = 'https://api.browserai.app/';
 
 async function postData(jsonData) {
     try {

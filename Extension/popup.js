@@ -123,11 +123,11 @@ passwordInput.addEventListener('keypress', function (e) {
 });
 
 forgotPassBtn.addEventListener('click', function () {
-    const forgotPassURL = "https://www.browserai.app/recovery";
+    const forgotPassURL = "https://browserai.app/recovery";
     chrome.tabs.create({ url: forgotPassURL });
 });
 signupBtn.addEventListener('click', function () {
-    const signupURL = "https://www.browserai.app/signup";
+    const signupURL = "https://browserai.app/signup";
     chrome.tabs.create({ url: signupURL });
 });
 
