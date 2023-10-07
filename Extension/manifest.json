@@ -33,7 +33,6 @@
     ],
     "permissions": [
         "cookies",
-        "scripting",
         "tabs",
         "activeTab",
         "storage",
