@@ -163,22 +163,24 @@ def login():
 @views.route("/signup", methods=['POST'])
 def signup():
     # this path will signup a new user and returns access cookies
-    inputs = request.json
-    response = register_new_user(
-        inputs['email'], inputs['password'], inputs["name"], False, is_google_callback=False)
-    secret_serializer = URLSafeTimedSerializer(
-        current_app.config['SECRET_KEY'])
-    token = secret_serializer.dumps(inputs['email'], salt='confirm-email')
-    verification_link = url_for(
-        'views.verify_email', verify_token=token, _external=True)
-    mail = Mail(current_app)
-    msg = Message("BrowserAI - Confirm Your Email",
-                  recipients=[inputs['email']])
-    confirmation_template = render_template(
-        'confirm_email.html', verification_link=verification_link)
-    msg.html = confirmation_template
-    mail.send(msg)
-    return response
+    # inputs = request.json
+    # response = register_new_user(
+    #     inputs['email'], inputs['password'], inputs["name"], False, is_google_callback=False)
+    # secret_serializer = URLSafeTimedSerializer(
+    #     current_app.config['SECRET_KEY'])
+    # token = secret_serializer.dumps(inputs['email'], salt='confirm-email')
+    # verification_link = url_for(
+    #     'views.verify_email', verify_token=token, _external=True)
+    # mail = Mail(current_app)
+    # msg = Message("BrowserAI - Confirm Your Email",
+    #               recipients=[inputs['email']])
+    # confirmation_template = render_template(
+    #     'confirm_email.html', verification_link=verification_link)
+    # msg.html = confirmation_template
+    # mail.send(msg)
+    # return response
+    return make_response(json.dumps(
+        {"msg": "SignupsDisabled"}), 503)
 
 
 @views.route("/verify_email/<verify_token>")
@@ -253,7 +255,8 @@ def reset_password():
 def google_auth():
     # This path will return google oAuth client id
     client_id = os.getenv("GOOGLE_OAUTH_CLIENT_ID")
-    return {"client_id": client_id}, 200
+    # return {"client_id": client_id}, 200
+    return {"status": "SignupsDisabled"}, 503
 
 
 @views.route('/auth/google/callback')
