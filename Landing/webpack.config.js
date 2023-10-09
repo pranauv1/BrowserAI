@@ -1,5 +1,6 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const CopyPlugin = require("copy-webpack-plugin");
 
 module.exports = {
     mode: 'development',
@@ -44,6 +45,12 @@ module.exports = {
         ]
     },
     plugins: [
+        //Copy any external assets
+        new CopyPlugin({
+            patterns: [
+                { from: 'src/assets/logo48.png', to: '' },
+            ],
+        }),
         new HtmlWebpackPlugin({
             title: 'BrowserAI',
             filename: 'index.html',
