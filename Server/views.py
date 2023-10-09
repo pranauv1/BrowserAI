@@ -446,7 +446,7 @@ def stripe_webhooks():
         return {}, 400
     payload = request.get_data()
     sig_header = request.environ.get("HTTP_STRIPE_SIGNATURE")
-    STRIPE_WEBHOOK_SECRET = 'whsec_0196ed5e76033113769e41c04a2065a2a44a621ecab56615ef19edd2fc8f6a8d'
+    STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET")
     event = None
 
     try:
