@@ -66,7 +66,9 @@ async function trySignup(email, password, name) {
 }
 
 signupBtn.addEventListener('click', () => {
-    if (!emailFilter.test(emailInput.value)) {
+    showSnack(true, "Signups are temporarily disabled! Please try again in a while.", 6);
+
+    /*if (!emailFilter.test(emailInput.value)) {
         emailInput.focus();
         showSnack(true, "Please enter a valid email!", 3);
     } else if (nameInput.value.length <= 3 || nameInput.value.length >= 10) {
@@ -77,15 +79,17 @@ signupBtn.addEventListener('click', () => {
         showSnack(true, "Password should contain atleast 6 characters including atleaset 1 digit.", 5);
     } else {
         trySignup(emailInput.value, passInput.value, nameInput.value);
-    }
+    }*/
 });
 
 
 //Google oAuth
 const gSignInBtn = document.querySelector('.g-sign-up-btn');
 gSignInBtn.addEventListener('click', async () => {
+    showSnack(true, "Google signups are temporarily disabled! Please try again in a while.", 6);
+
     //Get google client_id
-    const response = await fetch(API_URL + "/auth/google", {
+   /* const response = await fetch(API_URL + "/auth/google", {
         method: "GET",
     });
     if (response.ok) {
@@ -129,7 +133,7 @@ gSignInBtn.addEventListener('click', async () => {
     } else {
         console.error('Google oAuth Client ID Failed:', response.statusText);
         showSnack(true, 'Something went wrong! Please try again later.', 4);
-    }
+    }*/
 });
 
 function updateChatSample() {
