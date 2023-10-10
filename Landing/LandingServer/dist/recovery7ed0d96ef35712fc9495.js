@@ -915,7 +915,7 @@ siginBtn.addEventListener('click', () => {
         emailInput.focus();
         (0,_commFuncts__WEBPACK_IMPORTED_MODULE_1__.showSnack)(true, "Please enter a valid email!", 3);
     } else {
-        tryRecovery(emailInput.value);
+        tryRecovery(emailInput.value.toLowerCase());
     }
 });
 
@@ -939,4 +939,4 @@ window.addEventListener('resize', function () {
 
 /******/ })()
 ;
-//# sourceMappingURL=recoveryb668e5ec0fe41e04a6fe.js.map
+//# sourceMappingURL=recovery7ed0d96ef35712fc9495.js.map

@@ -1022,7 +1022,7 @@ siginBtn.addEventListener('click', () => {
         passInput.focus();
         (0,_commFuncts__WEBPACK_IMPORTED_MODULE_1__.showSnack)(true, "Password should contain atleast 6 characters including atleaset 1 digit.", 5);
     } else {
-        trySignin(emailInput.value, passInput.value);
+        trySignin(emailInput.value.toLowerCase(), passInput.value);
     }
 });
 
@@ -1099,4 +1099,4 @@ window.addEventListener('resize', function () {
 
 /******/ })()
 ;
-//# sourceMappingURL=login461777c4862f37309805.js.map
+//# sourceMappingURL=loginba6d229d5c1e9368312a.js.map

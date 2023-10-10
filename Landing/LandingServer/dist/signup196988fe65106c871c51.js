@@ -1039,7 +1039,7 @@ signupBtn.addEventListener('click', () => {
         passInput.focus();
         showSnack(true, "Password should contain atleast 6 characters including atleaset 1 digit.", 5);
     } else {
-        trySignup(emailInput.value, passInput.value, nameInput.value);
+        trySignup(emailInput.value.toLowerCase(), passInput.value, nameInput.value);
     }*/
 });
 
@@ -1117,4 +1117,4 @@ window.addEventListener('resize', function () {
 
 /******/ })()
 ;
-//# sourceMappingURL=signup86b2822f9f4478c33a11.js.map
+//# sourceMappingURL=signup196988fe65106c871c51.js.map

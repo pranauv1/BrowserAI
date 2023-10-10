@@ -740,7 +740,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             } catch (e) {
                 if (e.message == "Ref_Token_Expired") {
-                    window.location.href = "login";
+                   window.location.href = "login";
                 }
             }
         } else if (e.message == "User_Blocked") {

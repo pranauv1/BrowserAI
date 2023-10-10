@@ -69,7 +69,7 @@ siginBtn.addEventListener('click', () => {
         emailInput.focus();
         showSnack(true, "Please enter a valid email!", 3);
     } else {
-        tryRecovery(emailInput.value);
+        tryRecovery(emailInput.value.toLowerCase());
     }
 });
 
