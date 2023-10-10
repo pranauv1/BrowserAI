@@ -107,6 +107,7 @@ a {
 
             .pop-act {
                 border: 2px solid $greyColor;
+                color: $blackColor;
                 margin-left: 15px;
                 margin-right: 10px;
                 height: 28px;
@@ -381,6 +382,7 @@ a {
             height: 35px;
             width: 130px;
             border: 2px solid $blackColor;
+            color: $blackColor;
             border-radius: 18px;
             background: inherit;
             display: flex;
@@ -438,6 +440,7 @@ a {
                 border-radius: 8px;
                 border-top-left-radius: 2px;
                 background-color: #FF4C4C;
+                color: $blackColor;
                 margin-top: 10px;
                 cursor: pointer;
 
@@ -1066,6 +1069,16 @@ a {
             .logo {
                 display: none;
             }
+
+            .other-btn {
+                width: 140px;
+            }
+
+            .other-options {
+                .delete-acc-btn {
+                    width: 200px;
+                }
+            }   
         }
 
         .left-panel-blur {
