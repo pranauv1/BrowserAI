@@ -825,9 +825,8 @@ footer {
 #unavailable-body {
     display: none;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+    margin-top: 18vh;
+    text-align: left;
     font-size: 1.2em;
     font-weight: 900;
     color: $darkBlueColor;
@@ -845,7 +844,8 @@ footer {
     }
 
     .unavailable-desc-1{
-        margin-top: 160px;
+        text-align: center;
+        margin-top: 26vh;
         font-size: 0.8em;
     }
 }
