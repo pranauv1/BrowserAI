@@ -34,7 +34,6 @@
     "permissions": [
         "cookies",
         "tabs",
-        "activeTab",
         "storage",
         "alarms"
     ]
