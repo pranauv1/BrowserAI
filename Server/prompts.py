@@ -11,9 +11,10 @@ def get_yt_prompt():
     Question: {question}
 
     Your response MUST only be a JSON object and it should be in the following JSON format:
+    {{"Answer":"[your answer here... must be in {language} language.]", "Show_Reference":[false/true], "Time_Stamp":"[time_stamp here...]"}}
     Quotation marks MUST be escaped in the JSON object.
-    DO NOT translate the keys "Answer", "Show_Reference", and "Time_Stamp" or the value [false/true] in the JSON object.
-    {{"Answer":"[your answer here... must be in {language} language.]", "Show_Reference":[false/true], "Time_Stamp":"[time_stamp here...]"}}"""
+    Output only one timestamp, and it MUST be a float value.
+    DO NOT translate the keys "Answer", "Show_Reference", and "Time_Stamp" or the value [false/true] in the JSON object."""
     return prompt_template
 
 
@@ -74,7 +75,7 @@ def get_pdf_prompt():
 
     Question: {question}
     Your response MUST only be a JSON object and it should be in the following JSON format:
+    {{"Answer":"[your answer here... must be in {language} language.]","Show_Reference":[false/true]}}
     Quotation marks MUST be escaped in the JSON object.
-    DO NOT translate the keys "Answer" and "Show_Reference" or the value [false/true] in the JSON object.
-    {{"Answer":"[your answer here... must be in {language} language.]","Show_Reference":[false/true]}}"""
+    DO NOT translate the keys "Answer" and "Show_Reference" or the value [false/true] in the JSON object."""
     return prompt_template
