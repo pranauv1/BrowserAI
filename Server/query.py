@@ -121,15 +121,19 @@ def youtube_query(inputs, user_name):
     json_matches = re.findall(r'\{(.*?)\}', out['result'])
     if not json_matches:
         # The model did not out put any JSON object
-        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please send the same message in a differnt way?", True
+        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "I have a hard time understanding your message. Can you please send the same message in a different way?", True
         return REPLY_TO_SEND
 
-    json_obj = '{'+json_matches[0]+'}'
-    json_obj = json.loads(json_obj)
+    try:
+        json_obj = '{'+json_matches[0]+'}'
+        json_obj = json.loads(json_obj)
+    except Exception as e:
+        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "I have a hard time understanding your message. Can you please send the same message in a different way?", True
+        return REPLY_TO_SEND
 
     if "Answer" not in json_obj or "Show_Reference" not in json_obj:
         # Did not got the expected keys from model
-        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please send the same message in a differnt way?", True
+        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "I have a hard time understanding your message. Can you please send the same message in a different way?", True
         return REPLY_TO_SEND
 
     answer = json_obj["Answer"]
@@ -151,7 +155,7 @@ def youtube_query(inputs, user_name):
         except:
             time = f"<div>N/A</div>\n"
 
-        final_answer = f"{answer}\n\nReference(s):\n{time}"
+        final_answer = f"{answer}\n\nReference:\n{time}"
     else:
         final_answer = answer
 
@@ -393,15 +397,19 @@ def pdf_query(inputs, user_name):
 
     if json_matches == []:
         # The model did not out put any JSON object
-        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please send the same message in a differnt way?", True
+        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "I have a hard time understanding your message. Can you please send the same message in a different way?", True
         return REPLY_TO_SEND
 
-    json_obj = '{'+json_matches[0]+'}'
-    json_obj = json.loads(json_obj)
+    try:
+        json_obj = '{'+json_matches[0]+'}'
+        json_obj = json.loads(json_obj)
+    except Exception as e:
+        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "I have a hard time understanding your message. Can you please send the same message in a different way?", True
+        return REPLY_TO_SEND
 
     if "Answer" not in json_obj or "Show_Reference" not in json_obj:
         # Did not got the expected keys from model
-        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "Can you please send the same message in a differnt way?", True
+        REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = "I have a hard time understanding your message. Can you please send the same message in a different way?", True
         return REPLY_TO_SEND
 
     answer = json_obj["Answer"]
@@ -422,7 +430,7 @@ def pdf_query(inputs, user_name):
         # getting page number for reference
         # the page indexing starts from 0 so add 1 to it
         page = f"<div class=\"refers\">Page:{int(out['source_documents'][0].metadata['page'])+1}</div>\n"
-        final_answer = f"{answer}\n\nReference(s):\n{page}"
+        final_answer = f"{answer}\n\nReference:\n{page}"
     else:
         final_answer = answer
 
