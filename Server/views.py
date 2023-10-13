@@ -489,7 +489,7 @@ def youtube_query():
         current_user = get_jwt_identity()
         user_name = is_user_valid(current_user)
         # Do Query
-        reply = query.youtube_query(inputs, user_name)
+        reply = query.youtube_query(inputs, user_name, current_user)
         if not reply['isError']:
             # Update Usage & Get balance
             balance = update_usage(current_user, "youtube", reply['usage'])
@@ -626,7 +626,7 @@ def pdf_query():
         # validate user
         user_name = is_user_valid(current_user)
         # Do Query
-        reply = query.pdf_query(inputs, user_name)
+        reply = query.pdf_query(inputs, user_name, current_user)
         if not reply['isError']:
             # Update Usage & Get balance
             balance = update_usage(current_user, "pdf", reply['usage'])
@@ -664,9 +664,10 @@ def pdf_query():
 @ views.route("/delete_embeddings", methods=['POST'])
 @ jwt_required()
 def delete_embeddings():
+    current_user = get_jwt_identity()
     try:
         inputs = request.json
-        query.delete_embeddings(inputs['tabID'])
+        query.delete_embeddings(inputs['tabID'], current_user)
         return {'message': 'Embeddings deleted successfully.'}, 200
     except Exception as e:
         current_app.logger.error("Delete Embeddings Error: %s", str(e))

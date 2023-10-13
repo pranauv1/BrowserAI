@@ -7,13 +7,11 @@ from youtube_transcript_api import YouTubeTranscriptApi
 from iso639 import Lang
 from google.cloud import translate_v2 as translate
 
-from langchain.vectorstores import Chroma
+from langchain.vectorstores import FAISS
 from langchain.embeddings.openai import OpenAIEmbeddings
 from langchain.llms import OpenAI
 from langchain.chat_models import ChatOpenAI
 from langchain.callbacks import get_openai_callback
-
-from chromadb.config import Settings
 
 from embeddings import CreateEmbeddings
 from chains import CreateChain
@@ -37,7 +35,7 @@ REPLY_TO_SEND = {"tabID": "",
                  "usage": 0}
 
 
-def youtube_query(inputs, user_name):
+def youtube_query(inputs, user_name, user_id):
     global REPLY_TO_SEND
     """
     1: If Request is summary then return summary
@@ -72,7 +70,7 @@ def youtube_query(inputs, user_name):
 
     # IF Request is not summary...
     req_tab_id = inputs['tabID']
-    vector_path = f"temp/{req_tab_id}/{vid_id}"
+    vector_path = f"temp/{user_id+str(req_tab_id)+vid_id}"
 
     # Check if we already have a vectorDB for the provide vid_id
     if not os.path.isdir(vector_path):
@@ -88,9 +86,7 @@ def youtube_query(inputs, user_name):
         vector_lang = cc_lang
     else:
         # if exist then asign that as DB for this call
-        vector_db = Chroma(persist_directory=vector_path,
-                           embedding_function=embeddings,
-                           client_settings=Settings(allow_reset=True))
+        vector_db = FAISS.load_local(vector_path, embeddings)
         # get language from vectorDB
         with open(f"{vector_path}/doc_details.json") as f:
             vector_db_details = json.load(f)
@@ -163,8 +159,6 @@ def youtube_query(inputs, user_name):
     final_answer = final_answer.replace('\n', '<br>')
     REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = final_answer, False
 
-    # Stop the vectorDB
-    vector_db._client.stop()
     return REPLY_TO_SEND
 
 
@@ -324,7 +318,7 @@ def general_query(inputs, user_name):
         return REPLY_TO_SEND
 
 
-def pdf_query(inputs, user_name):
+def pdf_query(inputs, user_name, user_id):
     global REPLY_TO_SEND
     """
     1: Check if pdf already exist
@@ -337,9 +331,7 @@ def pdf_query(inputs, user_name):
     req_tab_id = inputs['tabID']
 
     REPLY_TO_SEND["tabID"] = req_tab_id
-
-    vector_path = f"temp/{req_tab_id}"
-
+    vector_path = f"temp/{user_id+str(req_tab_id)}"
     base64_string = inputs['content']['pdf_b64']
     user_lang = inputs['content']['lang']
     user_lang_code = Lang(user_lang).pt1
@@ -362,13 +354,10 @@ def pdf_query(inputs, user_name):
         with open(f'{vector_path}/data.pdf', "wb") as f:
             f.write(pdf_data)
         # Create and get vectors for the pdf
-        vector_db, vector_lang = CreateEmbeddings(
-            vector_path).get_pdf_vector_db()
+        vector_db, vector_lang = CreateEmbeddings(vector_path).get_pdf_vector_db()
     else:
         # if exist then asign that as DB for this call
-        vector_db = Chroma(persist_directory=vector_path,
-                           embedding_function=embeddings,
-                           client_settings=Settings(allow_reset=True))
+        vector_db = FAISS.load_local(vector_path, embeddings)
         # get language from vectorDB
         with open(f"{vector_path}/doc_details.json") as f:
             vector_db_details = json.load(f)
@@ -437,25 +426,24 @@ def pdf_query(inputs, user_name):
     final_answer = final_answer.replace('\n', '<br>')
     REPLY_TO_SEND['replay'], REPLY_TO_SEND['isError'] = final_answer, False
 
-    # Stop the vectorDB
-    vector_db._client.stop()
     return REPLY_TO_SEND
 
 
-def delete_embeddings(tabID):
+def delete_embeddings(tabID, user_id):
     """
     Deletes the embeddings and files stored locally under the path tabID.
 
     Args:
         tabID (str): Tab ID from chrome.
+        user_id (str): User's unique ID.
 
     Returns:
         None
     """
-    path = f"temp/{tabID}"
+    path = f"temp/{user_id+str(tabID)}"
     if os.path.isdir(f"{path}"):
         # Delete Directory
-        shutil.rmtree(f"{path}")
+        shutil.rmtree(f"{path}")   
 
 
 def format_chat_history(chat_history: list, user_name: str):

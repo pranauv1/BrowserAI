@@ -1,6 +1,6 @@
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.docstore.document import Document
-from langchain.vectorstores import Chroma
+from langchain.vectorstores import FAISS
 from langchain.embeddings.openai import OpenAIEmbeddings
 
 from langchain.document_loaders import PyPDFLoader
@@ -9,8 +9,6 @@ from dotenv import load_dotenv
 import json
 from datetime import datetime
 from google.cloud import translate_v2 as translate
-
-from chromadb.config import Settings
 
 load_dotenv()
 OPENAI_API = os.getenv("OPENAI_KEY")
@@ -95,11 +93,11 @@ class CreateEmbeddings(object):
 
     def get_pdf_vector_db(self):
         """
-        Creates Chroma vector DB for the PDF file under the given 'vector_path' (DB will be persisted).
+        Creates FAISS vector DB for the PDF file under the given 'vector_path' (DB will be saved locally).
         IMPORTANT: The PDF file must exist under 'vector_path' as 'data.pdf'.
 
         Returns:
-            Chroma: Chroma vector DB.
+            FAISS: FAISS vector DB.
             str: Language of the PDF file.
         """
         loader = PyPDFLoader(f"{self.vector_path}/data.pdf")
@@ -121,23 +119,21 @@ class CreateEmbeddings(object):
 
         # Create Embeddings
         embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API)
-        vector_db = Chroma.from_documents(
-            pages, embeddings, persist_directory=self.vector_path, client_settings=Settings(allow_reset=True))
-
-        # presiting the vectorDB
-        vector_db.persist()
+        vector_db = FAISS.from_documents(pages, embeddings)
+        # save the vectorDB
+        vector_db.save_local(self.vector_path)
         return vector_db, pdf_lang
 
     def get_vector_db(self, docs: list, doc_language: str):
         """
-        Creates Chroma vector DB under the given 'vector_path' (DB will be persisted).
+        Creates FAISS vector DB under the given 'vector_path' (DB will be saved locally).
 
         Args:
             docs (list): List of Documents.
             doc_language (str): Language of the Document.
 
         Returns:
-            Chroma: Chroma vector DB.
+            FAISS: FAISS vector DB.
         """
 
         embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API)
@@ -154,11 +150,10 @@ class CreateEmbeddings(object):
             json.dump(doc_details, f)
 
         # initializing vector db
-        vector_db = Chroma.from_documents(
-            docs, embeddings, persist_directory=self.vector_path, client_settings=Settings(allow_reset=True))
+        vector_db = FAISS.from_documents(docs, embeddings)
 
-        # presiting the vectorDB
-        vector_db.persist()
+        # save the vectorDB
+        vector_db.save_local(self.vector_path)
         return vector_db
 
 
