@@ -440,10 +440,19 @@ def delete_embeddings(tabID, user_id):
     Returns:
         None
     """
-    path = f"temp/{user_id+str(tabID)}"
-    if os.path.isdir(f"{path}"):
-        # Delete Directory
-        shutil.rmtree(f"{path}")   
+    # Folder names are different, YTVideo folder name is 'user_id+tabID+video_id' but PDF folder name is 'user_id+tabID'
+    # but they both share the same folder_pattern as their beginning name which is 'user_id+tabID', so find any folder with that pattern and nuke it.
+    folder_pattern = user_id+str(tabID)
+    temp_dir='temp'
+
+    #List all the directories
+    dirs = os.listdir(temp_dir)
+
+    for dir in dirs:
+        if dir.startswith(folder_pattern) and os.path.isdir(os.path.join(temp_dir, dir)):
+            folder_path = os.path.join(temp_dir, dir)
+            # Delete Directory
+            shutil.rmtree(folder_path)
 
 
 def format_chat_history(chat_history: list, user_name: str):
