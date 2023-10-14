@@ -4,7 +4,7 @@ import os
 import shutil
 from datetime import datetime, timedelta
 
-FOLDER_PATH = "temp/"
+FOLDER_PATH = "/app/temp/"
 EXPIRATION_TIME = 4
 
 
