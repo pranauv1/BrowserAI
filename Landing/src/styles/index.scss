@@ -89,11 +89,11 @@ header {
         font-weight: 900;
     }
 
-    .add-to-chrome {
+    .sign-up-btn {
         border: none;
         height: 38px;
         line-height: 38px;
-        width: 130px;
+        width: 110px;
         border-radius: 12px;
         background-color: $blackColor;
         color: $whiteColor;
@@ -103,7 +103,7 @@ header {
         margin-left: 14vw;
     }
 
-    .add-to-chrome:hover {
+    .sign-up-btn:hover {
         background-color: $blueColor;
     }
 }
@@ -903,7 +903,7 @@ footer {
             min-width: 240px;
         }
 
-        .add-to-chrome {
+        .sign-up-btn {
             margin-left: 260px;
         }
     }
@@ -994,9 +994,9 @@ footer {
             font-size: 1.6em;
         }
 
-        .add-to-chrome {
-            width: 120px;
-            margin-left: 8vw;
+        .sign-up-btn {
+            width: 90px;
+            margin-left: 10vw;
         }
     }
 

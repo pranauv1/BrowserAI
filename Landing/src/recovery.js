@@ -7,7 +7,7 @@ const API_URL_RECOVERY = "https://api.browserai.app/recover";
 //Form Elements
 const emailInput = document.querySelector('.email-input');
 const loadingIcon = document.querySelector('.auth-loading');
-const siginBtn = document.querySelector('.recover-btn');
+const recoverBtn = document.querySelector('.recover-btn');
 
 const emailFilter = /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
 
@@ -15,7 +15,7 @@ async function tryRecovery(email) {
     try {
         //Show loading indications
         loadingIcon.style.display = "block";
-        siginBtn.style.display = "none";
+        recoverBtn.style.display = "none";
 
         const response = await fetch(API_URL_RECOVERY, {
             method: "POST",
@@ -61,10 +61,16 @@ async function tryRecovery(email) {
     }
     //Hide loading indications
     loadingIcon.style.display = "none";
-    siginBtn.style.display = "block";
+    recoverBtn.style.display = "block";
 }
 
-siginBtn.addEventListener('click', () => {
+emailInput.addEventListener('keyup', (e) => {
+    if (e.key === 'Enter') {
+        recoverBtn.click();
+    }
+});
+
+recoverBtn.addEventListener('click', () => {
     if (!emailFilter.test(emailInput.value)) {
         emailInput.focus();
         showSnack(true, "Please enter a valid email!", 3);

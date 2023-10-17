@@ -19,6 +19,12 @@ const submitBtn = document.querySelector('.submit-btn');
 const loadingIndication = document.querySelector('.auth-loading');
 const passwordFilter = /^(?=.*[0-9])(?=.*[a-z]).*$/;
 
+passInput.addEventListener('keyup', (e) => {
+    if (e.key === 'Enter') {
+        submitBtn.click();
+    }
+});
+
 submitBtn.addEventListener('click', async () => {
     if (passInput.value.length <= 5 || !passwordFilter.test(passInput.value)) {
         passInput.focus();

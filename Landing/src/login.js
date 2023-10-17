@@ -66,6 +66,12 @@ async function trySignin(email, password) {
     }
 }
 
+passInput.addEventListener('keyup', (e) => {
+    if (e.key === 'Enter') {
+        siginBtn.click();
+    }
+});
+
 siginBtn.addEventListener('click', () => {
     if (!emailFilter.test(emailInput.value)) {
         emailInput.focus();
