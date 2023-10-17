@@ -421,7 +421,7 @@ def stripe_session():
     session = stripe.checkout.Session.create(
         line_items=[
             {
-                'price': 'price_1NmBEfFxtW57kbXoVCddEOV4',
+                'price':  os.getenv("STRIPE_PRICE_ID"),
                 'quantity': 1,
             }
         ],
