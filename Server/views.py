@@ -169,8 +169,7 @@ def signup():
     secret_serializer = URLSafeTimedSerializer(
         current_app.config['SECRET_KEY'])
     token = secret_serializer.dumps(inputs['email'], salt='confirm-email')
-    verification_link = url_for(
-        'views.verify_email', verify_token=token, _external=True)
+    verification_link = f"https://api.browserai.app/verify_email/{token}"
     mail = Mail(current_app)
     msg = Message("BrowserAI - Confirm Your Email",
                   recipients=[inputs['email']])
