@@ -336,3 +336,14 @@ chrome.alarms.onAlarm.addListener((alarm) => {
         chrome.alarms.clear("deleteCacheUser");
     }
 });
+
+//Reload all the tabs when the extension is installed or updated
+chrome.runtime.onInstalled.addListener(function (details) {
+    if (details.reason == "install" || details.reason == "update") {
+        chrome.tabs.query({ currentWindow: true }, function (tabs) {
+            for (var i = 0; i < tabs.length; i++) {
+                chrome.tabs.reload(tabs[i].id);
+            }
+        });
+    }
+});
