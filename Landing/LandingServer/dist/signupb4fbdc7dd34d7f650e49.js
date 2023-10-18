@@ -1027,20 +1027,18 @@ async function trySignup(email, password, name) {
 }
 
 signupBtn.addEventListener('click', () => {
-    (0,_commFuncts__WEBPACK_IMPORTED_MODULE_1__.showSnack)(true, "Signups are temporarily disabled! Please try again in a while.", 6);
-
-    /*if (!emailFilter.test(emailInput.value)) {
+    if (!emailFilter.test(emailInput.value)) {
         emailInput.focus();
-        showSnack(true, "Please enter a valid email!", 3);
+        (0,_commFuncts__WEBPACK_IMPORTED_MODULE_1__.showSnack)(true, "Please enter a valid email!", 3);
     } else if (nameInput.value.length <= 3 || nameInput.value.length >= 10) {
         nameInput.focus();
-        showSnack(true, "Name should be between 4 and 10 characters.", 5);
+        (0,_commFuncts__WEBPACK_IMPORTED_MODULE_1__.showSnack)(true, "Name should be between 4 and 10 characters.", 5);
     } else if (passInput.value.length <= 5 || !passwordFilter.test(passInput.value)) {
         passInput.focus();
-        showSnack(true, "Password should contain atleast 6 characters including atleaset 1 digit.", 5);
+        (0,_commFuncts__WEBPACK_IMPORTED_MODULE_1__.showSnack)(true, "Password should contain atleast 6 characters including atleaset 1 digit.", 5);
     } else {
         trySignup(emailInput.value.toLowerCase(), passInput.value, nameInput.value);
-    }*/
+    }
 });
 
 
@@ -1050,51 +1048,51 @@ gSignInBtn.addEventListener('click', async () => {
     (0,_commFuncts__WEBPACK_IMPORTED_MODULE_1__.showSnack)(true, "Google signups are temporarily disabled! Please try again in a while.", 6);
 
     //Get google client_id
-   /* const response = await fetch(API_URL + "/auth/google", {
-        method: "GET",
-    });
-    if (response.ok) {
-        const data = await response.json();
-        try {
-            // Google's OAuth 2.0 endpoint for requesting an access token
-            var oauth2Endpoint = 'https://accounts.google.com/o/oauth2/v2/auth';
-
-            // Create <form> element to submit parameters to OAuth 2.0 endpoint.
-            var form = document.createElement('form');
-            form.setAttribute('method', 'GET'); // Send as a GET request.
-            form.setAttribute('action', oauth2Endpoint);
-
-            // Parameters to pass to OAuth 2.0 endpoint.
-            var params = {
-                'client_id': data.client_id,
-                'redirect_uri': API_URL_GOOGLE_CALLBACK,
-                'response_type': 'code',
-                'scope': 'https://www.googleapis.com/auth/drive.metadata.readonly',
-                'include_granted_scopes': 'true',
-                'state': 'pass-through value'
-            };
-
-            // Add form parameters as hidden input values.
-            for (var p in params) {
-                var input = document.createElement('input');
-                input.setAttribute('type', 'hidden');
-                input.setAttribute('name', p);
-                input.setAttribute('value', params[p]);
-                form.appendChild(input);
-            }
-
-            // Add form to page and submit it to open the OAuth 2.0 endpoint.
-            document.body.appendChild(form);
-            form.submit();
-
-        } catch (e) {
-            console.error('Error during Google OAuth:', e);
-            showSnack(true, 'Something went wrong! Please try again later.', 4);
-        }
-    } else {
-        console.error('Google oAuth Client ID Failed:', response.statusText);
-        showSnack(true, 'Something went wrong! Please try again later.', 4);
-    }*/
+    /* const response = await fetch(API_URL + "/auth/google", {
+         method: "GET",
+     });
+     if (response.ok) {
+         const data = await response.json();
+         try {
+             // Google's OAuth 2.0 endpoint for requesting an access token
+             var oauth2Endpoint = 'https://accounts.google.com/o/oauth2/v2/auth';
+ 
+             // Create <form> element to submit parameters to OAuth 2.0 endpoint.
+             var form = document.createElement('form');
+             form.setAttribute('method', 'GET'); // Send as a GET request.
+             form.setAttribute('action', oauth2Endpoint);
+ 
+             // Parameters to pass to OAuth 2.0 endpoint.
+             var params = {
+                 'client_id': data.client_id,
+                 'redirect_uri': API_URL_GOOGLE_CALLBACK,
+                 'response_type': 'code',
+                 'scope': 'https://www.googleapis.com/auth/drive.metadata.readonly',
+                 'include_granted_scopes': 'true',
+                 'state': 'pass-through value'
+             };
+ 
+             // Add form parameters as hidden input values.
+             for (var p in params) {
+                 var input = document.createElement('input');
+                 input.setAttribute('type', 'hidden');
+                 input.setAttribute('name', p);
+                 input.setAttribute('value', params[p]);
+                 form.appendChild(input);
+             }
+ 
+             // Add form to page and submit it to open the OAuth 2.0 endpoint.
+             document.body.appendChild(form);
+             form.submit();
+ 
+         } catch (e) {
+             console.error('Error during Google OAuth:', e);
+             showSnack(true, 'Something went wrong! Please try again later.', 4);
+         }
+     } else {
+         console.error('Google oAuth Client ID Failed:', response.statusText);
+         showSnack(true, 'Something went wrong! Please try again later.', 4);
+     }*/
 });
 
 function updateChatSample() {
@@ -1117,4 +1115,4 @@ window.addEventListener('resize', function () {
 
 /******/ })()
 ;
-//# sourceMappingURL=signup196988fe65106c871c51.js.map
+//# sourceMappingURL=signupb4fbdc7dd34d7f650e49.js.map

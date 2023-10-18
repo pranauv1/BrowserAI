@@ -466,8 +466,8 @@ def stripe_webhooks():
         notif_time = datetime.utcnow().strftime("%d-%m-%y %H:%M:%S")
         db = PyMongo(current_app).db
         db.users.update_one({"user_id": user_id}, {
-                            "$inc": {"tokens_remaining": 700000},
-                            "$push": {"activity": {notif_time: "🎉 Thank you! Your purchase for $12.99 was successful."}}})
+                            "$inc": {"tokens_remaining": 400000},
+                            "$push": {"activity": {notif_time: "🎉 Thank you! Your purchase for $7.99 was successful."}}})
     return {}, 200
 
 

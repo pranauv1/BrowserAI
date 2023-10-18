@@ -1014,6 +1014,12 @@ async function trySignin(email, password) {
     }
 }
 
+passInput.addEventListener('keyup', (e) => {
+    if (e.key === 'Enter') {
+        siginBtn.click();
+    }
+});
+
 siginBtn.addEventListener('click', () => {
     if (!emailFilter.test(emailInput.value)) {
         emailInput.focus();
@@ -1099,4 +1105,4 @@ window.addEventListener('resize', function () {
 
 /******/ })()
 ;
-//# sourceMappingURL=loginba6d229d5c1e9368312a.js.map
+//# sourceMappingURL=login0b80ca20854064099288.js.map
