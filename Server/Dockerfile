@@ -30,7 +30,7 @@ EXPOSE 5500
 CMD ["supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
 
 #uWSGI server
-#CMD ["uwsgi", "--http", "127.0.0.1:5500", "--wsgi-file", "wsgi.py", "--processes", "2"]
+#CMD ["uwsgi", "--http", "api:5500", "--wsgi-file", "wsgi.py", "--processes", "2"]
 
 #cron
 #CMD ["cron", "-f"]

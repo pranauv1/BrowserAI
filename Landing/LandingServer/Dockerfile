@@ -14,4 +14,4 @@ RUN pip install uwsgi flask
 
 EXPOSE 5200
 
-CMD ["uwsgi", "--http", "127.0.0.1:5200", "--wsgi-file", "wsgi.py", "--processes", "1"]
+CMD ["uwsgi", "--http", "landing:5200", "--wsgi-file", "wsgi.py", "--processes", "1"]
