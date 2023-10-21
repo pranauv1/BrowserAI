@@ -17563,8 +17563,7 @@ buyTokensBtn.addEventListener('mouseleave', () => {
 buyTokensBtn.addEventListener('click', async () => {
     if (userData != null) {
         if (userData.isVerified) {
-            (0,_commFuncts__WEBPACK_IMPORTED_MODULE_3__.showSnack)(true, "Purchases are temporarily disabled! Please try again in a while.", 4);
-            /* //show loading indication
+            //show loading indication
              buyTokenBtnLoading.style.display = 'block';
              buyTokensBtn.style.display = 'none';
     
@@ -17579,12 +17578,12 @@ buyTokensBtn.addEventListener('click', async () => {
                  initiateStripeCheckout(checkout_session_id, checkout_public_key);
              }).catch(error => {
                  console.error(`Stripe Session Request Failed: ${error}`)
-                 showSnack(true, 'Something went wrong! Please try again in a while.', 3);
+                 ;(0,_commFuncts__WEBPACK_IMPORTED_MODULE_3__.showSnack)(true, 'Something went wrong! Please try again in a while.', 3);
              });
     
              //hide loading indication
              buyTokenBtnLoading.style.display = 'none';
-             buyTokensBtn.style.display = 'block';*/
+             buyTokensBtn.style.display = 'block';
         } else {
             (0,_commFuncts__WEBPACK_IMPORTED_MODULE_3__.showSnack)(true, "You need to verify your email before making purchases!", 4);
         }
@@ -17717,4 +17716,4 @@ window.addEventListener('resize', () => {
 
 /******/ })()
 ;
-//# sourceMappingURL=account4002f198bdd5baf4e68e.js.map
+//# sourceMappingURL=account88d4c3c4020b8fa42de9.js.map
