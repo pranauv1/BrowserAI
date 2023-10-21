@@ -623,8 +623,7 @@ buyTokensBtn.addEventListener('mouseleave', () => {
 buyTokensBtn.addEventListener('click', async () => {
     if (userData != null) {
         if (userData.isVerified) {
-            showSnack(true, "Purchases are temporarily disabled! Please try again in a while.", 4);
-            /* //show loading indication
+            //show loading indication
              buyTokenBtnLoading.style.display = 'block';
              buyTokensBtn.style.display = 'none';
     
@@ -644,7 +643,7 @@ buyTokensBtn.addEventListener('click', async () => {
     
              //hide loading indication
              buyTokenBtnLoading.style.display = 'none';
-             buyTokensBtn.style.display = 'block';*/
+             buyTokensBtn.style.display = 'block';
         } else {
             showSnack(true, "You need to verify your email before making purchases!", 4);
         }

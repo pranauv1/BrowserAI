@@ -50,16 +50,16 @@ header {
     font-weight: 700;
     color: $blackColor;
 
-    .sign-in-btn {
+    .account-btn {
         width: 50px;
     }
 
-    .sign-in-btn,
+    .account-btn,
     .pricing-btn {
         cursor: pointer;
     }
 
-    .sign-in-btn:hover,
+    .account-btn:hover,
     .pricing-btn:hover {
         color: $blueColor;
     }
@@ -889,7 +889,7 @@ footer {
         padding-right: 0;
         padding-left: 0;
 
-        .sign-in-btn {
+        .account-btn {
             margin-left: 20px;
             width: 60px;
         }
