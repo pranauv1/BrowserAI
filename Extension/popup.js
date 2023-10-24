@@ -47,6 +47,7 @@ const noMsgBox = document.querySelector('#no-msg-box');
 //The chatbox (a.k.a messages holder)
 const chatMessagesBox = document.querySelector('#chatbox');
 const chatboxHeight = 350;
+//is ai response loading
 let isLoading = false;
 let disableInputs = false;
 
@@ -290,6 +291,20 @@ function handleReferClick(references) {
     });
 }
 
+//Handle AI response Clicks
+function handleAIResponseClick(aiResponses) {
+    //Copy response to clipboard
+    for (let i = 0; i < aiResponses.length; i++) {
+        aiResponses[i].addEventListener('click', function () {
+            //Only copy if response is not empty or error
+            if (this.innerText != "" && this.style.backgroundColor != "var(--redColor)") {
+                navigator.clipboard.writeText(this.innerText);
+                showSnackbar(false, "Copied to clipboard!", 2);
+            }
+        });
+    }
+}
+
 //Update the language selector
 function updateLangUI() {
     //Reseting color of all languages
@@ -367,6 +382,11 @@ async function updateMessagesUI(firstTimeFetching) {
     const references = document.querySelectorAll('.refers');
     //Reference Clicks
     handleReferClick(references);
+
+    //Update AI responses
+    const aiResponses = document.querySelectorAll('.ai-msg');
+    //AI Response Clicks
+    handleAIResponseClick(aiResponses);
 }
 
 async function getSiteDetails(siteUrl) {
