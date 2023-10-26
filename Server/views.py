@@ -341,7 +341,7 @@ def register_new_user(email: str, password: str, user_name: str, is_email_valid:
             "password": hashpass,
             "total_queries": 0,
             "user_id": user_id,
-            "tokens_remaining": 0,
+            "tokens_remaining": 20000,
             "date_created": datetime.utcnow(),
             "blocked": False,
             "activity": [{f"{notif_time}": f"👋 Hey {user_name}, welcome to BrowserAI."}]
