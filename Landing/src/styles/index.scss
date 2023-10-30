@@ -417,9 +417,9 @@ header {
         .click-me-txt {
             font-size: 0.8em;
             font-style: italic;
-            rotate: -30deg;
-            margin-left: 90px;
-            margin-top: -5px;
+            rotate: -15deg;
+            margin-left: 95px;
+            margin-top: -12px;
             opacity: 0.4;
             color: $beigeColor;
         }
@@ -481,7 +481,7 @@ header {
 
         .chat-demo {
             margin-top: 60px;
-            height: 60vh;
+            height: 59vh;
             overflow-y: scroll;
             padding: 0;
             cursor: default;
@@ -1054,7 +1054,7 @@ footer {
 
         .chat-demo-div {
             .chat-demo {
-                height: 64vh;
+                height: 63vh;
             }
 
             .chat-demo li {
