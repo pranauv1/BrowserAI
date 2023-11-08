@@ -252,8 +252,7 @@ def reset_password():
 def google_auth():
     # This path will return google oAuth client id
     client_id = os.getenv("GOOGLE_OAUTH_CLIENT_ID")
-    # return {"client_id": client_id}, 200
-    return {"status": "SignupsDisabled"}, 503
+    return {"client_id": client_id}, 200
 
 
 @views.route('/auth/google/callback')

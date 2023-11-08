@@ -87,10 +87,8 @@ siginBtn.addEventListener('click', () => {
 //Google oAuth
 const gSignInBtn = document.querySelector('.g-sign-in-btn');
 gSignInBtn.addEventListener('click', async () => {
-    showSnack(true, "Google signups are temporarily disabled! Please try again in a while.", 6);
-
     //Get google client_id
-    /*const response = await fetch(API_URL + "/auth/google", {
+    const response = await fetch(API_URL + "/auth/google", {
         method: "GET",
     });
     if (response.ok) {
@@ -134,7 +132,7 @@ gSignInBtn.addEventListener('click', async () => {
     } else {
         console.error('Google oAuth Client ID Failed:', response.statusText);
         showSnack(true, 'Something went wrong! Please try again later.', 4);
-    }*/
+    }
 });
 
 function updateChatSample() {

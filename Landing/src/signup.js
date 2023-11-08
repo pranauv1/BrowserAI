@@ -84,54 +84,53 @@ signupBtn.addEventListener('click', () => {
 //Google oAuth
 const gSignInBtn = document.querySelector('.g-sign-up-btn');
 gSignInBtn.addEventListener('click', async () => {
-    showSnack(true, "Google signups are temporarily disabled! Please try again in a while.", 6);
 
     //Get google client_id
-    /* const response = await fetch(API_URL + "/auth/google", {
-         method: "GET",
-     });
-     if (response.ok) {
-         const data = await response.json();
-         try {
-             // Google's OAuth 2.0 endpoint for requesting an access token
-             var oauth2Endpoint = 'https://accounts.google.com/o/oauth2/v2/auth';
- 
-             // Create <form> element to submit parameters to OAuth 2.0 endpoint.
-             var form = document.createElement('form');
-             form.setAttribute('method', 'GET'); // Send as a GET request.
-             form.setAttribute('action', oauth2Endpoint);
- 
-             // Parameters to pass to OAuth 2.0 endpoint.
-             var params = {
-                 'client_id': data.client_id,
-                 'redirect_uri': API_URL_GOOGLE_CALLBACK,
-                 'response_type': 'code',
-                 'scope': 'https://www.googleapis.com/auth/drive.metadata.readonly',
-                 'include_granted_scopes': 'true',
-                 'state': 'pass-through value'
-             };
- 
-             // Add form parameters as hidden input values.
-             for (var p in params) {
-                 var input = document.createElement('input');
-                 input.setAttribute('type', 'hidden');
-                 input.setAttribute('name', p);
-                 input.setAttribute('value', params[p]);
-                 form.appendChild(input);
-             }
- 
-             // Add form to page and submit it to open the OAuth 2.0 endpoint.
-             document.body.appendChild(form);
-             form.submit();
- 
-         } catch (e) {
-             console.error('Error during Google OAuth:', e);
-             showSnack(true, 'Something went wrong! Please try again later.', 4);
-         }
-     } else {
-         console.error('Google oAuth Client ID Failed:', response.statusText);
-         showSnack(true, 'Something went wrong! Please try again later.', 4);
-     }*/
+    const response = await fetch(API_URL + "/auth/google", {
+        method: "GET",
+    });
+    if (response.ok) {
+        const data = await response.json();
+        try {
+            // Google's OAuth 2.0 endpoint for requesting an access token
+            var oauth2Endpoint = 'https://accounts.google.com/o/oauth2/v2/auth';
+
+            // Create <form> element to submit parameters to OAuth 2.0 endpoint.
+            var form = document.createElement('form');
+            form.setAttribute('method', 'GET'); // Send as a GET request.
+            form.setAttribute('action', oauth2Endpoint);
+
+            // Parameters to pass to OAuth 2.0 endpoint.
+            var params = {
+                'client_id': data.client_id,
+                'redirect_uri': API_URL_GOOGLE_CALLBACK,
+                'response_type': 'code',
+                'scope': 'https://www.googleapis.com/auth/drive.metadata.readonly',
+                'include_granted_scopes': 'true',
+                'state': 'pass-through value'
+            };
+
+            // Add form parameters as hidden input values.
+            for (var p in params) {
+                var input = document.createElement('input');
+                input.setAttribute('type', 'hidden');
+                input.setAttribute('name', p);
+                input.setAttribute('value', params[p]);
+                form.appendChild(input);
+            }
+
+            // Add form to page and submit it to open the OAuth 2.0 endpoint.
+            document.body.appendChild(form);
+            form.submit();
+
+        } catch (e) {
+            console.error('Error during Google OAuth:', e);
+            showSnack(true, 'Something went wrong! Please try again later.', 4);
+        }
+    } else {
+        console.error('Google oAuth Client ID Failed:', response.statusText);
+        showSnack(true, 'Something went wrong! Please try again later.', 4);
+    }
 });
 
 function updateChatSample() {
