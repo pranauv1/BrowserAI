@@ -538,8 +538,6 @@ async function getUserDetails() {
             throw new Error("User_Blocked");
         } else if (e.message === '500s') {
             showSnack(true, "Server has a problem! Please try again in a while.", 6);
-        } else if (e.message == 'Failed to fetch') {
-            showSnack(true, "Something went wrong! Please check your internet connection.", 6);
         } else {
             showSnack(true, "Something went wrong! Please try again in a while.", 6);
         }
@@ -571,8 +569,6 @@ async function refreshAccessToken() {
         if (e.message == "Ref Token Expired") {
             console.info(`[Auth Info] Ref Token Expired or Not Found!`);
             throw new Error("Ref_Token_Expired");
-        } else if (e.message == "Failed to fetch") {
-            showSnack(true, "Network Error! Please check your internet connection.", 4);
         } else {
             console.error(e.message);
             showSnack(true, "Something went wrong! Please try again in a while.", 4);
