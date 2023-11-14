@@ -93,8 +93,6 @@ async function callRoot() {
             throw new Error("User_Blocked");
         } else if (e.message === '500s') {
             throw new Error("Server has a problem! Please try again in a while.");
-        } else if (e.message == 'Failed to fetch') {
-            throw new Error("Something went wrong! Please check your internet connection.");
         } else {
             throw new Error("Something went wrong! Please try again in a while.");
         }
@@ -110,7 +108,7 @@ export async function getUserDetails(explicit) {
             if (e.message === "Ref_Token_Expired") {
                 throw new Error('Ref_Token_Expired');
             } else if (e.message === "Network_Error") {
-                throw new Error('Something is wrong! Please check your internet connection.');
+                throw new Error('Something is wrong! Please try again in a while.');
             } else {
                 throw new Error('Ref_Token_Error');
             }
@@ -184,9 +182,7 @@ export async function login(email, password) {
     } catch (e) {
         let errorMsg;
         //Update UI
-        if (e.message == 'Failed to fetch') {
-            errorMsg = 'Something is wrong! Please check your internet connection.';
-        } else if (e.message === '500s') {
+        if (e.message === '500s') {
             errorMsg = 'Server has a problem! Please try again in a while.';
         } else if (e.message === "Invalid_Credentials") {
             errorMsg = 'Your email and password do not match! Please try again.';
