@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "BrowserAI",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "description": "AI wizard to interrogate just about anything on the web.",
     "action": {
         "default_icon": "assets/logo.png",
