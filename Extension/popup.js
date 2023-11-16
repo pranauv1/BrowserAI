@@ -296,10 +296,15 @@ function handleAIResponseClick(aiResponses) {
     //Copy response to clipboard
     for (let i = 0; i < aiResponses.length; i++) {
         aiResponses[i].addEventListener('click', function () {
-            //Only copy if response is not empty or error
-            if (this.innerText != "" && this.style.backgroundColor != "var(--redColor)") {
-                navigator.clipboard.writeText(this.innerText);
-                showSnackbar(false, "Copied to clipboard!", 2);
+            //if ai answer containes any references, don't copy when clicked on refers
+            if (!event.target.classList.contains('refers')) {
+                //Only copy if response is not empty or error
+                if (this.innerText != "" && this.style.backgroundColor != "var(--redColor)") {
+                    navigator.clipboard.writeText(this.innerText);
+                    showSnackbar(false, "Copied to clipboard!", 2);
+                }
+            } else {
+                event.preventDefault();
             }
         });
     }
