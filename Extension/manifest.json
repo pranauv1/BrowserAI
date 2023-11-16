@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "BrowserAI",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "description": "AI wizard to interrogate just about anything on the web.",
     "action": {
         "default_icon": "assets/logo.png",
@@ -26,6 +26,9 @@
     "background": {
         "service_worker": "background.js",
         "type": "module"
+    },
+    "externally_connectable":{
+        "matches": ["*://localhost/*", "*://browserai.app/*"]
     },
     "host_permissions": [
         "http://*/*",

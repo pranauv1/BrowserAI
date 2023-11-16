@@ -3,6 +3,7 @@ This script used to access anything related to the tabs, such as 'activetabs', '
 
 However We're using this to call the API. Even if the user closes the popup the pending API calls (requested by user) will be executed here.
 ***/
+const EXTENSION_VERSION = 1.0;
 import { reqestForGeneration, deleteSessions } from "./apiReq.js";
 import { getUserDetails, login, logout } from "./userAuth.js";
 
@@ -111,7 +112,7 @@ async function processMessage(tabID, usersMessageToProcess, content) {
         //Check if requested tab still exist in chrome.tabs
         chrome.tabs.get(response.tabID).then(async (tab) => {
             //TAB EXIST SO UPDATE SESSION AND REFRESH UI
-            
+
             //3.1: getting messages from session based on provide tabID from 'response' and appending them into local array(updatedMessagesList)
             let sessionDetails = await chrome.storage.session.get(`${response.tabID}`);
             sessionDetails = sessionDetails[response.tabID];
@@ -349,3 +350,16 @@ chrome.runtime.onInstalled.addListener(function (details) {
         });
     }
 });
+
+//Connect with landing page to check if user has extension installed
+chrome.runtime.onMessageExternal.addListener(
+    function (request, sender, sendResponse) {
+        if (request) {
+            if (request.message) {
+                if (request.message == "version") {
+                    sendResponse({ version: EXTENSION_VERSION });
+                }
+            }
+        }
+        return true;
+    });
