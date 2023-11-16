@@ -1067,7 +1067,7 @@ gSignInBtn.addEventListener('click', async () => {
                 'client_id': data.client_id,
                 'redirect_uri': API_URL_GOOGLE_CALLBACK,
                 'response_type': 'code',
-                'scope': 'https://www.googleapis.com/auth/drive.metadata.readonly',
+                'scope': 'https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile',
                 'include_granted_scopes': 'true',
                 'state': 'pass-through value'
             };
@@ -1115,4 +1115,4 @@ window.addEventListener('resize', function () {
 
 /******/ })()
 ;
-//# sourceMappingURL=signup97cf9cd0b65f155fc680.js.map
+//# sourceMappingURL=signup02b80ecff18b4961ab8b.js.map

@@ -105,7 +105,7 @@ gSignInBtn.addEventListener('click', async () => {
                 'client_id': data.client_id,
                 'redirect_uri': API_URL_GOOGLE_CALLBACK,
                 'response_type': 'code',
-                'scope': 'https://www.googleapis.com/auth/drive.metadata.readonly',
+                'scope': 'https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile',
                 'include_granted_scopes': 'true',
                 'state': 'pass-through value'
             };
