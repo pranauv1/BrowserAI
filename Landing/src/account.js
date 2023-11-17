@@ -329,6 +329,15 @@ function openClosePopup(act, popType) {
             spportMsgInput.style.display = 'none';
             popCloseBtn.style.display = "none";
             popOkBtn.style.display = "block";
+        } else if (popType == "noExtension") {
+            popupScreen.style.display = 'block';
+            popupTitle.innerText = "⚠️ Extension Not Installed";
+            popupDesc.innerHTML = "<b>BrowserAI extension is not installed!</b><br><br>This page is only your account's dashboard. Your chats and queries to AI will all be handled by the extension.<br><br>Kindly install the extension to start a conversation with the AI.<br><br><a href='https://chrome.google.com/webstore/detail/browserai/bhpdmckbphaighjibbenblnijpjklkda' style='color: #325DFF;' target='_blank'><i>Install BrowserAI Extension</i></a>";
+            supMsgSendBtn.style.display = 'none';
+            finalDelAccBtn.style.display = 'none';
+            spportMsgInput.style.display = 'none';
+            popCloseBtn.style.display = "block";
+            popOkBtn.style.display = "none";
         }
     } else if (act == "close") {
         popupScreen.style.display = 'none';
@@ -692,7 +701,7 @@ function checkExtension() {
                 }
             });
     } catch (e) {
-        showSnack(true, 'BrowserAI Extension is not installed. Please consider installing it!', 10);
+        openClosePopup('open', "noExtension");
     }
 }
 
