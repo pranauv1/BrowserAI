@@ -28,7 +28,7 @@
         "type": "module"
     },
     "externally_connectable":{
-        "matches": ["*://localhost/*", "*://browserai.app/*"]
+        "matches": ["*://localhost/*", "*://browserai.app/*", "*://www.browserai.app/*"]
     },
     "host_permissions": [
         "http://*/*",
