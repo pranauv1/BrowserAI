@@ -340,17 +340,6 @@ chrome.alarms.onAlarm.addListener((alarm) => {
     }
 });
 
-//Reload all the tabs when the extension is installed or updated
-chrome.runtime.onInstalled.addListener(function (details) {
-    if (details.reason == "install" || details.reason == "update") {
-        chrome.tabs.query({ currentWindow: true }, function (tabs) {
-            for (var i = 0; i < tabs.length; i++) {
-                chrome.tabs.reload(tabs[i].id);
-            }
-        });
-    }
-});
-
 //Connect with landing page to check if user has extension installed
 chrome.runtime.onMessageExternal.addListener(
     function (request, sender, sendResponse) {

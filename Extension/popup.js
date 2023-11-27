@@ -62,7 +62,8 @@ let currentTabID = "";
 let urlObj = "";
 let isTabLoaded = false;
 let isSessionEmpty = true;
-
+//when couldn't connect with contentScript set 'noContentScript=true'
+noContentScript = false;
 
 function showLoadingScreen() {
     loginScreen.style.animation = "fade-out 0.3s ease-out";
@@ -419,7 +420,7 @@ async function getSiteDetails(siteUrl) {
             if (siteUrl.hash.split('/')[1] == null) {
                 //No ID in href (a.k.a No speific emails open)
                 disableInputs = true;
-                messageToPutOnUI = "<p>Please open any email to proceed chatting!</p>"
+                messageToPutOnUI = "<p>Please open a specific email to proceed chatting!</p>"
             } else {
                 disableInputs = false;
                 messageToPutOnUI = "<p><i>Ask a question related to this email!</i><br>or<br><i>Try saying \"Write a response email back about ...\"</i></p>";
@@ -441,11 +442,13 @@ async function getSiteDetails(siteUrl) {
                 disableInputs = true;
                 messageToPutOnUI = "<p>This file cannot be used for chatting 😞</p>";
             }
-        }
-        else {
+        } else {
             requestType = "general_query";
             messageToPutOnUI = "<p><i>Ask any question related to the content of this page!</i></p>";
         }
+    } else if (noContentScript) {
+        disableInputs = true;
+        messageToPutOnUI = "<p>EXTENSION UPDATED<br><br>To enable the updates, please reload this page. 🔄</p>";
     } else {
         disableInputs = true;
         messageToPutOnUI = "<p>SITE LOADING...<br><br>Please wait while the site is fully loaded ⏳</p>";
@@ -711,29 +714,43 @@ async function main() {
     urlObj = new URL(currentTabURL);
     //Sending messages only to site with https: protocol
     if (urlObj.protocol == "https:") {
-        //Check if the current site is loaded and ready
-        try {
-            isTabLoaded = await sendMsgToContentScript("isSiteLoaded");
-        } catch (e) {
-            /*Sometimes when user tries to open popup before even the content script loaded, the message above cannot be sent.
-            So we need to explicitly set loading to false.
-            */
-            if (e.message == "Could not establish connection. Receiving end does not exist.") {
-                isTabLoaded = false;
-            } else {
-                console.error(e.message);
+        //Check if the current tab is loaded and ready
+        if (tab.status == "complete") {
+            /*Even if the tab is ready, occasionally (when extension is updated, etc..) the content script may not be loaded.
+            Check if the content script is loaded and ready to receive messages*/
+            try {
+                isTabLoaded = await sendMsgToContentScript("isSiteLoaded");
+            } catch (e) {
+                if (e.message == "Could not establish connection. Receiving end does not exist.") {
+                    //Ask user to reload this tab
+                    noContentScript = true;
+                } else {
+                    console.error(e.message);
+                }
             }
+        } else if (tab.status == "loading") {
+            isTabLoaded = false;
+        } else {
+            //Ask user to reload this tab
+            noContentScript = true;
         }
     } else {
+        //no https: protocol, so no content scripts. show no sites opened message
         isTabLoaded = true;
     }
 
-    //Auto close popup after N seconds, if content is still loading
-    if (!isTabLoaded) {
-        showSnackbar(true, "Please wait till tab fully loaded!", 3);
+    //Auto close popup after N seconds, if content is still loading or when no content script found
+    if (!isTabLoaded || noContentScript) {
+        let closeTime = 3;
+        if (noContentScript) {
+            showSnackbar(true, "Please reload this tab!", 3);
+            closeTime = 6;
+        } else {
+            showSnackbar(true, "Please wait till tab fully loaded!", 3);
+        }
         setTimeout(function () {
             window.close();
-        }, 3 * 1000);
+        }, closeTime * 1000);
     }
 
     await getSiteDetails(urlObj);
