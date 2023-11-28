@@ -223,6 +223,10 @@ async function displayMessages(firstTimeFetching, messages) {
                 formedMessages = `<li class="usr-msg">${message.userMsg}</li>
                 <li class="ai-msg" style="background-color: ${chatbubbleColor}"><loadingdots-></loadingdots-></li>`;
 
+            } else if (message.botMsg == "_interrupted_") {
+                //if message is interrupted, replace last 'bot_loadin' with interrupted message
+                formedMessages = `<li class="usr-msg">${message.userMsg}</li>
+                <li class="ai-msg" style="background-color: ${chatbubbleColor}">Message Interrupted :(</li>`;
             } else {
                 //if message is not loading, replace last 'bot_loadin' with bot message
                 formedMessages = `<li class="usr-msg">${message.userMsg}</li>
@@ -251,6 +255,13 @@ async function displayMessages(firstTimeFetching, messages) {
 
             //insert message into chatbox
             chatMessagesBox.insertAdjacentHTML('beforeend', formedMessages);
+        } else if (messages.at(-1).botMsg == "_interrupted_") {
+            //if message is interrupted, replace with interrupted message
+            let li = document.createElement('li');
+            li.className = "ai-msg";
+            li.style.cssText = `background-color: ${chatbubbleColor}`;
+            li.innerHTML = "Message Interrupted :(";
+            chatMessagesBox.replaceChild(li, chatMessagesBox.lastChild);
         } else {
             //if message not loading replace last 'bot_loadin' with bot message
             let li = document.createElement('li');
@@ -294,21 +305,65 @@ function handleReferClick(references) {
 
 //Handle AI response Clicks
 function handleAIResponseClick(aiResponses) {
+    var isOptBtnCreated = false;
+    var optionsButton;
     //Copy response to clipboard
     for (let i = 0; i < aiResponses.length; i++) {
-        aiResponses[i].addEventListener('click', function () {
-            //if ai answer containes any references, don't copy when clicked on refers
-            if (!event.target.classList.contains('refers')) {
-                //Only copy if response is not empty or error
-                if (this.innerText != "" && this.style.backgroundColor != "var(--redColor)") {
-                    navigator.clipboard.writeText(this.innerText);
-                    showSnackbar(false, "Copied to clipboard!", 2);
+        //Create options when right clicked
+        aiResponses[i].addEventListener('contextmenu', function () {
+            event.preventDefault();
+
+            if (this.innerHTML.includes('<loadingdots->')) {
+                //If loading dots displayed, create an option to stop loading
+                if (!isOptBtnCreated) {
+                    // Create a copy button
+                    optionsButton = document.createElement('button');
+                    optionsButton.innerText = 'Stop 🛑';
+                    optionsButton.classList.add('ai-msg-opt-btn');
+                    document.body.appendChild(optionsButton);
+                    optionsButton.style.borderColor = "#ff4c4c";
+                    optionsButton.style.top = event.clientY + 'px';
+                    optionsButton.style.left = event.clientX + 'px';
+                    isOptBtnCreated = true;
+
+                    // Add click event listener
+                    optionsButton.addEventListener('click', async function () {
+                        await chrome.runtime.sendMessage({ action: 'stopGenerating', tabID: currentTabID });
+                        showSnackbar(false, "Message stopped!", 3);
+                        document.body.removeChild(optionsButton);
+                        isOptBtnCreated = false;
+                    });
                 }
-            } else {
-                event.preventDefault();
+            } else if (this.innerText != "" && this.style.backgroundColor != "var(--redColor)") {
+                if (!isOptBtnCreated) {
+                    // Create a copy button
+                    optionsButton = document.createElement('button');
+                    optionsButton.innerText = 'Copy 📋';
+                    optionsButton.classList.add('ai-msg-opt-btn');
+                    document.body.appendChild(optionsButton);
+                    optionsButton.style.borderColor = "#6b8afd";
+                    optionsButton.style.top = event.clientY + 'px';
+                    optionsButton.style.left = event.clientX + 'px';
+                    isOptBtnCreated = true;
+
+                    // Add click event listener
+                    optionsButton.addEventListener('click', function () {
+                        navigator.clipboard.writeText(aiResponses[i].innerText);
+                        showSnackbar(false, "Copied to clipboard!", 2);
+                        document.body.removeChild(optionsButton);
+                        isOptBtnCreated = false;
+                    });
+                }
             }
         });
     }
+    //Detect outside clicks and remove button
+    document.addEventListener('mousedown', function (event) {
+        if (isOptBtnCreated && !optionsButton.contains(event.target)) {
+            document.body.removeChild(optionsButton);
+            isOptBtnCreated = false;
+        }
+    });
 }
 
 //Update the language selector

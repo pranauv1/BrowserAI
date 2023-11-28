@@ -37,6 +37,9 @@ chrome.runtime.onMessage.addListener(async function (message, sender, sendRespon
             //session clear requested by contentscript
             await clearSession(message.tabID);
             break
+        } case 'stopGenerating': {
+            setCustomErrorMessageToTab(message.tabID, "_interrupted_", true);
+            break;
         }
     }
 
@@ -108,7 +111,7 @@ async function processMessage(tabID, usersMessageToProcess, content) {
 
     //2: Calling AI API with user's message and the content
     let response = await callTheAI(tabID, usersMessageToProcess, content);
-    if (response.tabID) {
+    if (response != null && response.tabID) {
         //Check if requested tab still exist in chrome.tabs
         chrome.tabs.get(response.tabID).then(async (tab) => {
             //TAB EXIST SO UPDATE SESSION AND REFRESH UI
@@ -120,32 +123,32 @@ async function processMessage(tabID, usersMessageToProcess, content) {
             sessionDetails.messages.forEach((message) => {
                 updatedMessagesList.push(message);
             });
+            if (updatedMessagesList.at(-1).botMsg == "bot_loadin") {
+                //3.2: removing last message from updatedMessagesList, which contains 'bot_loadin'.
+                updatedMessagesList.pop();
+                //3.3: now creating a new object with 'botMsg' being actual response from AI, and other details being the last message details from session
+                //     and pushing that to the updatedMessagesList
+                updatedMessagesList.push({ botMsg: response.replay, isError: response.isError, userMsg: sessionDetails.messages.at(-1).userMsg });
 
-            //3.2: removing last message from updatedMessagesList, which contains 'bot_loadin'.
-            updatedMessagesList.pop();
-            //3.3: now creating a new object with 'botMsg' being actual response from AI, and other details being the last message details from session
-            //     and pushing that to the updatedMessagesList
-            updatedMessagesList.push({ botMsg: response.replay, isError: response.isError, userMsg: sessionDetails.messages.at(-1).userMsg });
+                let finalObjForSession = {};
+                finalObjForSession[response.tabID] = { messages: updatedMessagesList, selectedLang: sessionDetails.selectedLang };
 
-            let finalObjForSession = {};
-            finalObjForSession[response.tabID] = { messages: updatedMessagesList, selectedLang: sessionDetails.selectedLang };
+                //3.4: setting that updatedMessagesList into session with tabID
+                await chrome.storage.session.set(finalObjForSession);
 
-            //3.4: setting that updatedMessagesList into session with tabID
-            await chrome.storage.session.set(finalObjForSession);
-
-            //Once session updated, we need to indicate popup. So we will send a message asking for a UIRefresh
-            //If popup is open then reqest for the UI refresh    
-            if (isPopupOpen) {
-                await chrome.runtime.sendMessage({ action: "refreshUI", firstTime: false, tabid: response.tabID });
+                //Once session updated, we need to indicate popup. So we will send a message asking for a UIRefresh
+                //If popup is open then reqest for the UI refresh    
+                if (isPopupOpen) {
+                    await chrome.runtime.sendMessage({ action: "refreshUI", firstTime: false, tabid: response.tabID });
+                }
             }
         }).catch((error) => {
             //Tab does not exist anymore
             console.error('Error Fetching Tab:', error);
-            setCustomErrorMessageToTab(tabID, "Something went wrong! Try again by opening in a new tab please.", true);
         });
     } else {
         //if tab id not found (likely somthing is messed up in server) ask the user to open in a new tab
-        console.error("TabID Not Found: " + response);
+        console.error("Response Error: " + response);
         if (isPopupOpen) {
             await chrome.runtime.sendMessage({ action: "showSnack", isError: true, message: "Something went wrong! Try again by opening in a new tab please.", seconds: 6, closePop: false });
         }
@@ -169,8 +172,7 @@ async function callTheAI(tabID, userMessage, content) {
     let jsonDataReceived = {};
     if (kiloBytes > 20000) {
         //Limited to 20MB
-        setCustomErrorMessageToTab(tabID, "Payload is too large! Please try with a new site or try clearing chats.", true);
-        return;
+        return { "tabID": tabID, "replay": "Payload is too large! Please try with a new site or try clearing chats.", "isError": true };
     } else {
         //Here we are calling the AI
         //Adding this tabid to 'tabsThatRequestedAPI'
@@ -194,20 +196,16 @@ async function callTheAI(tabID, userMessage, content) {
                     chrome.alarms.create("deleteCacheUser", { delayInMinutes: cacheTimeMinutes });
                 }
             }
-            //1.1.2: Removing first call from que
-            processQue.shift();
-            //1.1.3: Checking the que
-            finishTheQue();
         }).catch(function (errAsJson) {
             //This 'errAsJson' will be prepared and returned by apiReq.js
             //And this 'errAsJson' will be directly can appended to the storage.session
             jsonDataReceived = errAsJson;
-            //1.1.2: Removing first call from que
-            processQue.shift();
-            //1.1.3: Checking the que
-            finishTheQue();
         });
     }
+    //1.1.2: Removing first call from que
+    processQue.shift();
+    //1.1.3: Checking the que
+    finishTheQue();
     return jsonDataReceived;
 }
 
@@ -291,21 +289,23 @@ async function setCustomErrorMessageToTab(tabID, errMessage, isError) {
     });
 
     //removing last message from updatedMessagesList, which contains 'bot_loadin'.
-    updatedMessagesList.pop();
-    //now creating a new object with 'botMsg' being an error, and other details being the last message details from session
-    //     and pushing that to the updatedMessagesList
-    updatedMessagesList.push({ botMsg: errMessage, isError: isError, userMsg: sessionDetails.messages.at(-1).userMsg });
+    if (updatedMessagesList.at(-1).botMsg == "bot_loadin") {
+        updatedMessagesList.pop();
+        //now creating a new object with 'botMsg' being an error, and other details being the last message details from session
+        //     and pushing that to the updatedMessagesList
+        updatedMessagesList.push({ botMsg: errMessage, isError: isError, userMsg: sessionDetails.messages.at(-1).userMsg });
 
-    let finalObjForSession = {};
-    finalObjForSession[tabID] = { messages: updatedMessagesList, selectedLang: sessionDetails.selectedLang };
+        let finalObjForSession = {};
+        finalObjForSession[tabID] = { messages: updatedMessagesList, selectedLang: sessionDetails.selectedLang };
 
-    //setting that updatedMessagesList into session with tabID
-    await chrome.storage.session.set(finalObjForSession);
+        //setting that updatedMessagesList into session with tabID
+        await chrome.storage.session.set(finalObjForSession);
 
-    //Once session updated, we need to indicate popup. So we will send a message asking for a UIRefresh
-    //If popup is open then reqest for the UI refresh    
-    if (isPopupOpen) {
-        await chrome.runtime.sendMessage({ action: "refreshUI", firstTime: false, tabid: tabID });
+        //Once session updated, we need to indicate popup. So we will send a message asking for a UIRefresh
+        //If popup is open then reqest for the UI refresh    
+        if (isPopupOpen) {
+            await chrome.runtime.sendMessage({ action: "refreshUI", firstTime: false, tabid: tabID });
+        }
     }
 }
 
