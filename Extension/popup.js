@@ -731,7 +731,8 @@ logoutBtn.addEventListener('click', async function () {
 
 refreshBtn.addEventListener('click', async function () {
     await chrome.runtime.sendMessage({ action: 'authUser', explicit: true });//<- this will send a response back with user's details (Listen to 'userDetails' message from background.js)
-    updateMessagesUI(firstTimeFetching = false);
+    chatMessagesBox.innerHTML = "";
+    updateMessagesUI(firstTimeFetching = true);
     //Close Menu Dropdown
     isMenuOpen = false;
     menuDropdown.style.animation = "fade-out 0.2s ease-out";
