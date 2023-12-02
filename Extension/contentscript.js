@@ -31,8 +31,12 @@ chrome.runtime.onMessage.addListener(async function (message, sender, sendRespon
         case 'getYTVideoDetails': {
             //Caution -> This method only works for 'www.youtube.com/watch?v=ididid'
             if (isWindowLoaded) {
-                let vidDetailsJson = JSON.parse(document.querySelector("#scriptTag").innerHTML);
-                await sendResponseBack({ vidCategory: vidDetailsJson.genre, vidTitle: vidDetailsJson.name });
+                //Get video details, the following may not work if YouTube changed their structre.
+                const microformatElement = document.getElementById('microformat');
+                const scriptElement = microformatElement.querySelector('script[type="application/ld+json"]');
+                const jsonLdScript = scriptElement.innerText;
+                const jsonData = JSON.parse(jsonLdScript);
+                await sendResponseBack({ vidCategory: jsonData.genre, vidTitle: jsonData.name });
             }
             break;
         }

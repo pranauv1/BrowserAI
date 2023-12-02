@@ -458,12 +458,18 @@ async function getSiteDetails(siteUrl) {
             if (siteUrl.pathname == "/watch") {
                 //check if user watching a music category video
                 let vidDetails = await sendMsgToContentScript('getYTVideoDetails');
-                if (vidDetails.vidCategory === "Music") {
-                    disableInputs = true;
-                    messageToPutOnUI = "<p>Oops! I cannot process music related videos 😞</p>"
+                if (vidDetails != null) {
+                    if (vidDetails.vidCategory === "Music") {
+                        disableInputs = true;
+                        messageToPutOnUI = "<p>Oops! I cannot process music related videos 😞</p>"
+                    } else {
+                        disableInputs = false;
+                        messageToPutOnUI = "<p><i>Type in \"summarize\" to get a summary of this video!</i><br>or<br><i>Ask a question related to this video!</i></p>";
+                    }
                 } else {
-                    disableInputs = false;
-                    messageToPutOnUI = "<p><i>Type in \"summarize\" to get a summary of this video!</i><br>or<br><i>Ask a question related to this video!</i></p>";
+                    //Could not fetch the video details
+                    disableInputs = true;
+                    messageToPutOnUI = "<p>This video could not be processed! Please try later.</p>"
                 }
             } else {
                 disableInputs = true;
@@ -549,7 +555,13 @@ async function callAPIinBackground() {
     let objectToSend = {};
     if (requestType === "youtube_query") {
         let vidDetails = await sendMsgToContentScript('getYTVideoDetails');
-        objectToSend = { action: 'callAPI', tabID: currentTabID, content: { req_type: requestType, vid_id: extractIDfromYTLink(currentTabURL), vid_title: vidDetails.vidTitle, lang: selectedLang } };
+        let vid_title;
+        if (vidDetails != null) {
+            vid_title = vidDetails.vidTitle;
+        } else { 
+            vid_title = "null"
+        }
+        objectToSend = { action: 'callAPI', tabID: currentTabID, content: { req_type: requestType, vid_id: extractIDfromYTLink(currentTabURL), vid_title: vid_title, lang: selectedLang } };
     } else if (requestType === "gmail_query") {
         let messages = await sendMsgToContentScript('getGmailMessages');
         objectToSend = { action: 'callAPI', tabID: currentTabID, content: { req_type: requestType, messages: messages, lang: selectedLang } };
