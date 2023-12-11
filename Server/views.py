@@ -340,7 +340,7 @@ def register_new_user(email: str, password: str, user_name: str, is_email_valid:
             "password": hashpass,
             "total_queries": 0,
             "user_id": user_id,
-            "tokens_remaining": 20000,
+            "tokens_remaining": 10000,
             "date_created": datetime.utcnow(),
             "blocked": False,
             "activity": [{f"{notif_time}": f"👋 Hey {user_name}, welcome to BrowserAI."}]
@@ -464,7 +464,7 @@ def stripe_webhooks():
         notif_time = datetime.utcnow().strftime("%d-%m-%y %H:%M:%S")
         db = PyMongo(current_app).db
         db.users.update_one({"user_id": user_id}, {
-                            "$inc": {"tokens_remaining": 400000},
+                            "$inc": {"tokens_remaining": 250000},
                             "$push": {"activity": {notif_time: "🎉 Thank you! Your purchase for $7.99 was successful."}}})
     return {}, 200
 
