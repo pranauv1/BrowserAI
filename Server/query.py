@@ -22,11 +22,10 @@ load_dotenv()
 os.environ['GOOGLE_APPLICATION_CREDENTIALS'] = r'GoogleServices.json'
 
 OPENAI_API = os.getenv("OPENAI_KEY")
-embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API)  # max tokens 8000
-llm = OpenAI(temperature=0.6, openai_api_key=OPENAI_API)  # max tokens 4000
+embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API)
+llm = ChatOpenAI(temperature=0.6, model_name="gpt-3.5-turbo", openai_api_key=OPENAI_API)
 chat_llm = ChatOpenAI(
-    temperature=0, model_name="gpt-3.5-turbo-16k", openai_api_key=OPENAI_API)  # Approx cost is about $0.10 for 20,000 Tokens
-MAX_ITERATIONS = 4
+    temperature=0, model_name="gpt-3.5-turbo-1106", openai_api_key=OPENAI_API)
 
 # Default Reply template
 REPLY_TO_SEND = {"tabID": "",
