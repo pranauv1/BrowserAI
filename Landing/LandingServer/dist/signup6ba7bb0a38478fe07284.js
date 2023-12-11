@@ -28,7 +28,7 @@ body {
   padding: 0;
   font-family: "Archivo", Arial, sans-serif;
   color: #202637;
-  background-color: #EFEFF3;
+  background-color: #efeff3;
   display: block;
 }
 
@@ -47,7 +47,7 @@ a {
   font-size: 0.9em;
   text-align: center;
   background: #ff7070;
-  color: #EFEFF3;
+  color: #efeff3;
   border-radius: 8px;
   z-index: 2;
   position: fixed;
@@ -63,7 +63,7 @@ a {
 #auth-container {
   min-height: 90vh;
   width: 80vw;
-  background-color: #F6ECDB;
+  background-color: #f6ecdb;
   border-radius: 25px;
   position: absolute;
   top: 50%;
@@ -112,11 +112,11 @@ a {
 #auth-container .auth-area .form-fields .auth-fields .form-inputs {
   margin-top: -10px;
   margin-left: 20px;
-  border: 2px solid #2E333D;
+  border: 2px solid #2e333d;
   border-radius: 8px;
   height: 30px;
   width: 260px;
-  background-color: #F6ECDB;
+  background-color: #f6ecdb;
 }
 #auth-container .auth-area .form-fields .auth-fields .auth-loading {
   height: 30px;
@@ -134,7 +134,7 @@ a {
   height: 35px;
   width: 140px;
   background: #131313;
-  color: #EFEFF3;
+  color: #efeff3;
   font-family: "Segoe UI", sans-serif, Georgia;
   font-weight: 700;
   font-size: 0.8em;
@@ -146,7 +146,7 @@ a {
   display: block;
 }
 #auth-container .auth-area .form-fields .auth-fields .submit-btn:hover {
-  background-color: #325DFF;
+  background-color: #325dff;
 }
 #auth-container .auth-area .form-fields .auth-fields .or-option::before {
   content: " ";
@@ -194,8 +194,8 @@ a {
 }
 #auth-container .auth-area .form-fields .auth-fields .google-btn:hover {
   border: none;
-  background-color: #325DFF;
-  color: #EFEFF3;
+  background-color: #325dff;
+  color: #efeff3;
 }
 #auth-container .auth-area .form-navigations {
   width: 340px;
@@ -233,7 +233,7 @@ a {
   width: 24vw;
   height: 64vh;
   margin-left: -18px;
-  color: #EFEFF3;
+  color: #efeff3;
 }
 #auth-container .demo-area .sample .smaple-chats-bg .smaple-chats li {
   padding: 10px;
@@ -258,7 +258,7 @@ a {
   margin-top: 4px;
   margin-bottom: 4px;
   margin-left: -40px;
-  background-color: #2E333D;
+  background-color: #2e333d;
 }
 
 /* Loading Circle */
@@ -283,6 +283,24 @@ a {
     transform: rotate(360deg);
   }
 }
+#unavailable-body {
+  display: none;
+  flex-direction: column;
+  margin-top: 12vh;
+  text-align: left;
+  font-size: 1.2em;
+  font-weight: 900;
+  color: #202637;
+  width: 90vw;
+  margin-left: auto;
+  margin-right: auto;
+}
+#unavailable-body .unavailable-desc {
+  text-align: center;
+  margin-top: 6vh;
+  font-size: 0.8em;
+}
+
 @media (min-width: 1401px) {
   /* Styles applied when the width exceeds 1400, mostly larger monitors just apply fixed widths*/
   #auth-container .auth-area {
@@ -292,6 +310,14 @@ a {
 }
 @media (max-width: 800px) {
   /* Styles applied when the width is less than 800px, most likely mobiles and tablets*/
+  /* To enable signups -> Set auth-container display to flex, set unavailable-body display to none, and remove body background-color*/
+  html,
+  body {
+    background-color: #f6ecdb;
+  }
+  #auth-container {
+    display: none;
+  }
   #auth-container .auth-area {
     margin-left: auto;
     margin-right: auto;
@@ -301,14 +327,19 @@ a {
   #auth-container .demo-area {
     display: none;
   }
+  #unavailable-body {
+    display: flex;
+  }
 }
 @media (max-width: 660px) {
   /* Styles applied when the width is less than 660px, most likely mobiles*/
+  /* To enable signups -> Set auth-container display to flex, set unavailable-body display to none, and remove body background-color*/
   html,
   body {
     padding: 0;
     margin: 0;
     overflow-x: hidden;
+    background-color: #f6ecdb;
   }
   .snack-msg {
     width: 80vw;
@@ -316,7 +347,7 @@ a {
   #auth-container {
     width: 92vw;
     min-height: 92vh;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
   }
@@ -352,7 +383,10 @@ a {
     margin-top: 20px;
     width: 185px;
   }
-}`, "",{"version":3,"sources":["webpack://./src/styles/signup.scss"],"names":[],"mappings":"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","sourcesContent":["@import 'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,700;1,200&display=swap';\r\n\r\n$font-family-base: 'Archivo', Arial, sans-serif;\r\n$font-family-second: 'Segoe UI', sans-serif, Georgia;\r\n$blackColor: #131313;\r\n$darkBlueColor: #202637;\r\n$blueColor: #325DFF;\r\n$chatBubbleBlueColor: #6b8afd;\r\n$chatBubbleBlackColor: #2E333D;\r\n$whiteColor: #EFEFF3;\r\n$beigeColor: #F6ECDB;\r\n$greyColor: #848484;\r\n$errorRed: #ff7070;\r\n\r\nhtml,\r\nbody {\r\n    margin: 0;\r\n    padding: 0;\r\n    font-family: $font-family-base;\r\n    color: $darkBlueColor;\r\n    background-color: $whiteColor;\r\n    display: block;\r\n}\r\n\r\na {\r\n    color: inherit;\r\n    text-decoration: inherit;\r\n}\r\n\r\n\r\n.snack-msg {\r\n    max-width: 90vw;\r\n    padding: 10px;\r\n    padding-top: 6px;\r\n    padding-bottom: 6px;\r\n    padding-top: 4px;\r\n    padding-bottom: 4px;\r\n    font-size: 0.9em;\r\n    text-align: center;\r\n    background: $errorRed;\r\n    color: $whiteColor;\r\n    border-radius: 8px;\r\n    z-index: 2;\r\n    position: fixed;\r\n    top: 10px;\r\n    justify-content: center;\r\n    left: 50%;\r\n    transform: translateX(-50%);\r\n    font-family: $font-family-second;\r\n    display: none;\r\n    /*block*/\r\n}\r\n\r\n\r\n#auth-container {\r\n    min-height: 90vh;\r\n    width: 80vw;\r\n    background-color: $beigeColor;\r\n    border-radius: 25px;\r\n    position: absolute;\r\n    top: 50%;\r\n    left: 50%;\r\n    transform: translate(-50%, -50%);\r\n    display: flex;\r\n\r\n    .auth-area {\r\n        padding-left: 40px;\r\n        padding-right: 25px;\r\n        width: 40vw;\r\n\r\n        .form-fields {\r\n            overflow-y: auto;\r\n            margin-bottom: 40px;\r\n\r\n            .auth-type {\r\n                font-size: 2.2em;\r\n                font-weight: 700;\r\n                margin-top: 15px;\r\n                font-family: $font-family-second;\r\n            }\r\n\r\n            .auth-desc {\r\n                font-size: 1.1em;\r\n                font-weight: 500;\r\n                margin-top: -20px;\r\n            }\r\n\r\n            .auth-details {\r\n                font-size: 0.8em;\r\n                color: $greyColor;\r\n                font-style: italic;\r\n                margin-top: 24px;\r\n                margin-left: 20px;\r\n\r\n                .link-to-terms {\r\n                    text-decoration: underline;\r\n                }\r\n            }\r\n\r\n            .auth-fields {\r\n                width: 300px;\r\n                margin-top: 25px;\r\n\r\n                .form-title {\r\n                    font-size: 0.85em;\r\n                    font-weight: 400;\r\n                }\r\n\r\n                .form-inputs {\r\n                    margin-top: -10px;\r\n                    margin-left: 20px;\r\n                    border: 2px solid $chatBubbleBlackColor;\r\n                    border-radius: 8px;\r\n                    height: 30px;\r\n                    width: 260px;\r\n                    background-color: $beigeColor;\r\n                }\r\n\r\n                .auth-loading {\r\n                    height: 30px;\r\n                    width: 30px;\r\n                    margin-left: auto;\r\n                    margin-right: auto;\r\n                    margin-top: 25px;\r\n                    display: none;\r\n                    /*block*/\r\n                }\r\n\r\n                .submit-btn {\r\n                    border: none;\r\n                    margin-top: 25px;\r\n                    border-radius: 18px;\r\n                    height: 35px;\r\n                    width: 140px;\r\n                    background: $blackColor;\r\n                    color: $whiteColor;\r\n                    font-family: $font-family-second;\r\n                    font-weight: 700;\r\n                    font-size: 0.8em;\r\n                    position: relative;\r\n                    top: 50%;\r\n                    left: 50%;\r\n                    transform: translate(-50%, -50%);\r\n                    cursor: pointer;\r\n                    display: block;\r\n                }\r\n\r\n                .submit-btn:hover {\r\n                    background-color: $blueColor;\r\n                }\r\n\r\n                .or-option::before {\r\n                    content: \" \";\r\n                    display: block;\r\n                    height: 0.6px;\r\n                    width: 110px;\r\n                    position: absolute;\r\n                    top: 50%;\r\n                    left: 0%;\r\n                    margin-left: 20px;\r\n                    background: $greyColor;\r\n                }\r\n\r\n                .or-option {\r\n                    position: relative;\r\n                    color: $greyColor;\r\n                    text-align: center;\r\n                    font-style: italic;\r\n                    font-size: 0.9em;\r\n                }\r\n\r\n                .or-option::after {\r\n                    content: \" \";\r\n                    display: block;\r\n                    height: 0.6px;\r\n                    width: 110px;\r\n                    position: absolute;\r\n                    top: 50%;\r\n                    right: 0%;\r\n                    margin-right: 20px;\r\n                    background: $greyColor;\r\n                }\r\n\r\n                .google-btn {\r\n                    border: 2px solid $blackColor;\r\n                    background-color: inherit;\r\n                    color: $darkBlueColor;\r\n                    width: 180px;\r\n                    margin-top: 35px;\r\n                    display: flex;\r\n                    align-items: center;\r\n                    justify-content: center;\r\n\r\n                    #g-logo {\r\n                        width: 20px;\r\n                        height: 20px;\r\n                        margin-right: 10px;\r\n                    }\r\n                }\r\n\r\n                .google-btn:hover {\r\n                    border: none;\r\n                    background-color: $blueColor;\r\n                    color: $whiteColor;\r\n                }\r\n            }\r\n        }\r\n\r\n        .form-navigations {\r\n            width: 340px;\r\n            max-height: 20px;\r\n            display: flex;\r\n            align-items: center;\r\n            justify-content: space-between;\r\n            position: absolute;\r\n            bottom: 8px;\r\n            font-size: 0.8em;\r\n\r\n            .form-nav-btns:hover {\r\n                font-weight: 600;\r\n                cursor: pointer;\r\n            }\r\n        }\r\n    }\r\n\r\n    .demo-area {\r\n        width: 30vw;\r\n        display: flex;\r\n        align-items: center;\r\n        justify-content: center;\r\n\r\n        .sample {\r\n            margin-left: 4vw;\r\n\r\n            .smaple-chats-bg {\r\n                height: 76vh;\r\n                width: 24vw;\r\n                background-color: $blackColor;\r\n                opacity: 0.92;\r\n                border-radius: 40px;\r\n\r\n                .smaple-chats {\r\n                    padding-top: 32px;\r\n                    padding-bottom: 32px;\r\n                    width: 24vw;\r\n                    height: 64vh;\r\n                    margin-left: -18px;\r\n                    color: $whiteColor;\r\n                }\r\n\r\n                .smaple-chats li {\r\n                    padding: 10px;\r\n                    font-size: 0.85em;\r\n                    list-style: none;\r\n                    min-height: 16px;\r\n                    max-width: 44vh;\r\n                    font-weight: normal;\r\n                }\r\n\r\n                .smaple-usr-msg {\r\n                    border-radius: 15px;\r\n                    border-bottom-right-radius: 3px;\r\n                    float: right;\r\n                    margin-top: 4px;\r\n                    margin-bottom: 4px;\r\n                    background-color: $chatBubbleBlueColor;\r\n                }\r\n\r\n                .smaple-ai-msg {\r\n                    border-radius: 15px;\r\n                    border-top-left-radius: 3px;\r\n                    float: left;\r\n                    margin-top: 4px;\r\n                    margin-bottom: 4px;\r\n                    margin-left: -40px;\r\n                    background-color: $chatBubbleBlackColor;\r\n                }\r\n            }\r\n        }\r\n    }\r\n}\r\n\r\n/* Loading Circle */\r\n.loading-circ {\r\n    border-radius: 50%;\r\n    width: 20px;\r\n    height: 20px;\r\n    border: 3.8px solid $greyColor;\r\n    border-top-color: $chatBubbleBlueColor;\r\n    animation: spin 1s infinite linear;\r\n\r\n    &--double {\r\n        border-style: double;\r\n        border-width: .5rem;\r\n    }\r\n}\r\n\r\n@keyframes spin {\r\n    0% {\r\n        transform: rotate(0deg);\r\n    }\r\n\r\n    100% {\r\n        transform: rotate(360deg);\r\n    }\r\n}\r\n\r\n\r\n@media (min-width: 1401px) {\r\n\r\n    /* Styles applied when the width exceeds 1400, mostly larger monitors just apply fixed widths*/\r\n    #auth-container {\r\n        .auth-area {\r\n            margin-left: 80px;\r\n            padding-top: 60px;\r\n        }\r\n    }\r\n\r\n}\r\n\r\n@media (max-width: 800px) {\r\n\r\n    /* Styles applied when the width is less than 800px, most likely mobiles and tablets*/\r\n    #auth-container {\r\n        .auth-area {\r\n            margin-left: auto;\r\n            margin-right: auto;\r\n            padding-left: 40px;\r\n            padding-right: 40px;\r\n        }\r\n\r\n        .demo-area {\r\n            display: none;\r\n        }\r\n    }\r\n}\r\n\r\n@media (max-width: 660px) {\r\n    /* Styles applied when the width is less than 660px, most likely mobiles*/\r\n\r\n    html,\r\n    body {\r\n        padding: 0;\r\n        margin: 0;\r\n        overflow-x: hidden;\r\n    }\r\n\r\n    .snack-msg {\r\n        width: 80vw;\r\n    }\r\n\r\n    #auth-container {\r\n        width: 92vw;\r\n        min-height: 92vh;\r\n        display: flex;\r\n        align-items: center;\r\n        justify-content: center;\r\n\r\n        .auth-area {\r\n            width: 80vw;\r\n            display: flex;\r\n            flex-direction: column;\r\n            align-items: center;\r\n            justify-content: center;\r\n            text-align: center;\r\n\r\n            .form-fields {\r\n                margin-bottom: 10px;\r\n\r\n                .auth-fields {\r\n                    display: flex;\r\n                    flex-direction: column;\r\n                    align-items: center;\r\n                    justify-content: center;\r\n                    margin-bottom: 25px;\r\n\r\n                    .form-inputs {\r\n                        margin-left: 0;\r\n                    }\r\n\r\n                    .submit-btn {\r\n                        top: 0;\r\n                        left: 0;\r\n                        transform: none;\r\n                        margin-top: 20px;\r\n                        margin-bottom: 10px;\r\n                    }\r\n\r\n                    .google-btn {\r\n                        margin-top: 20px;\r\n                        width: 185px;\r\n                    }\r\n                }\r\n            }\r\n        }\r\n    }\r\n}"],"sourceRoot":""}]);
+  #unavailable-body {
+    display: flex;
+  }
+}`, "",{"version":3,"sources":["webpack://./src/styles/signup.scss"],"names":[],"mappings":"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","sourcesContent":["@import \"https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,700;1,200&display=swap\";\r\n\r\n$font-family-base: \"Archivo\", Arial, sans-serif;\r\n$font-family-second: \"Segoe UI\", sans-serif, Georgia;\r\n$blackColor: #131313;\r\n$darkBlueColor: #202637;\r\n$blueColor: #325dff;\r\n$chatBubbleBlueColor: #6b8afd;\r\n$chatBubbleBlackColor: #2e333d;\r\n$whiteColor: #efeff3;\r\n$beigeColor: #f6ecdb;\r\n$greyColor: #848484;\r\n$errorRed: #ff7070;\r\n\r\nhtml,\r\nbody {\r\n  margin: 0;\r\n  padding: 0;\r\n  font-family: $font-family-base;\r\n  color: $darkBlueColor;\r\n  background-color: $whiteColor;\r\n  display: block;\r\n}\r\n\r\na {\r\n  color: inherit;\r\n  text-decoration: inherit;\r\n}\r\n\r\n.snack-msg {\r\n  max-width: 90vw;\r\n  padding: 10px;\r\n  padding-top: 6px;\r\n  padding-bottom: 6px;\r\n  padding-top: 4px;\r\n  padding-bottom: 4px;\r\n  font-size: 0.9em;\r\n  text-align: center;\r\n  background: $errorRed;\r\n  color: $whiteColor;\r\n  border-radius: 8px;\r\n  z-index: 2;\r\n  position: fixed;\r\n  top: 10px;\r\n  justify-content: center;\r\n  left: 50%;\r\n  transform: translateX(-50%);\r\n  font-family: $font-family-second;\r\n  display: none;\r\n  /*block*/\r\n}\r\n\r\n#auth-container {\r\n  min-height: 90vh;\r\n  width: 80vw;\r\n  background-color: $beigeColor;\r\n  border-radius: 25px;\r\n  position: absolute;\r\n  top: 50%;\r\n  left: 50%;\r\n  transform: translate(-50%, -50%);\r\n  display: flex;\r\n\r\n  .auth-area {\r\n    padding-left: 40px;\r\n    padding-right: 25px;\r\n    width: 40vw;\r\n\r\n    .form-fields {\r\n      overflow-y: auto;\r\n      margin-bottom: 40px;\r\n\r\n      .auth-type {\r\n        font-size: 2.2em;\r\n        font-weight: 700;\r\n        margin-top: 15px;\r\n        font-family: $font-family-second;\r\n      }\r\n\r\n      .auth-desc {\r\n        font-size: 1.1em;\r\n        font-weight: 500;\r\n        margin-top: -20px;\r\n      }\r\n\r\n      .auth-details {\r\n        font-size: 0.8em;\r\n        color: $greyColor;\r\n        font-style: italic;\r\n        margin-top: 24px;\r\n        margin-left: 20px;\r\n\r\n        .link-to-terms {\r\n          text-decoration: underline;\r\n        }\r\n      }\r\n\r\n      .auth-fields {\r\n        width: 300px;\r\n        margin-top: 25px;\r\n\r\n        .form-title {\r\n          font-size: 0.85em;\r\n          font-weight: 400;\r\n        }\r\n\r\n        .form-inputs {\r\n          margin-top: -10px;\r\n          margin-left: 20px;\r\n          border: 2px solid $chatBubbleBlackColor;\r\n          border-radius: 8px;\r\n          height: 30px;\r\n          width: 260px;\r\n          background-color: $beigeColor;\r\n        }\r\n\r\n        .auth-loading {\r\n          height: 30px;\r\n          width: 30px;\r\n          margin-left: auto;\r\n          margin-right: auto;\r\n          margin-top: 25px;\r\n          display: none;\r\n          /*block*/\r\n        }\r\n\r\n        .submit-btn {\r\n          border: none;\r\n          margin-top: 25px;\r\n          border-radius: 18px;\r\n          height: 35px;\r\n          width: 140px;\r\n          background: $blackColor;\r\n          color: $whiteColor;\r\n          font-family: $font-family-second;\r\n          font-weight: 700;\r\n          font-size: 0.8em;\r\n          position: relative;\r\n          top: 50%;\r\n          left: 50%;\r\n          transform: translate(-50%, -50%);\r\n          cursor: pointer;\r\n          display: block;\r\n        }\r\n\r\n        .submit-btn:hover {\r\n          background-color: $blueColor;\r\n        }\r\n\r\n        .or-option::before {\r\n          content: \" \";\r\n          display: block;\r\n          height: 0.6px;\r\n          width: 110px;\r\n          position: absolute;\r\n          top: 50%;\r\n          left: 0%;\r\n          margin-left: 20px;\r\n          background: $greyColor;\r\n        }\r\n\r\n        .or-option {\r\n          position: relative;\r\n          color: $greyColor;\r\n          text-align: center;\r\n          font-style: italic;\r\n          font-size: 0.9em;\r\n        }\r\n\r\n        .or-option::after {\r\n          content: \" \";\r\n          display: block;\r\n          height: 0.6px;\r\n          width: 110px;\r\n          position: absolute;\r\n          top: 50%;\r\n          right: 0%;\r\n          margin-right: 20px;\r\n          background: $greyColor;\r\n        }\r\n\r\n        .google-btn {\r\n          border: 2px solid $blackColor;\r\n          background-color: inherit;\r\n          color: $darkBlueColor;\r\n          width: 180px;\r\n          margin-top: 35px;\r\n          display: flex;\r\n          align-items: center;\r\n          justify-content: center;\r\n\r\n          #g-logo {\r\n            width: 20px;\r\n            height: 20px;\r\n            margin-right: 10px;\r\n          }\r\n        }\r\n\r\n        .google-btn:hover {\r\n          border: none;\r\n          background-color: $blueColor;\r\n          color: $whiteColor;\r\n        }\r\n      }\r\n    }\r\n\r\n    .form-navigations {\r\n      width: 340px;\r\n      max-height: 20px;\r\n      display: flex;\r\n      align-items: center;\r\n      justify-content: space-between;\r\n      position: absolute;\r\n      bottom: 8px;\r\n      font-size: 0.8em;\r\n\r\n      .form-nav-btns:hover {\r\n        font-weight: 600;\r\n        cursor: pointer;\r\n      }\r\n    }\r\n  }\r\n\r\n  .demo-area {\r\n    width: 30vw;\r\n    display: flex;\r\n    align-items: center;\r\n    justify-content: center;\r\n\r\n    .sample {\r\n      margin-left: 4vw;\r\n\r\n      .smaple-chats-bg {\r\n        height: 76vh;\r\n        width: 24vw;\r\n        background-color: $blackColor;\r\n        opacity: 0.92;\r\n        border-radius: 40px;\r\n\r\n        .smaple-chats {\r\n          padding-top: 32px;\r\n          padding-bottom: 32px;\r\n          width: 24vw;\r\n          height: 64vh;\r\n          margin-left: -18px;\r\n          color: $whiteColor;\r\n        }\r\n\r\n        .smaple-chats li {\r\n          padding: 10px;\r\n          font-size: 0.85em;\r\n          list-style: none;\r\n          min-height: 16px;\r\n          max-width: 44vh;\r\n          font-weight: normal;\r\n        }\r\n\r\n        .smaple-usr-msg {\r\n          border-radius: 15px;\r\n          border-bottom-right-radius: 3px;\r\n          float: right;\r\n          margin-top: 4px;\r\n          margin-bottom: 4px;\r\n          background-color: $chatBubbleBlueColor;\r\n        }\r\n\r\n        .smaple-ai-msg {\r\n          border-radius: 15px;\r\n          border-top-left-radius: 3px;\r\n          float: left;\r\n          margin-top: 4px;\r\n          margin-bottom: 4px;\r\n          margin-left: -40px;\r\n          background-color: $chatBubbleBlackColor;\r\n        }\r\n      }\r\n    }\r\n  }\r\n}\r\n\r\n/* Loading Circle */\r\n.loading-circ {\r\n  border-radius: 50%;\r\n  width: 20px;\r\n  height: 20px;\r\n  border: 3.8px solid $greyColor;\r\n  border-top-color: $chatBubbleBlueColor;\r\n  animation: spin 1s infinite linear;\r\n\r\n  &--double {\r\n    border-style: double;\r\n    border-width: 0.5rem;\r\n  }\r\n}\r\n\r\n@keyframes spin {\r\n  0% {\r\n    transform: rotate(0deg);\r\n  }\r\n\r\n  100% {\r\n    transform: rotate(360deg);\r\n  }\r\n}\r\n\r\n#unavailable-body {\r\n  display: none;\r\n  flex-direction: column;\r\n  margin-top: 12vh;\r\n  text-align: left;\r\n  font-size: 1.2em;\r\n  font-weight: 900;\r\n  color: $darkBlueColor;\r\n  width: 90vw;\r\n  margin-left: auto;\r\n  margin-right: auto;\r\n\r\n  .unavailable-desc {\r\n    text-align: center;\r\n    margin-top: 6vh;\r\n    font-size: 0.8em;\r\n  }\r\n}\r\n\r\n@media (min-width: 1401px) {\r\n  /* Styles applied when the width exceeds 1400, mostly larger monitors just apply fixed widths*/\r\n  #auth-container {\r\n    .auth-area {\r\n      margin-left: 80px;\r\n      padding-top: 60px;\r\n    }\r\n  }\r\n}\r\n\r\n@media (max-width: 800px) {\r\n  /* Styles applied when the width is less than 800px, most likely mobiles and tablets*/\r\n\r\n  /* To enable signups -> Set auth-container display to flex, set unavailable-body display to none, and remove body background-color*/\r\n  html,\r\n  body {\r\n    background-color: $beigeColor;\r\n  }\r\n  \r\n  #auth-container {\r\n    display: none;\r\n    .auth-area {\r\n      margin-left: auto;\r\n      margin-right: auto;\r\n      padding-left: 40px;\r\n      padding-right: 40px;\r\n    }\r\n\r\n    .demo-area {\r\n      display: none;\r\n    }\r\n  }\r\n\r\n  #unavailable-body {\r\n    display: flex;\r\n  }\r\n}\r\n\r\n@media (max-width: 660px) {\r\n  /* Styles applied when the width is less than 660px, most likely mobiles*/\r\n\r\n  /* To enable signups -> Set auth-container display to flex, set unavailable-body display to none, and remove body background-color*/\r\n  html,\r\n  body {\r\n    padding: 0;\r\n    margin: 0;\r\n    overflow-x: hidden;\r\n    background-color: $beigeColor;\r\n  }\r\n\r\n  .snack-msg {\r\n    width: 80vw;\r\n  }\r\n\r\n  #auth-container {\r\n    width: 92vw;\r\n    min-height: 92vh;\r\n    display: none;\r\n    align-items: center;\r\n    justify-content: center;\r\n\r\n    .auth-area {\r\n      width: 80vw;\r\n      display: flex;\r\n      flex-direction: column;\r\n      align-items: center;\r\n      justify-content: center;\r\n      text-align: center;\r\n\r\n      .form-fields {\r\n        margin-bottom: 10px;\r\n\r\n        .auth-fields {\r\n          display: flex;\r\n          flex-direction: column;\r\n          align-items: center;\r\n          justify-content: center;\r\n          margin-bottom: 25px;\r\n\r\n          .form-inputs {\r\n            margin-left: 0;\r\n          }\r\n\r\n          .submit-btn {\r\n            top: 0;\r\n            left: 0;\r\n            transform: none;\r\n            margin-top: 20px;\r\n            margin-bottom: 10px;\r\n          }\r\n\r\n          .google-btn {\r\n            margin-top: 20px;\r\n            width: 185px;\r\n          }\r\n        }\r\n      }\r\n    }\r\n  }\r\n  #unavailable-body {\r\n    display: flex;\r\n  }\r\n}\r\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -1095,12 +1129,29 @@ gSignInBtn.addEventListener('click', async () => {
     }
 });
 
+function isMobileTablet() {
+    var check = false;
+    (function (a) {
+        if (/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino|android|ipad|playbook|silk/i.test(a) || /1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i.test(a.substr(0, 4)))
+            check = true;
+    })(navigator.userAgent || navigator.vendor || window.opera);
+    return check;
+}
+
 function updateChatSample() {
     //Based on screen size removes last message from the sample chat demo
     if (window.innerHeight < 863) {
         //Remove last one element from smaple-chats
         const sampleChatBox = document.querySelector('.smaple-chats');
         sampleChatBox.lastElementChild.remove();
+    }
+
+    //Disable signup for mobile/tablet devices
+    if (isMobileTablet()) {
+        //Site disabled for mobile/tablet devices
+        document.body.style.backgroundColor = '$beigeColor';
+        document.querySelector('#auth-container').style.display = 'none';
+        document.querySelector('#unavailable-body').style.display = 'flex';
     }
 }
 
@@ -1115,4 +1166,4 @@ window.addEventListener('resize', function () {
 
 /******/ })()
 ;
-//# sourceMappingURL=signup02b80ecff18b4961ab8b.js.map
+//# sourceMappingURL=signup6ba7bb0a38478fe07284.js.map
