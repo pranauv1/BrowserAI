@@ -164,7 +164,7 @@ def youtube_query(inputs, user_name, user_id):
 def get_yt_cc(vid_id, user_lang_code):
     try:
         transcript_list = YouTubeTranscriptApi.list_transcripts(vid_id)
-        transcript = transcript_list.find_transcript([user_lang_code, 'en'])
+        transcript = transcript_list.find_transcript([user_lang_code, 'en', 'en-US'])
     except Exception as e:
         # No transcripts found
         yt_cc, cc_lang = 'error', None
