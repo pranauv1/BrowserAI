@@ -105,8 +105,8 @@ Cron → Periodic: delete users where verified=false && created_at < X days
 
 1. **Clone the Repository**  
    ```bash  
-   git clone https://github.com/yourusername/browserai-saas-showcase.git  
-   cd browserai-saas-showcase
+   git clone https://github.com/pranauv1/BrowserAI.git
+   cd BrowserAI
    ```
 2. **Set Up Environment Variables**  
    ```bash  
