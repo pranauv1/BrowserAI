@@ -166,19 +166,19 @@ Cron → Periodic: delete users where verified=false && created_at < X days
 
 7. **Chrome Extension**
    
-  Load ./Extension as an unpacked extension in Chrome (chrome://extensions).
+   Load ./Extension as an unpacked extension in Chrome (chrome://extensions).
   
-  Configure to point to your local API (e.g., update endpoints to http://localhost:5500), update `userAuth.js` and `apiReq.js` files.
+   Configure to point to your local API (e.g., update endpoints to http://localhost:5500), update `userAuth.js` and `apiReq.js` files.
 
 9. **To Enable Backups**
 
-  Install and configure rclone to auth with Google Drive: rclone config.
+   Install and configure rclone to auth with Google Drive: rclone config.
 
 11. **Load Testing**
 
-  Install k6: https://k6.io/docs/get-started/installation/.
+   Install k6: https://k6.io/docs/get-started/installation/.
   
-  Run: k6 run load-test.js (targets the main server).
+   Run: k6 run load-test.js (targets the main server).
 
 Notes: Services interconnect; ensure all are running. For full production simulation, set up Nginx as reverse proxy. Test endpoints like /api/query after setup.
     
