@@ -28,7 +28,7 @@ stripe.api_key = os.getenv("STRIPE_SECRET_KEY")
 
 views = Blueprint(__name__, "views")
 
-LANDING_URL = "https://browserai.app/"
+LANDING_URL = "http://127.0.0.1:5200/"
 
 
 @views.route("/", methods=['GET'])
