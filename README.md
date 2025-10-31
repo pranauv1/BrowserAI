@@ -73,10 +73,10 @@ flowchart TD
 
 ## 🔄 Key Flows
 
-# 1. **Extension → AI Query** content script → background → POST /api/query → Flask → LangChain → OpenAI → response → extension UI
-# 2. **User Management & Payments** Landing → Google OAuth → JWT → DB → Stripe checkout → webhook → DB update (subscription active)
-# 3. **Admin Operations** Admin UI → IP/Secret-protected Flask routes → direct MongoDB read/write
-# 4. **Automated Maintenance** Cron (SupervisorD) → Daily: mongodump → gzip → rclone sync → Google Drive
+#### 1. **Extension → AI Query** content script → background → POST /api/query → Flask → LangChain → OpenAI → response → extension UI
+#### 2. **User Management & Payments** Landing → Google OAuth → JWT → DB → Stripe checkout → webhook → DB update (subscription active)
+#### 3. **Admin Operations** Admin UI → IP/Secret-protected Flask routes → direct MongoDB read/write
+#### 4. **Automated Maintenance** Cron (SupervisorD) → Daily: mongodump → gzip → rclone sync → Google Drive
 Cron → Periodic: delete users where verified=false && created_at < X days
 
 ---
