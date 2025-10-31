@@ -148,14 +148,14 @@ Cron → Periodic: delete users where verified=false && created_at < X days
    ```bash
    cd Server  
    docker build -t browserai-server .  
-   docker run -p 5500:5500 --env-file ../.env browserai-server
+   docker run -p 5500:5500 --env-file ../.env api
    ```
 
    Landing Server (for account creation/login): Build and run via Dockerfile in ./Landing/LandingServer (exposes port 5200).
    ```bash
    cd ../Landing/LandingServer  
    docker build -t browserai-landing .  
-   docker run -p 5200:5200 --env-file ../../.env browserai-landing
+   docker run -p 5200:5200 --env-file ../../.env landing
    ```
 
    Admin Portal: Build and run via Dockerfile in ./Admin (exposes port 5888).
