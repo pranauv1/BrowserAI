@@ -95,7 +95,7 @@ Cron → Periodic: delete users where verified=false && created_at < X days
    cp .env.example .env
    ```
    Required .env variables (replace placeholders with your actual values):
-   
+   ```
    MONGO_USER=your_mongo_username  
    MONGO_PASSWORD=your_mongo_password  
    MONGO_AUTH_SOURCE=admin  
@@ -108,9 +108,9 @@ Cron → Periodic: delete users where verified=false && created_at < X days
    STRIPE_PRICE_ID=your_stripe_price_id  
    STRIPE_PUB_KEY=your_stripe_public_key  
    STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
-
-   Also configure DB_HOST_MACHINE_IP in Server/app.py.
-   For Google Drive backups: Set GOOGLE_APPLICATION_CREDENTIALS to the path of your service account JSON file.
+   ```
+   Also configure `DB_HOST_MACHINE_IP` in `Server/app.py`.
+   For Google Drive backups: Set `GOOGLE_APPLICATION_CREDENTIALS` to the path of your service account JSON file.
 
 3. **Set Up MongoDB**  
    Ensure auth is enabled and matches your .env.
@@ -158,7 +158,7 @@ Notes: Services interconnect; ensure all are running. For full production simula
 ## 📸 Screenshots 
 
 ## ⚠️ Disclaimer
-  This repository is for portfolio / demonstration purposes only.
+  This repository is for portfolio/demonstration purposes only.
   Live services (OpenAI, Stripe, Zoho, Google) require your own API keys.
   The original product is no longer operational; code is shared to showcase engineering capability.
 
