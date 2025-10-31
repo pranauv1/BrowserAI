@@ -8,7 +8,7 @@ from datetime import timedelta
 import logging
 
 load_dotenv()
-DB_HOST_MACHINE_IP = "173.212.222.37"
+DB_HOST_MACHINE_IP = ""
 
 MONGO_USR_NAME = os.getenv("MONGO_USER")
 MONGO_PASSWORD = os.getenv("MONGO_PASSWORD")
@@ -32,9 +32,9 @@ config = {
     "MAIL_PORT": 587,
     "MAIL_USE_SSL": False,
     "MAIL_USE_TLS": True,
-    "MAIL_USERNAME": 'support@browserai.app',
+    "MAIL_USERNAME": 'support@url.com',
     "MAIL_PASSWORD": os.getenv("SMTP_PASSWORD"),
-    "MAIL_DEFAULT_SENDER": 'support@browserai.app',
+    "MAIL_DEFAULT_SENDER": 'support@url.com',
 }
 
 logger = logging.getLogger("app")
