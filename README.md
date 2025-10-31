@@ -89,13 +89,54 @@ flowchart TD
 
 ---
 
-## 🔄 Key Flows
+## 🔄 Key Flows & Business Logic
 
-#### 1. **Extension → AI Query** content script → background → POST /api/query → Flask → LangChain → OpenAI → response → extension UI
-#### 2. **User Management & Payments** Landing → Google OAuth → JWT → DB → Stripe checkout → webhook → DB update (subscription active)
-#### 3. **Admin Operations** Admin UI → IP/Secret-protected Flask routes → direct MongoDB read/write
-#### 4. **Automated Maintenance** Cron (SupervisorD) → Daily: mongodump → gzip → rclone sync → Google Drive
-Cron → Periodic: delete users where verified=false && created_at < X days
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant E as Extension
+    participant L as Landing
+    participant A as API
+    participant O as OpenAI
+    participant D as DB
+    participant S as Stripe
+
+    U->>L: Login → JWT cookie
+    U->>E: Query + feature
+    E->>A: POST /query (JWT)
+    A->>A: Extract content (YT/PDF/Web/Email)
+    alt Long content
+        A->>A: Store in vector DB
+    end
+    A->>O: Call LLM + prompt
+    O-->>A: Response + tokens
+    A->>D: Deduct tokens
+    alt No tokens
+        A-->>E: Out of tokens
+    else
+        A-->>E: Answer
+    end
+    U->>L: Buy tokens
+    L->>A: Create Stripe session
+    A->>S: Checkout
+    S->>A: Webhook success
+    A->>D: Add tokens
+```
+
+### Key Flows & Business Logic Summary
+
+| Flow | Logic |
+|------|-------|
+| **Authentication** | JWT stored in **HttpOnly, Secure** cookie; shared between Landing & Extension |
+| **Feature Routing** | API selects **prompt + content extractor** based on `feature` flag |
+| **Long Content Handling** | Chunked & stored in **session-scoped vector DB**; retrieved via embeddings |
+| **Token Economy** | **Prepaid tokens** deducted per OpenAI call (`input_tokens + output_tokens`) |
+| **Monetization** | Stripe Checkout → webhook → **DB credit**; no post-pay |
+| **Rate Limits** | Enforced via **Cloudflare + Nginx** |
+| **Admin Ops** | Direct DB read/write via minimal Flask routes (**IP + secret protected**) |
+| **Automated Maintenance** | Daily DB dump → **Google Drive upload**; periodic **unverified user deletion** |
+
+> All prompts are **hardcoded per feature** for consistency and cost control.
 
 ---
 
