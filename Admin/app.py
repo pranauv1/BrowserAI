@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from datetime import timedelta
 
 load_dotenv()
-DB_HOST_MACHINE_IP = "123.123.123.1"
+DB_HOST_MACHINE_IP = ""
 
 MONGO_USR_NAME = os.getenv("MONGO_USER")
 MONGO_PASSWORD = os.getenv("MONGO_PASSWORD")
