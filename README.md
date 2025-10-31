@@ -60,6 +60,7 @@ A **complete SaaS product** built from scratch:
 ├── Landing/        # Marketing site + authenticated user portal (Webpack, SCSS)
 ├── Nginx/          # Reverse proxy config, maintenance/404 pages, Cloudflare IP allow-list
 ├── Server/         # Core Flask API (uWSGI, LangChain, OpenAI, Stripe, Google/Zoho integrations)
+├── Screenshots     # Product screenshots
 ├── scripts...      # .sh deployment, automation scripts & load tests.
 └── README.md
 ```
@@ -189,6 +190,12 @@ Notes: Services interconnect; ensure all are running. For full production simula
 ---
 
 ## 📸 Screenshots 
+| Feature | Preview |
+|--------|---------|
+| **YouTube Chat** | ![YouTube Q&A](screenshots/4.png) |
+| **PDF Query** | ![PDF Chat](screenshots/3.png) |
+| **Gmail Reply** | ![Email Auto-Reply](screenshots/2.png) |
+| **General Chat** | ![General](screenshots/1.png) |
 
 ---
 
