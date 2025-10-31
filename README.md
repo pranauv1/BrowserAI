@@ -90,10 +90,10 @@ flowchart TD
 
 ## 🔄 Key Flows
 
-### 1. **Extension → AI Query** content script → background → POST /api/query → Flask → LangChain → OpenAI → response → extension UI
-### 2. **User Management & Payments** Landing → Google OAuth → JWT → DB → Stripe checkout → webhook → DB update (subscription active)
-### 3. **Admin Operations** Admin UI → IP/Secret-protected Flask routes → direct MongoDB read/write
-### 4. **Automated Maintenance** Cron (SupervisorD) → Daily: mongodump → gzip → rclone sync → Google Drive
+#### 1. **Extension → AI Query** content script → background → POST /api/query → Flask → LangChain → OpenAI → response → extension UI
+#### 2. **User Management & Payments** Landing → Google OAuth → JWT → DB → Stripe checkout → webhook → DB update (subscription active)
+#### 3. **Admin Operations** Admin UI → IP/Secret-protected Flask routes → direct MongoDB read/write
+#### 4. **Automated Maintenance** Cron (SupervisorD) → Daily: mongodump → gzip → rclone sync → Google Drive
 Cron → Periodic: delete users where verified=false && created_at < X days
 
 ---
@@ -131,15 +131,18 @@ Cron → Periodic: delete users where verified=false && created_at < X days
    
    For Google Drive backups: Set `GOOGLE_APPLICATION_CREDENTIALS` to the path of your service account JSON file.
 
-4. **Set Up MongoDB**  
+4. **Set Up MongoDB**
+   
    Ensure auth is enabled and matches your .env.
    
 
 6. **Set Up Zoho Mail (SMTP)**
+   
    Configure SMTP settings in the code for email features (password reset, etc.).
    
 
 8. **Build and Run Services**
+   
    Main API Server: Build and run via Dockerfile in ./Server (exposes port 5500).
    ```bash
    cd Server  
@@ -162,14 +165,19 @@ Cron → Periodic: delete users where verified=false && created_at < X days
    ```
 
 7. **Chrome Extension**
+   
   Load ./Extension as an unpacked extension in Chrome (chrome://extensions).
+  
   Configure to point to your local API (e.g., update endpoints to http://localhost:5500), update `userAuth.js` and `apiReq.js` files.
 
 9. **To Enable Backups**
+
   Install and configure rclone to auth with Google Drive: rclone config.
 
 11. **Load Testing**
+
   Install k6: https://k6.io/docs/get-started/installation/.
+  
   Run: k6 run load-test.js (targets the main server).
 
 Notes: Services interconnect; ensure all are running. For full production simulation, set up Nginx as reverse proxy. Test endpoints like /api/query after setup.
