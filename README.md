@@ -7,7 +7,7 @@
 
 ## ✨ Features
 
-🚀 **Introducing BrowserAI** – An AI-powered Chrome extension that turns your browser into a smart assistant!
+**BrowserAI** – An AI-powered Chrome extension that turns your browser into a smart assistant!
 
 | Feature | Description |
 |--------|-------------|
