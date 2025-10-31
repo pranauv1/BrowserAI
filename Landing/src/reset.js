@@ -1,7 +1,7 @@
 import './styles/reset.scss';
 import { showSnack } from './commFuncts';
 
-const API_URL = "https://api.browserai.app";
+const API_URL = "http://127.0.0.1:5500/";
 
 //To validate session in url
 function getParameterByName(name, url) {
