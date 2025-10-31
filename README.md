@@ -5,6 +5,23 @@
 
 ---
 
+## ✨ Features
+
+🚀 **Introducing BrowserAI** – An AI-powered Chrome extension that turns your browser into a smart assistant!
+
+| Feature | Description |
+|--------|-------------|
+| **🎬 Chat with YouTube Videos** | Detects YouTube pages, extracts subtitles, and lets you ask questions about the video content. |
+| **🌐 Chat with Any Website** | Scrapes page text and answers queries based on the current site’s content. |
+| **📑 Chat with PDF Files** | Extracts text from uploaded or viewed PDFs and enables natural Q&A. |
+| **📨 Smart Email Replies** | Generates context-aware auto-replies for Gmail using email content. |
+
+🌍 **Multi-Language Support** – Works across languages with tailored prompts per feature.
+
+---
+
+---
+
 ## 🚀 TL;DR
 
 A **complete SaaS product** built from scratch:
@@ -73,10 +90,10 @@ flowchart TD
 
 ## 🔄 Key Flows
 
-#### 1. **Extension → AI Query** content script → background → POST /api/query → Flask → LangChain → OpenAI → response → extension UI
-#### 2. **User Management & Payments** Landing → Google OAuth → JWT → DB → Stripe checkout → webhook → DB update (subscription active)
-#### 3. **Admin Operations** Admin UI → IP/Secret-protected Flask routes → direct MongoDB read/write
-#### 4. **Automated Maintenance** Cron (SupervisorD) → Daily: mongodump → gzip → rclone sync → Google Drive
+### 1. **Extension → AI Query** content script → background → POST /api/query → Flask → LangChain → OpenAI → response → extension UI
+### 2. **User Management & Payments** Landing → Google OAuth → JWT → DB → Stripe checkout → webhook → DB update (subscription active)
+### 3. **Admin Operations** Admin UI → IP/Secret-protected Flask routes → direct MongoDB read/write
+### 4. **Automated Maintenance** Cron (SupervisorD) → Daily: mongodump → gzip → rclone sync → Google Drive
 Cron → Periodic: delete users where verified=false && created_at < X days
 
 ---
@@ -146,7 +163,7 @@ Cron → Periodic: delete users where verified=false && created_at < X days
 
 7. **Chrome Extension**
   Load ./Extension as an unpacked extension in Chrome (chrome://extensions).
-  Configure to point to your local API (e.g., update endpoints to http://localhost:5500) [userAuth.js, apiReq.js].
+  Configure to point to your local API (e.g., update endpoints to http://localhost:5500), update `userAuth.js` and `apiReq.js` files.
 
 9. **To Enable Backups**
   Install and configure rclone to auth with Google Drive: rclone config.
