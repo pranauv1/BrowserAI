@@ -1,4 +1,4 @@
-const URL = 'https://api.browserai.app/';
+const URL = 'http://127.0.0.1:5500/';
 
 // Function to retrieve the value of a specific cookie
 export function getCookieValue(cookieName) {
