@@ -37,7 +37,7 @@ A **complete SaaS product** built from scratch:
 
 ## 📂 Repository Structure
 
-.
+```.
 ├── Admin/          # Minimal admin UI (Flask + raw HTML/CSS/JS)
 ├── Extension/      # Chrome extension source (manifest, content scripts, background)
 ├── Landing/        # Marketing site + authenticated user portal (Webpack, SCSS)
@@ -45,6 +45,7 @@ A **complete SaaS product** built from scratch:
 ├── Server/         # Core Flask API (uWSGI, LangChain, OpenAI, Stripe, Google/Zoho integrations)
 ├── scripts...      # .sh deployment, automation scripts & load tests.
 └── README.md
+```
 
 ---
 
@@ -72,10 +73,10 @@ flowchart TD
 
 ## 🔄 Key Flows
 
-### 1. **Extension → AI Query** content script → background → POST /api/query → Flask → LangChain → OpenAI → response → extension UI
-### 2. **User Management & Payments** Landing → Google OAuth → JWT → DB → Stripe checkout → webhook → DB update (subscription active)
-### 3. **Admin Operations** Admin UI → IP/Secret-protected Flask routes → direct MongoDB read/write
-### 4. **Automated Maintenance** Cron (SupervisorD) → Daily: mongodump → gzip → rclone sync → Google Drive
+# 1. **Extension → AI Query** content script → background → POST /api/query → Flask → LangChain → OpenAI → response → extension UI
+# 2. **User Management & Payments** Landing → Google OAuth → JWT → DB → Stripe checkout → webhook → DB update (subscription active)
+# 3. **Admin Operations** Admin UI → IP/Secret-protected Flask routes → direct MongoDB read/write
+# 4. **Automated Maintenance** Cron (SupervisorD) → Daily: mongodump → gzip → rclone sync → Google Drive
 Cron → Periodic: delete users where verified=false && created_at < X days
 
 ---
@@ -110,15 +111,18 @@ Cron → Periodic: delete users where verified=false && created_at < X days
    STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
    ```
    Also configure `DB_HOST_MACHINE_IP` in `Server/app.py`.
+   
    For Google Drive backups: Set `GOOGLE_APPLICATION_CREDENTIALS` to the path of your service account JSON file.
 
-3. **Set Up MongoDB**  
+4. **Set Up MongoDB**  
    Ensure auth is enabled and matches your .env.
+   
 
-4. **Set Up Zoho Mail (SMTP)**
+6. **Set Up Zoho Mail (SMTP)**
    Configure SMTP settings in the code for email features (password reset, etc.).
+   
 
-5. **Build and Run Services**
+8. **Build and Run Services**
    Main API Server: Build and run via Dockerfile in ./Server (exposes port 5500).
    ```bash
    cd Server  
@@ -133,11 +137,11 @@ Cron → Periodic: delete users where verified=false && created_at < X days
    docker run -p 5200:5200 --env-file ../../.env browserai-landing
    ```
 
-  Admin Portal: Build and run via Dockerfile in ./Admin (exposes port 5888).
-  ```bash
-  cd ../../Admin  
-  docker build -t browserai-admin .  
-  docker run -p 5888:5888 --env-file ../.env browserai-admin
+   Admin Portal: Build and run via Dockerfile in ./Admin (exposes port 5888).
+   ```bash
+   cd ../../Admin  
+   docker build -t browserai-admin .  
+   docker run -p 5888:5888 --env-file ../.env browserai-admin
    ```
 
 7. **Chrome Extension**
