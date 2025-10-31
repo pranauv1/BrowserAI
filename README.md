@@ -101,7 +101,7 @@ Cron → Periodic: delete users where verified=false && created_at < X days
 
 ## 🚀 How to Run Locally (Docker)
 
-> **Prerequisites:** Docker, Docker Compose, `rclone` (for backups), `k6` (optional load testing). You'll need accounts/API keys for: MongoDB, Zoho Mail, OpenAI, Google OAuth, Stripe, Google Drive (via rclone).
+> **Prerequisites:** Docker, `rclone` (for backups), `k6` (optional load testing). You'll need accounts/API keys for: MongoDB, Zoho Mail, OpenAI, Google OAuth, Stripe, Google Drive (via rclone).
 
 1. **Clone the Repository**  
    ```bash  
