@@ -19,7 +19,7 @@ import genIco from './assets/gen.png';
 import gmIco from './assets/gm.png';
 import menuOpenIco from './assets/list.png';
 
-const API_URL = "https://api.browserai.app";
+const API_URL = "http://127.0.0.1:5500/";
 
 const mainLogo = document.getElementById('main-logo');
 const mainMobLogo = document.getElementById('mob-main-logo');
