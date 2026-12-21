@@ -1,73 +1,42 @@
-# BrowserAI - AI-Powered Chrome Extension SaaS (MVP Showcase)
+# BrowserAI: AI-Powered Chrome Extension SaaS (MVP Showcase)
+ 
+> A complete SaaS product built from scratch: Chrome extension, AI backend, payments, auth, admin tools and deployment.
+ 
+**Status:** Archived (publicly released to demonstrate full-stack product development)
 
-> **Status:** *Archived – Publicly released to demonstrate full-stack product development experience.*  
-> **Built:** 2023 · **Tech:** Python, Flask, OpenAI, LangChain, JavaScript, Chrome Extension API, Nginx, Docker, Stripe, Google Auth, Zoho Mail, SupervisorD, Cron, Cloudflare, etc.
+**Built:** 2023
 
----
+**Stack:** Python, Flask, OpenAI, LangChain, MongoDB, JavaScript, Chrome Extension (Manifest V3), Nginx, Docker, Stripe, Google OAuth, Zoho Mail, Cloudflare
+ 
+<p align="center">
+  <img src="screenshots/4.png" alt="BrowserAI answering questions about a YouTube video" width="720">
+</p>
 
-## ✨ Features
-
-**BrowserAI** – An AI-powered Chrome extension that turns your browser into a smart assistant!
-
+## What it does
+ 
+BrowserAI turns your browser into a smart assistant.
+ 
 | Feature | Description |
-|--------|-------------|
-| **🎬 Chat with YouTube Videos** | Detects YouTube pages, extracts subtitles, and lets you ask questions about the video content. |
-| **🌐 Chat with Any Website** | Scrapes page text and answers queries based on the current site’s content. |
-| **📑 Chat with PDF Files** | Extracts text from uploaded or viewed PDFs and enables natural Q&A. |
-| **📨 Smart Email Replies** | Generates context-aware auto-replies for Gmail using email content. |
-
-🌍 **Multi-Language Support** – Works across languages with tailored prompts per feature.
-
----
+|---|---|
+| 🎬 Chat with YouTube videos | Detects YouTube pages, extracts subtitles, and answers questions about the video. |
+| 🌐 Chat with any website | Scrapes the page text and answers queries based on the current site's content. |
+| 📑 Chat with PDF files | Extracts text from uploaded or viewed PDFs and enables natural Q&A. |
+| 📨 Smart email replies | Generates context-aware replies in Gmail using the email content. |
+| 🌍 Multi-language support | Works across languages with tailored prompts per feature. |
 
 ---
 
-## 🚀 TL;DR
-
-A **complete SaaS product** built from scratch:
-
-- **Chrome extension** that sends user queries to a backend AI engine
-- **Flask API** powered by **OpenAI + LangChain** for embeddings, prompt engineering, and response generation
-- **Landing + user portal** with authentication, subscription billing (Stripe), and account management
-- **Admin dashboard** with direct DB access for monitoring & ops
-- **Production-grade infra** – Nginx reverse-proxy, rate-limiting via Cloudflare, Docker, SupervisorD, automated backups, cron jobs
-
-> **Purpose of this repo:** *Showcase my ability to design, implement, and ship a production-ready MVP end-to-end.*
+## What this project demonstrates
+ 
+- **AI product features:** LLM integration with OpenAI and LangChain, including embeddings-based retrieval over long content, prompt design per feature, and per-call cost control.
+- **End-to-end SaaS mechanics:** Google OAuth, JWT sessions shared between the web app and the extension, Stripe Checkout with webhook-driven prepaid credits, and a user portal.
+- **Deployment and operations:** Nginx reverse proxy, Cloudflare rate limiting, Docker, SupervisorD, automated database backups, scheduled cleanup jobs, and load testing with k6.
 
 ---
 
-## 🛠️ Tech Stack
-
-| Layer | Technologies |
-|-------|--------------|
-| **Backend** | Python 3, **Flask**, **uWSGI**, **LangChain**, **OpenAI API**, **embeddings**, **MongoDB** |
-| **Frontend** | HTML, CSS, **SCSS**, **JavaScript (ES6+)**, **Webpack**, **JWT** |
-| **Chrome Extension** | Manifest V3, **content scripts**, **background service worker**, **chrome.storage**, messaging |
-| **Infra / Ops** | **Nginx**, **Docker**, **SupervisorD**, **Cron**, **Cloudflare IP filtering**, **Google Drive backups** |
-| **Auth & Payments** | **Google OAuth**, **JWT**, **Stripe webhooks**, **Zoho Mail API** |
-| **Database** | **MongoDB** |
-| **CI/CD** | Shell scripts, Docker Compose, manual server provisioning |
-
----
-
----
-
-## 📂 Repository Structure
-
-```.
-├── Admin/          # Minimal admin UI (Flask + raw HTML/CSS/JS)
-├── Extension/      # Chrome extension source (manifest, content scripts, background)
-├── Landing/        # Marketing site + authenticated user portal (Webpack, SCSS)
-├── Nginx/          # Reverse proxy config, maintenance/404 pages, Cloudflare IP allow-list
-├── Server/         # Core Flask API (uWSGI, LangChain, OpenAI, Stripe, Google/Zoho integrations)
-├── Screenshots     # Product screenshots
-├── scripts...      # .sh deployment, automation scripts & load tests.
-└── README.md
-```
-
----
-
-## 🏗️ System Architecture
+## Architecture
+ 
+The system is split into four deployable parts: the Chrome extension, the landing site and user portal, the core AI API, and a small admin service. All of them sit behind Nginx and Cloudflare.
 
 ```mermaid
 flowchart TD
@@ -86,7 +55,6 @@ flowchart TD
     n1@{ shape: rect}
     n2@{ shape: rect}
 ```
-
 ---
 
 ## 🔄 Key Flows & Business Logic
@@ -123,6 +91,41 @@ sequenceDiagram
     A->>D: Add tokens
 ```
 
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+|-------|--------------|
+| **Backend** | Python 3, **Flask**, **uWSGI**, **LangChain**, **OpenAI API**, **embeddings** |
+| **Database** | **MongoDB** |
+| **Frontend** | HTML, CSS, **SCSS**, **JavaScript (ES6+)**, **Webpack** |
+| **Chrome Extension** | Manifest V3, **content scripts**, **background service worker**, **chrome.storage**, messaging |
+| **Auth & Payments** | **Google OAuth**, **JWT**, **Stripe webhooks**, **Zoho Mail API** |
+| **Infra and Ops** | **Nginx**, **Docker**, **SupervisorD**, **Cron**, **Cloudflare IP filtering**, **Google Drive backups (rclone)** |
+| **Delivery** | Shell scripts, Docker, manual server provisioning |
+| Testing | k6 load tests |
+
+---
+
+## 📂 Repository Structure
+
+```.
+├── Admin/          # Minimal admin UI (Flask + raw HTML/CSS/JS)
+├── Extension/      # Chrome extension source (manifest, content scripts, background)
+├── Landing/        # Marketing site + authenticated user portal (Webpack, SCSS)
+├── Nginx/          # Reverse proxy config, maintenance/404 pages, Cloudflare IP allow-list
+├── Server/         # Core Flask API (uWSGI, LangChain, OpenAI, Stripe, Google/Zoho integrations)
+├── Screenshots     # Product screenshots
+├── cronjobs.sh     # Scheduled jobs
+├── db_backup.sh    # Database dump + Google Drive upload
+├── delete_unverified_users.py #Deletes all unverified users whos accounts are older than 24 hours.
+├── load-test.js    # k6 load test
+├── .env.example    # Environment variable template
+└── README.md
+```
+---
+
 ### Key Flows & Business Logic Summary
 
 | Flow | Logic |
@@ -140,6 +143,16 @@ sequenceDiagram
 
 ---
 
+## 📸 Screenshots 
+| Feature | Preview |
+|--------|---------|
+| **YouTube Chat** | ![YouTube Q&A chat](screenshots/4.png) |
+| **PDF Query** | ![PDF Query](screenshots/3.png) |
+| **Gmail Reply** | ![Gmail Auto-Reply](screenshots/2.png) |
+| **General Chat** | ![General](screenshots/1.png) |
+
+---
+
 ## 🚀 How to Run Locally (Docker)
 
 > **Prerequisites:** Docker, `rclone` (for backups), `k6` (optional load testing). You'll need accounts/API keys for: MongoDB, Zoho Mail, OpenAI, Google OAuth, Stripe, Google Drive (via rclone).
@@ -153,50 +166,36 @@ sequenceDiagram
    ```bash  
    # Copy example and edit with your values  
    cp .env.example .env
+   # then edit .env with your own values
    ```
-   Required .env variables (replace placeholders with your actual values):
-   ```
-   MONGO_USER=your_mongo_username  
-   MONGO_PASSWORD=your_mongo_password  
-   MONGO_AUTH_SOURCE=admin  
-   FLASK_SECRET_KEY=your_secret_key  
-   SMTP_PASSWORD=your_smtp_password  
-   OPENAI_KEY=your_openai_api_key  
-   GOOGLE_OAUTH_CLIENT_ID=your_google_client_id  
-   GOOGLE_OAUTH_CLIENT_SECRET=your_google_client_secret  
-   STRIPE_SECRET_KEY=your_stripe_secret_key  
-   STRIPE_PRICE_ID=your_stripe_price_id  
-   STRIPE_PUB_KEY=your_stripe_public_key  
-   STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
-   ```
-   Also configure `DB_HOST_MACHINE_IP` in `Server/app.py`.
-   
-   For Google Drive backups: Set `GOOGLE_APPLICATION_CREDENTIALS` to the path of your service account JSON file.
+  Also set `DB_HOST_MACHINE_IP` in `Server/app.py`, and configure the Zoho SMTP settings in the code for email features (password reset, etc.).
+  
+  For Google Drive backups, set `GOOGLE_APPLICATION_CREDENTIALS` to the path of your service account JSON file.
 
-4. **Set Up MongoDB**
+3. **Set Up MongoDB**
    
-   Ensure auth is enabled and matches your .env.
+   Make sure authentication is enabled and matches the credentials in your `.env`.
    
 
-6. **Set Up Zoho Mail (SMTP)**
+4. **Set Up Zoho Mail (SMTP)**
    
    Configure SMTP settings in the code for email features (password reset, etc.).
    
 
-8. **Build and Run Services**
+5. **Build and Run Services**
    
    Main API Server: Build and run via Dockerfile in ./Server (exposes port 5500).
    ```bash
    cd Server  
    docker build -t browserai-server .  
-   docker run -p 5500:5500 --env-file ../.env api
+   docker run -p 5500:5500 --env-file ../.env browserai-server
    ```
 
    Landing Server (for account creation/login): Build and run via Dockerfile in ./Landing/LandingServer (exposes port 5200).
    ```bash
    cd ../Landing/LandingServer  
    docker build -t browserai-landing .  
-   docker run -p 5200:5200 --env-file ../../.env landing
+   docker run -p 5200:5200 --env-file ../../.env browserai-landing
    ```
 
    Admin Portal: Build and run via Dockerfile in ./Admin (exposes port 5888).
@@ -207,36 +206,30 @@ sequenceDiagram
    ```
 
 
-7. **Chrome Extension**
+6. **Chrome Extension**
    
-   Load `./Extension` as an unpacked extension in Chrome `(chrome://extensions)`.
+   Open `chrome://extensions`, enable Developer mode, and load `./Extension` as an unpacked extension in Chrome `(chrome://extensions)`.
   
    Configure to point to your local API (e.g., update endpoints to http://localhost:5500), update `userAuth.js` and `apiReq.js` files.
 
 
-9. **To Enable Backups**
+9. **To Enable Backups (optional)**
 
    Install and configure rclone to auth with Google Drive: rclone config.
 
 
-11. **Load Testing**
+11. **Load Testing (optional)**
 
     Install k6: https://k6.io/docs/get-started/installation/.
   
-    Run: k6 run `load-test.js` (targets the main server).
-
-
-Notes: Services interconnect; ensure all are running. For full production simulation, set up Nginx as reverse proxy. Test endpoints like /api/query after setup.
+    Run: 
     
----
+    ```bash
+    k6 run load-test.js
+    #(targets the main server).
+    ```
 
-## 📸 Screenshots 
-| Feature | Preview |
-|--------|---------|
-| **YouTube Chat** | ![YouTube Q&A](screenshots/4.png) |
-| **PDF Query** | ![PDF Chat](screenshots/3.png) |
-| **Gmail Reply** | ![Email Auto-Reply](screenshots/2.png) |
-| **General Chat** | ![General](screenshots/1.png) |
+**Notes:** The services depend on each other, so make sure all of them are running. For a full production-style setup, run Nginx as a reverse proxy in front of them. After setup, test endpoints such as `/api/query`.
 
 ---
 
@@ -248,4 +241,11 @@ Notes: Services interconnect; ensure all are running. For full production simula
 
 Feel free to fork, study, or use as inspiration.
 
+---
+## License
+ 
+Released under the [MIT License](LICENSE).
+ 
+ 
+**Need something like this built?** I build AI-powered products, SaaS MVPs and browser extensions. Reach me via my [GitHub profile](https://github.com/pranauv1).
 ---
